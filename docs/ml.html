@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machine learning · FATLAS</title>
+  <meta name="description" content="Predict the fatigue strength of a joint or material from 54,000 S-N tests with gradient-boosted quantile models, find the most comparable published tests, and see data checks.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/ml.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="Machine learning · FATLAS">
+  <meta property="og:description" content="Predict the fatigue strength of a joint or material from 54,000 S-N tests with gradient-boosted quantile models, find the most comparable published tests, and see data checks.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/ml.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e16">
+</head>
+<body>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a href="multiaxial.html">Multiaxial</a>
+    <a href="variable-amplitude.html">Variable amplitude</a>
+    <a class="active" href="ml.html">Machine learning</a>
+    <a href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+
+<div class="explorer">
+  <aside class="side">
+    <h3>Your case</h3>
+    <p class="note">Describe the joint or material. Leave a field empty if it is not known.</p>
+    <div class="presets" id="ml-presets"></div>
+    <label class="va-row"><span>Material class</span><select id="ml-cls"></select></label>
+    <label class="va-row"><span>Process</span><select id="ml-route"></select></label>
+    <div id="ml-weld-box">
+      <label class="va-row"><span>Weld condition</span><select id="ml-weld"></select></label>
+      <label class="va-row"><span>Joint detail</span><select id="ml-detail"></select></label>
+    </div>
+    <div id="ml-flags" class="ml-flags"></div>
+    <h3>Loading and properties</h3>
+    <label class="va-row"><span>Stress ratio R</span><input type="number" id="ml-R" step="0.05" placeholder="e.g. 0.1"></label>
+    <label class="va-row"><span>Yield strength f<sub>y</sub> [MPa]</span><input type="number" id="ml-fy" min="0" placeholder="e.g. 355"></label>
+    <label class="va-row"><span>Tensile strength [MPa]</span><input type="number" id="ml-uts" min="0" placeholder="optional"></label>
+    <label class="va-row"><span>Thickness [mm]</span><input type="number" id="ml-t" min="0" placeholder="e.g. 10"></label>
+    <label class="va-row"><span>K<sub>t</sub> (notched specimens)</span><input type="number" id="ml-kt" min="1" step="0.1" placeholder="optional"></label>
+    <label class="va-row"><span>Temperature [°C]</span><input type="number" id="ml-temp" placeholder="optional"></label>
+    <h3>Check a stress range</h3>
+    <label class="va-row"><span>Δσ [MPa]</span><input type="number" id="ml-S" min="0" placeholder="e.g. 120"></label>
+  </aside>
+
+  <main class="main">
+    <div class="tabs" id="ml-tabs">
+      <button class="tab active" data-tab="pred">Life prediction</button>
+      <button class="tab" data-tab="sim">Comparable tests</button>
+      <button class="tab" data-tab="checks">Data checks</button>
+      <button class="tab" data-tab="how">How it works</button>
+    </div>
+
+    <section id="tab-pred">
+      <div class="panel">
+        <div class="va-kpis" id="ml-kpis"></div>
+        <div id="ml-warn" class="va-calib"></div>
+      </div>
+      <div class="panel"><b>Predicted S-N band and the closest published tests</b>
+        <div id="ml-plot" class="ml-plot"></div>
+        <p class="note" id="ml-plot-note"></p>
+      </div>
+    </section>
+
+    <section id="tab-sim" hidden>
+      <div class="panel">
+        <p class="note">Published S-N series ranked by how closely they match your case: material class, process, weld
+          condition and detail first, then stress ratio, yield strength, thickness and K<sub>t</sub>. The strength at
+          2·10⁶ cycles is a fit to the failures of each series (m = 3 for welded joints, free slope otherwise).</p>
+        <div style="overflow-x:auto"><table class="res" id="ml-sim"></table></div>
+        <p><button class="btn small light" id="ml-sim-dl">Download (CSV)</button></p>
+      </div>
+    </section>
+
+    <section id="tab-checks" hidden>
+      <div class="panel">
+        <h3>Points that disagree with their own series</h3>
+        <p class="note">Within each series with six or more failures, a line is fitted to log N against log Δσ, and a
+          point is listed when its residual is more than four robust standard deviations (MAD) from the others: a
+          possible typing or digitising error, a different failure mode, or a test that belongs to another series.</p>
+        <div id="ml-chk-points"></div>
+      </div>
+      <div class="panel">
+        <h3>Series that differ from comparable tests</h3>
+        <p class="note">Series whose median strength at 2·10⁶ cycles differs from the model prediction by more than a
+          factor 1.6 (|log ratio| &gt; 0.2), with most of their points outside the 90 % band. The model was trained without the
+          publication of the series (whole publications held out), so the comparison is fair. Common causes: another stress
+          definition (structural, local or effective notch stress), an unusual specimen, or a mislabelled condition.</p>
+        <div id="ml-chk-series"></div>
+      </div>
+      <div class="panel">
+        <h3>Publications that share identical test points</h3>
+        <p class="note">Pairs of publications with four or more failures at the same stress range (within 0.5 %) and life
+          (within 1 %) and the same material class. These are possible reprints of the same tests that the duplicate
+          control did not remove, or compilations of earlier work. They are listed for checking, not removed.</p>
+        <div id="ml-chk-pairs"></div>
+      </div>
+    </section>
+
+    <section id="tab-how" hidden>
+      <div class="panel" id="ml-how"></div>
+    </section>
+    <footer>FATLAS · Halid Can Yıldırım</footer>
+  </main>
+</div>
+
+<script src="vendor/plotly.min.js"></script>
+<script src="assets/ml.js?v=e16"></script>
+<script src="assets/ml-page.js?v=e16"></script>
+<script src="assets/site.js?v=e16"></script>
+</body>
+</html>

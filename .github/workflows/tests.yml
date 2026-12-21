@@ -15,3 +15,4 @@ jobs:
       - run: node tests/codes.test.js
       - run: node tests/multiaxial.test.js
       - run: node tests/va.test.js
+      - run: node tests/ml.test.js

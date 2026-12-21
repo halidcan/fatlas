@@ -242,3 +242,14 @@ tr.muted td { color: var(--muted); }
 @media (max-width: 560px) {
   .stats, .cards, .cards[style] { grid-template-columns: 1fr !important; }
 }
+
+/* machine learning page */
+.ml-plot { height: 460px; }
+.ml-flags { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 13px; }
+.ml-flags label { display: flex; align-items: center; gap: 4px; }
+.ml-score { display: inline-block; height: 8px; background: var(--accent); border-radius: 4px; vertical-align: middle; }
+.ml-why { font-size: 12px; color: var(--muted); }
+.ml-bar { display: grid; grid-template-columns: 180px 1fr 50px; gap: 8px; align-items: center; font-size: 13px; margin: 3px 0; }
+.ml-bar div { height: 10px; background: #8aa4c4; border-radius: 4px; }
+@media (max-width: 900px) { .ml-plot { height: 400px; } }
+@media (max-width: 900px) { .tabs { overflow-x: auto; } .tab { white-space: nowrap; padding: 8px 10px; } .ml-plot, .va-plot, #plot { overflow: hidden; } }

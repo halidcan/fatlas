@@ -31,12 +31,14 @@ See [docs/database/COVERAGE.md](docs/database/COVERAGE.md) for what is in the da
 ## Rebuild
 
 ```bash
-pip install pandas numpy scipy openpyxl matplotlib tabulate
+pip install pandas numpy scipy openpyxl matplotlib tabulate scikit-learn
 python scripts/build_db.py --raw /path/to/raw --out data/processed
 python scripts/coverage_report.py
 python scripts/export_web.py        # writes docs/data/*.json for the website
+python scripts/train_ml.py          # machine learning page: models, series table, data checks
 node tests/methods.test.js          # checks the assessment methods
 node tests/multiaxial.test.js       # checks the multiaxial criteria against Pedersen (2016)
+node tests/ml.test.js               # checks that the page reproduces the trained models
 ```
 
 Preview the site locally with `python -m http.server -d docs` and open http://localhost:8000.

@@ -5,6 +5,11 @@ Each release is archived on Zenodo with its own DOI.
 
 ## Unreleased
 
+- Machine learning page: strength at 2·10⁶ cycles predicted from the attributes of a joint or material by
+  gradient-boosted quantile trees (5/50/95 %, validated by holding out whole publications, band calibrated to 90 %),
+  with the S-N slope of the design rules; comparable published series ranked by similarity; data checks for points
+  that disagree with their series, series that differ from comparable tests, and publications sharing identical points.
+  The models run in the browser (scripts/train_ml.py, tests/ml.test.js).
 - Site on phones: menu button, collapsible filter and input panels, tables scroll inside the page, legend below the plot.
 - Sources: one entry per publication; 22 publications that were listed twice (same DOI) are merged (2,311 publications).
 - Downloads from the data explorer and the multiaxial page carry the citation, DOI and licence of each row.

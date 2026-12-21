@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=e15">
+  <link rel="stylesheet" href="assets/style.css?v=e16">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -26,6 +26,7 @@
     <a href="explorer.html">Data explorer</a>
     <a href="multiaxial.html">Multiaxial</a>
     <a href="variable-amplitude.html">Variable amplitude</a>
+    <a href="ml.html">Machine learning</a>
     <a href="methods.html">Methods</a>
     <a href="sources.html">Sources</a>
     <a href="contribute.html">Contribute</a>
@@ -124,6 +125,14 @@
         <li>Compare with what 277 variable amplitude tests of welded joints reached: <a href="variable-amplitude.html#valid">Miner sums at failure</a> scatter widely around the values codes assume.</li>
       </ol>
     </div>
+    <div class="card">
+      <h3>6. Predict before you test</h3>
+      <ol>
+        <li>Open the <a href="ml.html">machine learning page</a> and describe the joint or material: class, process, weld condition, detail, R, yield strength, thickness.</li>
+        <li>Read the predicted strength at 2·10⁶ cycles with its 90 % band, trained on 54,000 failures and checked on publications the model has not seen.</li>
+        <li>See the <a href="ml.html#sim">most comparable published series</a> and the <a href="ml.html#checks">data checks</a> that flag points and series worth a second look.</li>
+      </ol>
+    </div>
   </div>
   <p class="note">Every view of the explorer can be shared: <i>Copy link to this view</i> keeps the filters, colours and methods.</p>
 
@@ -136,6 +145,7 @@
     <div class="card"><h3>Bayesian, censored run-outs</h3><p>Regression that keeps run-outs in the likelihood, with an informed prior on the slope.</p></div>
     <div class="card"><h3>Multiaxial criteria</h3><p>Criteria for welded joints and design-code methods: principal and von Mises stress, EN 1993-1-9:2025, IIW, DNV, ASME and FKM, EESH, Carpinteri-Spagnoli, Findley and MWCM, in notch, hot-spot or nominal stress, with a Bayesian S-N curve of the equivalent stress. For the non-welded data, each series is assessed with its own reference curves and a hierarchical Bayesian model separates the error of each criterion between series and within series.</p></div>
     <div class="card"><h3>Paris law</h3><p>Crack growth fits compared with the IIW reference laws for steel and aluminium.</p></div>
+    <div class="card"><h3>Machine learning</h3><p>Gradient-boosted quantile trees predict the strength at 2·10⁶ cycles with a calibrated 90 % band, run in the browser.</p></div>
       </div>
 
   <h2 class="section-title">Research behind the data</h2>
@@ -163,6 +173,6 @@ fetch("data/summary.json").then(r => r.json()).then(s => {
   if (s.mx) document.getElementById("st-mx").textContent = f(s.mx.points);
 });
 </script>
-<script src="assets/site.js?v=e15"></script>
+<script src="assets/site.js?v=e16"></script>
 </body>
 </html>
