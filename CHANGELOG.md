@@ -5,6 +5,11 @@ Each release is archived on Zenodo with its own DOI.
 
 ## Unreleased
 
+- Site on phones: menu button, collapsible filter and input panels, tables scroll inside the page, legend below the plot.
+- Sources: one entry per publication; 22 publications that were listed twice (same DOI) are merged (2,311 publications).
+- Downloads from the data explorer and the multiaxial page carry the citation, DOI and licence of each row.
+- Page descriptions and link previews for sharing; dataset metadata for search engines (About page), sitemap and a 404 page.
+- Footer on every page with version, build date and the Zenodo DOI; accessible names for all form fields.
 - Data explorer: compare your own test series with the database (paste or open a CSV); the IIW, EN 1993-1-9
   and Bayesian checks report how many of your failures lie above the curve of the selected tests and which class
   your series gives on its own. Your data stay in the browser.

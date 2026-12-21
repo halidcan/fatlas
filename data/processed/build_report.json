@@ -25,6 +25,9 @@
   "Ono2021-gusset": {
    "repeated failures (earliest source kept)": 19,
    "tests already in FATLAS": 317
+  },
+  "Sources": {
+   "publications listed twice (merged by DOI)": 22
   }
  }
 }

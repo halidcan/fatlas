@@ -378,11 +378,12 @@
     traces.push(...state.fitTraces);
     const t = axisTitles();
     const layout = {
-      margin: { l: 70, r: 20, t: 36, b: 55 },
+      margin: innerWidth < 700 ? { l: 56, r: 8, t: 24, b: 40 } : { l: 70, r: 20, t: 36, b: 55 },
       xaxis: { type: "log", title: t.x, exponentformat: "power", gridcolor: "#eceff3" },
       yaxis: { type: "log", title: t.y, exponentformat: "power", gridcolor: "#eceff3",
         ...(isFinite(ylo) ? { range: [Math.log10(ylo) - 0.15, Math.log10(yhi) + 0.15] } : {}) },
-      legend: { font: { size: 11 }, itemsizing: "constant" },
+      legend: innerWidth < 700 ? { font: { size: 10 }, itemsizing: "constant", orientation: "h", x: 0, y: -0.22, yanchor: "top" }
+        : { font: { size: 11 }, itemsizing: "constant" },
       hoverlabel: { align: "left" }, plot_bgcolor: "#fff", paper_bgcolor: "#fff",
     };
     Plotly.react("plot", traces, layout, { responsive: true, displaylogo: false,
@@ -837,9 +838,15 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
-  $("#dl-data").addEventListener("click", () => {
-    const cols = Object.keys(state.filtered[0] || {}).filter(c => c !== "series");
-    download(`fatlas-${state.tab}-selection.csv`, csv(state.filtered, cols));
+  $("#dl-data").addEventListener("click", async () => {
+    // every row carries its publication (citation, DOI) and the licence of its data set
+    if (!state.datasetsMeta) { try { state.datasetsMeta = await loadJSON("data/datasets.json"); } catch (e) { state.datasetsMeta = {}; } }
+    const rows = state.filtered.map(r => {
+      const s = state.sources[r.source_id] || {}, d = state.datasetsMeta[r.dataset] || {};
+      return { ...r, citation: s.citation || r.source || "", doi: s.doi || "", dataset_licence: d.licence || (r.dataset === "Your data" ? "your own data" : "") };
+    });
+    const cols = Object.keys(rows[0] || {}).filter(c => c !== "series" && c !== "source");
+    download(`fatlas-${state.tab}-selection.csv`, csv(rows, cols));
   });
   $("#dl-res").addEventListener("click", () => {
     const rows = state.results.map(({ method, group, r }) => ({

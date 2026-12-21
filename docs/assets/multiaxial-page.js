@@ -455,13 +455,21 @@
     a.download = name; a.click();
   }
   function csvVal(v) { const s = v === null || v === undefined ? "" : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
-  function dlData() {
+  async function dlData() {
+    // each row carries its publication and the licence of its data set
+    if (!state.meta) {
+      try {
+        const [src, ds] = await Promise.all(["data/sources.json", "data/datasets.json"].map((u) => fetch(u).then((r) => r.json())));
+        state.meta = { src: Object.fromEntries(src.map((x) => [x.source_id, x])), ds };
+      } catch (e) { state.meta = { src: {}, ds: {} }; }
+    }
+    const cite = (r) => { const x = state.meta.src[r.source_id] || {}, d = state.meta.ds[r.dataset] || {}; return [x.citation || "", x.doi || "", d.licence || ""]; };
     const idx = selected(), cols = Object.keys(state.rows[0]);
-    const head = cols.concat(...M.CRITERIA.map((c) => [`${c.id}_eq_MPa`, `${c.id}_Npred`, `${c.id}_p`]));
+    const head = cols.concat("citation", "doi", "dataset_licence", ...M.CRITERIA.map((c) => [`${c.id}_eq_MPa`, `${c.id}_Npred`, `${c.id}_p`]));
     const lines = [head.join(",")];
     idx.forEach((i) => {
       const r = state.rows[i], res = state.results[i];
-      lines.push(cols.map((c) => csvVal(r[c])).concat(...M.CRITERIA.map((c) => {
+      lines.push(cols.map((c) => csvVal(r[c])).concat(cite(r).map(csvVal), ...M.CRITERIA.map((c) => {
         const x = res[c.id]; return x ? [x.eq, x.Npred, x.p].map((v) => isFinite(v) ? +v.toPrecision(5) : "") : ["", "", ""];
       })).join(","));
     });

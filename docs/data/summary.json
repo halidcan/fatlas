@@ -1,5 +1,5 @@
 {
- "sources": 2333,
+ "sources": 2311,
  "sn": {
   "points": 63149,
   "series": 6682,
@@ -53,5 +53,8 @@
    "titanium": 60,
    "copper": 8
   }
- }
+ },
+ "version": "1.0.0",
+ "built": "2026-12-21",
+ "doi": "10.5281/zenodo.25418534"
 }

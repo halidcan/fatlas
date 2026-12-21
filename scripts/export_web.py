@@ -5,7 +5,9 @@ rounded to 5 significant figures. Output goes to docs/data/.
 """
 from __future__ import annotations
 
+import datetime
 import json
+import re
 import math
 from pathlib import Path
 
@@ -169,6 +171,11 @@ def main():
         df = pd.read_csv(P / f"{name}.csv", low_memory=False)
         summary[name] = {"points": len(df), "series": int(df["series_id"].nunique()),
                          "by_class": df["material_class"].value_counts().to_dict()}
+    cff = (Path(__file__).resolve().parent.parent / "CITATION.cff").read_text()
+    ver = re.search(r"^version:\s*([\w.\-]+)", cff, re.M)
+    summary["version"] = ver.group(1) if ver else ""
+    summary["built"] = datetime.date.today().isoformat()
+    summary["doi"] = "10.5281/zenodo.25418534"
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1))
     export_va()
     quality()

@@ -1302,6 +1302,34 @@ def finish(df: pd.DataFrame, cols: list, prefix: str) -> pd.DataFrame:
     return df
 
 
+
+def merge_sources_by_doi(src: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Merge source rows with the same DOI. The curated (non-Deng) entry with the fullest citation is kept;
+    the dataset field lists every data set that uses the publication. Returns the table and an old -> new id map."""
+    d = src.copy()
+    d["_doi"] = d["doi"].fillna("").astype(str).str.strip().str.lower()
+    remap = {}
+    keep = []
+    for doi, g in d.groupby("_doi", sort=False):
+        if not doi or len(g) == 1:
+            keep.append(g)
+            continue
+        rank = g.assign(_deng=g["dataset"].astype(str).str.startswith("Deng"),
+                        _len=-g["citation"].fillna("").astype(str).str.len())
+        rank = rank.sort_values(["_deng", "_len", "source_id"])
+        first = rank.iloc[[0]].copy()
+        sets = []
+        for v in rank["dataset"].astype(str):
+            for x in v.split("; "):
+                if x and x != "nan" and x not in sets:
+                    sets.append(x)
+        first["dataset"] = "; ".join(sets)
+        for sid in rank["source_id"].iloc[1:]:
+            remap[sid] = first["source_id"].iloc[0]
+        keep.append(first)
+    out = pd.concat(keep).drop(columns="_doi").sort_values("source_id")
+    return out, remap
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", required=True, type=Path)
@@ -1363,6 +1391,12 @@ def main():
             | set(c_strain["source_id"]))
     src = pd.DataFrame(sources.values())[SRC_COLS].sort_values("source_id")
     src = src[src["source_id"].isin(used)]
+    # one entry per publication: sources that share a DOI are merged into one source_id
+    src, remap = merge_sources_by_doi(src)
+    if remap:
+        for t in (sn, en, dadn, mx, va, c_strain):
+            t["source_id"] = t["source_id"].replace(remap)
+        REPORT.setdefault("Sources", {})["publications listed twice (merged by DOI)"] = len(remap)
 
     sn.to_csv(a.out / "sn.csv", index=False, float_format="%.8g")
     en.to_csv(a.out / "en.csv", index=False, float_format="%.6g")

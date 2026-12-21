@@ -4,8 +4,108 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About · FATLAS</title>
+  <meta name="description" content="About FATLAS, the fatigue atlas of metallic structures: how to cite it, licences and disclaimer.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="About · FATLAS">
+  <meta property="og:description" content="About FATLAS, the fatigue atlas of metallic structures: how to cite it, licences and disclaimer.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/about.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=e14">
+  <link rel="stylesheet" href="assets/style.css?v=e15">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "name": "FATLAS: Fatigue atlas of metallic structures",
+ "alternateName": "FATLAS",
+ "description": "Curated and deduplicated fatigue test data of metals and welded joints from 2,300 publications (1945-2026): stress-life (S-N), strain-life, fatigue crack growth (da/dN), multiaxial and variable amplitude tests, in one schema with source, loading ratio, run-out flag, material class, process, post-weld condition and joint detail. Released with build scripts and a web explorer with IIW, EN 1993-1-9, ASTM E739 and Bayesian evaluation.",
+ "url": "https://halidcan.github.io/fatlas/",
+ "sameAs": "https://github.com/halidcan/fatlas",
+ "identifier": "https://doi.org/10.5281/zenodo.25418534",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "isAccessibleForFree": true,
+ "creator": {
+  "@type": "Person",
+  "name": "Halid Can Yıldırım",
+  "sameAs": "https://orcid.org/0000-0003-2040-120X",
+  "affiliation": {
+   "@type": "Organization",
+   "name": "Aarhus University"
+  }
+ },
+ "keywords": [
+  "fatigue",
+  "S-N curve",
+  "welded joints",
+  "strain-life",
+  "fatigue crack growth",
+  "multiaxial fatigue",
+  "variable amplitude",
+  "additive manufacturing",
+  "IIW",
+  "Eurocode 3",
+  "EN 1993-1-9",
+  "HFMI",
+  "TIG dressing"
+ ],
+ "temporalCoverage": "1945/2026",
+ "variableMeasured": [
+  "stress range",
+  "cycles to failure",
+  "run-out",
+  "stress ratio R",
+  "strain amplitude",
+  "stress intensity factor range",
+  "crack growth rate",
+  "yield strength",
+  "thickness"
+ ],
+ "distribution": [
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "name": "sn.csv",
+   "contentUrl": "https://raw.githubusercontent.com/halidcan/fatlas/main/data/processed/sn.csv"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "name": "en.csv",
+   "contentUrl": "https://raw.githubusercontent.com/halidcan/fatlas/main/data/processed/en.csv"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "name": "dadn.csv",
+   "contentUrl": "https://raw.githubusercontent.com/halidcan/fatlas/main/data/processed/dadn.csv"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "name": "mx.csv",
+   "contentUrl": "https://raw.githubusercontent.com/halidcan/fatlas/main/data/processed/mx.csv"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "name": "va.csv",
+   "contentUrl": "https://raw.githubusercontent.com/halidcan/fatlas/main/data/processed/va.csv"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "name": "sources.csv",
+   "contentUrl": "https://raw.githubusercontent.com/halidcan/fatlas/main/data/processed/sources.csv"
+  }
+ ],
+ "creditText": "Cite FATLAS (doi:10.5281/zenodo.25418534) and the original data sets listed on the Sources page; some data sets keep their own licence (see Sources)."
+}
+</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -40,7 +140,7 @@
     own terms (see <a href="sources.html">Sources</a>). The welded-joint rows from Deng et al. (2025) are under
     <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>: non-commercial use only.</p>
 
-  <h2>How to cite</h2>
+  <h2 id="cite">How to cite</h2>
   <div class="eq">Yıldırım, H.C. (2026). FATLAS: Fatigue atlas of metallic structures [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25418534</div>
   <p class="note">This DOI always points to the latest version. To cite the exact data you used, take the DOI of that
     version from <a href="https://doi.org/10.5281/zenodo.25418534">Zenodo</a> (v1.0.0:
@@ -56,5 +156,6 @@
     the judgement required for a specific structure.</p>
   <footer>FATLAS · Halid Can Yıldırım</footer>
 </div>
+<script src="assets/site.js?v=e15"></script>
 </body>
 </html>
