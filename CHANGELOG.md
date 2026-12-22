@@ -5,6 +5,10 @@ Each release is archived on Zenodo with its own DOI.
 
 ## Unreleased
 
+- Data explorer: every quick view can be narrowed above the plot to one material or to the parameters that matter most in
+  it (detail, yield strength, R ratio, process, surface, heat treatment, source). High-entropy alloys of the same
+  composition written in a different element order are listed under one name. The choice is kept in shared links.
+- Quick views of additively manufactured alloys show additively manufactured tests only.
 - Machine learning page: strength at 2·10⁶ cycles predicted from the attributes of a joint or material by
   gradient-boosted quantile trees (5/50/95 %, validated by holding out whole publications, band calibrated to 90 %),
   with the S-N slope of the design rules; comparable published series ranked by similarity; data checks for points

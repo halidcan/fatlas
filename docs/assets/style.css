@@ -257,3 +257,17 @@ tr.muted td { color: var(--muted); }
 
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 p a, li a, td a, .note a, footer a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* explorer: narrow down the current view */
+.presets button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.narrow { padding: 10px 14px; font-size: 13px; }
+.narrow-row { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.narrow-row + .narrow-row { margin-top: 8px; gap: 6px 14px; }
+.narrow .chip { font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--line); background: #fff; color: inherit; cursor: pointer; }
+.narrow .chip span { margin-left: 5px; color: var(--muted); font-size: 11.5px; }
+.narrow .chip:hover { border-color: var(--accent); }
+.narrow .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.narrow .chip.on span { color: #fff; }
+.narrow label { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); max-width: 100%; }
+.narrow select { width: auto; max-width: 210px; font-size: 12.5px; padding: 4px 6px; }
+.narrow select.on { border-color: var(--accent); }

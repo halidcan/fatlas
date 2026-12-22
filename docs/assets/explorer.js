@@ -21,19 +21,19 @@
     sn: {
       file: "data/sn.json", x: "N", y: "stress_range_MPa",
       facets: ["dataset", "material_class", "process", "condition", "detail", "failure_location"],
-      colorBy: ["material_class", "dataset", "process", "condition", "detail", "failure_location", "fy_band", "loading", "material", "source", "R"],
+      colorBy: ["material_class", "dataset", "process", "condition", "detail", "failure_location", "fy_band", "loading", "material", "al_alloy", "route", "surface", "post", "source", "R", "R_band"],
       defaultColor: "material_class",
     },
     en: {
       file: "data/en.json", x: "N", y: "strain_amp",
       facets: ["dataset", "material_class", "process", "condition"],
-      colorBy: ["material_class", "dataset", "process", "condition", "material", "source", "R"],
+      colorBy: ["material_class", "dataset", "process", "condition", "material", "route", "surface", "post", "source", "R"],
       defaultColor: "material_class",
     },
     dadn: {
       file: "data/dadn.json", x: "dK_MPa_sqrtm", y: "dadN_m_per_cycle",
       facets: ["dataset", "material_class", "process", "condition"],
-      colorBy: ["material_class", "dataset", "material", "source", "series", "R"],
+      colorBy: ["material_class", "dataset", "process", "material", "route", "surface", "post", "specimen", "source", "series", "R"],
       defaultColor: "material_class",
     },
   };
@@ -41,32 +41,37 @@
   const LABELS = {
     dataset: "Dataset", material_class: "Material class", process: "Process", condition: "Condition / post-treatment",
     detail: "Welded detail", material: "Material", source: "Source", series: "Test series", R: "R ratio", fy_band: "Yield strength band", loading: "Specimen loading", failure_location: "Failure location",
+    R_band: "R ratio range", al_alloy: "Aluminium alloy", route: "Processing route", surface: "Surface", post: "Heat treatment", specimen: "Specimen",
   };
 
   const PRESETS = [
-    { tab: "sn", name: "Welded: as-welded", facets: { dataset: v => v === "HCY-welded", condition: v => v === "AW" }, color: "detail", methods: ["iiw", "ec3", "bayes"] },
-    { tab: "sn", name: "Welded: TIG dressed", facets: { dataset: v => v === "HCY-welded", condition: v => /^TIG/.test(v) }, color: "detail", methods: ["iiw", "hcy"] },
-    { tab: "sn", name: "Welded: HFMI / UIT", facets: { dataset: v => v === "HCY-welded", condition: v => !/^(AW|TIG)/.test(v) }, color: "detail", methods: ["iiw", "hcy"] },
-    { tab: "sn", name: "TIG classes (Yıldırım 2015)", ptw: { treat: "tig" }, R: [0, 0.15], color: "fy_band", methods: ["hcy"] },
-    { tab: "sn", name: "HFMI classes (Yıldırım and Marquis 2012)", ptw: { treat: "hfmi" }, R: [0, 0.15], color: "fy_band", methods: ["hcy"] },
-    { tab: "sn", name: "FSW aluminium butt joints", facets: { dataset: v => v === "Kowalski2026-FSW" }, color: "condition", methods: ["iiw", "bayes"] },
-    { tab: "sn", name: "S460NL cruciform joints", facets: { dataset: v => v === "Seitl2025-S460", process: v => v === "welded" }, color: "condition", methods: ["iiw", "ec3", "bayes"] },
-    { tab: "sn", name: "Longitudinal gussets, as-welded (Ono et al. 2021)", facets: { dataset: v => v === "Ono2021-gusset" }, color: "fy_band",
+    { tab: "sn", name: "Welded: as-welded", narrow: ["detail", "fy_band", "R_band", "material", "source"], facets: { dataset: v => v === "HCY-welded", condition: v => v === "AW" }, color: "detail", methods: ["iiw", "ec3", "bayes"] },
+    { tab: "sn", name: "Welded: TIG dressed", narrow: ["detail", "fy_band", "R_band", "condition", "material", "source"], facets: { dataset: v => v === "HCY-welded", condition: v => /^TIG/.test(v) }, color: "detail", methods: ["iiw", "hcy"] },
+    { tab: "sn", name: "Welded: HFMI / UIT", narrow: ["detail", "fy_band", "R_band", "condition", "material", "source"], facets: { dataset: v => v === "HCY-welded", condition: v => !/^(AW|TIG)/.test(v) }, color: "detail", methods: ["iiw", "hcy"] },
+    { tab: "sn", name: "TIG classes (Yıldırım 2015)", narrow: ["detail", "fy_band", "material", "source"], ptw: { treat: "tig" }, R: [0, 0.15], color: "fy_band", methods: ["hcy"] },
+    { tab: "sn", name: "HFMI classes (Yıldırım and Marquis 2012)", narrow: ["detail", "fy_band", "material", "source"], ptw: { treat: "hfmi" }, R: [0, 0.15], color: "fy_band", methods: ["hcy"] },
+    { tab: "sn", name: "FSW aluminium butt joints", narrow: ["material", "condition", "R", "source"], facets: { dataset: v => v === "Kowalski2026-FSW" }, color: "condition", methods: ["iiw", "bayes"] },
+    { tab: "sn", name: "S460NL cruciform joints", narrow: ["condition", "R"], facets: { dataset: v => v === "Seitl2025-S460", process: v => v === "welded" }, color: "condition", methods: ["iiw", "ec3", "bayes"] },
+    { tab: "sn", name: "Longitudinal gussets, as-welded (Ono et al. 2021)", narrow: ["loading", "fy_band", "R_band", "condition", "source"], facets: { dataset: v => v === "Ono2021-gusset" }, color: "fy_band",
       sketches: [["g_ax", "g_fl", "g_pl", "g_beam"], ["wd_fn", "wd_fr", "wd_p", "wd_g"]],
       sketchNote: "Specimen types and weld end details in this set (not to scale). Colour by specimen loading to compare them; L, W, T and the weld end type of each test are in the notes column of the CSV download. Stress ranges are nominal stress ranges as reported in the original publications, even though the applied load cases may differ.", methods: ["iiw", "ec3", "bayes"] },
-    { tab: "sn", name: "Deng 2025: as-welded steel", facets: { dataset: v => v === "Deng2025-welded", material_class: v => v === "steel", condition: v => v === "AW" }, color: "detail", methods: ["iiw", "ec3", "bayes"] },
-    { tab: "sn", name: "Deng 2025: welded aluminium", facets: { dataset: v => v === "Deng2025-welded", material_class: v => v === "aluminium" }, color: "condition", methods: ["iiw", "bayes"] },
-    { tab: "sn", name: "Mooring chains", facets: { dataset: v => v === "HCY-mooring" }, color: "detail", methods: ["ec3", "e739"] },
-    { tab: "sn", name: "AM Ti-6Al-4V, R = −1", material: "Ti-6Al-4V", R: [-1, -1], yaxis: "amp", color: "dataset", methods: ["e739", "bayes"] },
-    { tab: "sn", name: "AM AlSi10Mg, R = −1", material: "AlSi10Mg", R: [-1, -1], yaxis: "amp", color: "process", methods: ["e739", "bayes"] },
-    { tab: "sn", name: "AM 316L, R = −1", material: "316L", R: [-1, -1], yaxis: "amp", color: "process", methods: ["e739", "bayes"] },
-    { tab: "sn", name: "AM framework: 4 alloys", facets: { dataset: v => v === "FatigueData-AM2022" }, materials: ["Ti-6Al-4V", "AlSi10Mg", "316L", "IN718"], yaxis: "amp", color: "material", scope: "groups", methods: ["amf"] },
-    { tab: "sn", name: "High-entropy alloys", facets: { material_class: v => v === "high-entropy / MPEA" }, color: "material", methods: ["e739"] },
-    { tab: "en", name: "AM steels (ε-N)", facets: { dataset: v => v === "FatigueData-AM2022", material_class: v => v === "steel" }, color: "material", methods: ["e739"] },
-    { tab: "en", name: "Wrought metals, axial (Chen 2024)", facets: { dataset: v => v === "Chen2024" }, color: "material", methods: ["e739", "bayes"] },
-    { tab: "dadn", name: "Virkler 2024-T3", facets: { dataset: v => v === "Virkler1979" }, color: "material", methods: ["paris", "pref"] },
-    { tab: "dadn", name: "AM Ti-6Al-4V crack growth", material: "Ti-6Al-4V", color: "source", methods: ["paris"] },
+    { tab: "sn", name: "Deng 2025: as-welded steel", narrow: ["detail", "fy_band", "R_band", "material", "source"], facets: { dataset: v => v === "Deng2025-welded", material_class: v => v === "steel", condition: v => v === "AW" }, color: "detail", methods: ["iiw", "ec3", "bayes"] },
+    { tab: "sn", name: "Deng 2025: welded aluminium", narrow: ["al_alloy", "detail", "condition", "R_band", "source"], facets: { dataset: v => v === "Deng2025-welded", material_class: v => v === "aluminium" }, color: "condition", methods: ["iiw", "bayes"] },
+    { tab: "sn", name: "Mooring chains", narrow: ["material", "condition", ["detail", "Test series"], "source"], facets: { dataset: v => v === "HCY-mooring" }, color: "detail", methods: ["ec3", "e739"] },
+    { tab: "sn", name: "AM Ti-6Al-4V, R = −1", narrow: ["process", "surface", "post", "source"], facets: { process: v => /^AM/.test(v) }, material: "Ti-6Al-4V", R: [-1, -1], yaxis: "amp", color: "dataset", methods: ["e739", "bayes"] },
+    { tab: "sn", name: "AM AlSi10Mg, R = −1", narrow: ["surface", "post", "source"], facets: { process: v => /^AM/.test(v) }, material: "AlSi10Mg", R: [-1, -1], yaxis: "amp", color: "surface", methods: ["e739", "bayes"] },
+    { tab: "sn", name: "AM 316L, R = −1", narrow: ["process", "surface", "post", "source"], facets: { process: v => /^AM/.test(v) }, material: "316L", R: [-1, -1], yaxis: "amp", color: "process", methods: ["e739", "bayes"] },
+    { tab: "sn", name: "AM framework: 4 alloys", narrow: ["material", "process", "surface", "post", "R", "source"], facets: { dataset: v => v === "FatigueData-AM2022" }, materials: ["Ti-6Al-4V", "AlSi10Mg", "316L", "IN718"], yaxis: "amp", color: "material", scope: "groups", methods: ["amf"] },
+    { tab: "sn", name: "High-entropy alloys", narrow: ["material", "route", "surface", "R", "source"], facets: { material_class: v => v === "high-entropy / MPEA" }, color: "material", methods: ["e739"] },
+    { tab: "en", name: "AM steels (ε-N)", narrow: ["material", "process", "surface", "post", "source"], facets: { dataset: v => v === "FatigueData-AM2022", material_class: v => v === "steel" }, color: "material", methods: ["e739"] },
+    { tab: "en", name: "Wrought metals, axial (Chen 2024)", narrow: ["material", "material_class", "source"], facets: { dataset: v => v === "Chen2024" }, color: "material", methods: ["e739", "bayes"] },
+    { tab: "dadn", name: "Virkler 2024-T3", narrow: ["specimen"], facets: { dataset: v => v === "Virkler1979" }, color: "material", methods: ["paris", "pref"] },
+    { tab: "dadn", name: "AM Ti-6Al-4V crack growth", narrow: ["process", "R", "surface", "post", "source"], material: "Ti-6Al-4V", color: "source", methods: ["paris"] },
   ];
+
+  // without a quick view the row offers the material and its main attributes
+  const NARROW_DEFAULT = ["material", "process", "R_band", "source"];
+  const NARROW_CHIPS = 10;
 
   const USER_COLOR = "#c2185b";
   const USER_KEY = "fatlas.userSeries";
@@ -74,6 +79,7 @@
     user: [], userCfg: { label: "Your data", cond: "AW", detail: "transverse attachment", measure: "range", R: "", t: "", fy: "" }, userText: "",
     tab: "sn", data: {}, rows: [], filtered: [], facets: {}, colorBy: "material_class",
     sources: {}, results: [], fitTraces: [], methods: new Set(), opts: {}, edited: new Set(), ptw: { treat: "", det: "", band: "" },
+    preset: null, narrow: {}, colorBefore: null,
   };
 
   // ------------------------------------------------------------- loading
@@ -98,6 +104,58 @@
     return rows;
   }
 
+  // ------------------------------------------------------------- derived attributes
+  // Atomic percentages of a formula such as CoCrFeMnNi or Co20Cr20Fe20Mn20Ni20, elements in alphabetical order.
+  function composition(name) {
+    if (!/^(?:[A-Z][a-z]?(?:\d+(?:\.\d+)?)?){3,}$/.test(name)) return null;
+    const parts = [...name.matchAll(/([A-Z][a-z]?)(\d+(?:\.\d+)?)?/g)].map(m => [m[1], m[2] ? +m[2] : 1]);
+    const sum = parts.reduce((a, [, x]) => a + x, 0);
+    return parts.map(([e, x]) => `${e}${(100 * x / sum).toFixed(1)}`).sort().join(" ");
+  }
+  // One name per material: spaces trimmed, and multi-principal element alloys of the same composition
+  // written in another order (CoCrFeNiMn, CrMnFeCoNi, ...) share the most frequent spelling.
+  function materialNames(rows) {
+    const count = new Map(), best = new Map(), out = new Map();
+    for (const r of rows) if (/high-entropy/.test(r.material_class)) count.set(r.material, (count.get(r.material) || 0) + 1);
+    for (const [name, n] of count) {
+      const c = composition(name);
+      if (c && (!best.has(c) || n > best.get(c)[1])) best.set(c, [name, n]);
+    }
+    for (const name of count.keys()) { const c = composition(name); if (c) out.set(name, best.get(c)[0]); }
+    return out;
+  }
+  function alAlloy(r) {
+    if (r.material_class !== "aluminium") return "";
+    const m = String(r.material), ids = new Set(m.match(/(?<!\d)[1-8](?:\d{3}|[NA]\d\d)(?!\d)/g) || []);
+    if (ids.size > 1 || (ids.size && /steel|copper|bronze/i.test(m))) return "dissimilar or several alloys";
+    return ids.size ? [...ids][0] : m;
+  }
+  function surfaceOf(r) {
+    const t = [...String(r.condition).matchAll(/SURF:([^;]+)/g)].map(m => m[1].toLowerCase());
+    if (!t.length) return "not stated";
+    const s = t.join(" ");
+    if (/peen|blast/.test(s)) return "peened or blasted";
+    if (/polish/.test(s)) return "polished";
+    if (/machin|grind|edm|cut|erosion/.test(s)) return "machined or ground";
+    if (/as-built/.test(s)) return "as-built";
+    return "other finish";
+  }
+  function postOf(r) {
+    const t = String(r.condition).split(";").map(x => x.trim());
+    return t.includes("HIP") ? (t.includes("HT") ? "HIP and heat treated" : "HIP") : t.includes("HT") ? "heat treated" : "none stated";
+  }
+  function routeOf(r) {
+    const s = `${r.process}; ${r.condition}`.toLowerCase();
+    if (/laser beam weld|friction stir/.test(s)) return "welded or friction stir processed";
+    if (/^am |lpbf/.test(s)) return "additively manufactured";
+    if (/sinter/.test(s)) return "sintered";
+    if (/roll|swag|forg|extru/.test(s)) return "melted and worked";
+    if (/melt|cast|synthesis/.test(s)) return "melted or cast";
+    return r.process || "not stated";
+  }
+  const R_BANDS = ["R < 0", "R = 0 to 0.15", "R = 0.15 to 0.5", "R above 0.5", "R > 1 (compression)", "R unknown"];
+  const rBand = R => R_BANDS[R == null ? 5 : R < 0 ? 0 : R <= 0.15 ? 1 : R <= 0.5 ? 2 : R <= 1 ? 3 : 4];
+
   async function ensureTab(tab) {
     if (!state.data[tab]) {
       $("#count").textContent = "Loading data…";
@@ -106,6 +164,8 @@
         r.source = (state.sources[r.source_id] || {}).citation || r.source_id;
         r.series = r.series_id;
       }
+      const names = materialNames(rows);
+      for (const r of rows) r.alloy = names.get(r.material) || String(r.material).trim();
       state.data[tab] = rows;
     }
     return state.data[tab];
@@ -165,7 +225,7 @@
     const qs = $("#q-source").value.trim().toLowerCase();
     const rmin = parseFloat($("#r-min").value), rmax = parseFloat($("#r-max").value);
     const fs = TABS[state.tab].facets.filter(f => state.facets[f] && state.facets[f].size);
-    state.filtered = state.rows.filter(r => {
+    state.base = state.rows.filter(r => {
       for (const f of fs) if (!state.facets[f].has(r[f])) return false;
       if (qm && !String(r.material).toLowerCase().includes(qm)) return false;
       if (state.materialSet && !state.materialSet.has(r.material)) return false;
@@ -175,6 +235,85 @@
       if (state.tab === "sn" && !ptwPass(r)) return false;
       return true;
     });
+    state.filtered = state.base.filter(r => narrowPass(r));
+  }
+
+  // ------------------------------------------------------------- narrow down the current view
+  // A row above the plot with the parameters that matter most in the current quick view: the first as
+  // buttons (several can be on), the others as lists. Counts follow the other choices.
+  const narrowKeys = () => ((state.preset && state.preset.narrow) || NARROW_DEFAULT).map(k => (Array.isArray(k) ? k : [k, LABELS[k]]));
+  function narrowPass(r, except) {
+    for (const [k, set] of Object.entries(state.narrow)) if (k !== except && set.size && !set.has(valueOf(k, r))) return false;
+    return true;
+  }
+  const FIXED_ORDER = { R_band: R_BANDS, fy_band: window.FatCodes ? [...window.FatCodes.FY_BANDS.map(b => `fy ${b} MPa`), "fy unknown"] : [] };
+  function narrowCounts(k) {
+    const m = new Map();
+    for (const r of state.base) if (narrowPass(r, k)) { const v = valueOf(k, r); m.set(v, (m.get(v) || 0) + 1); }
+    for (const v of state.narrow[k] || []) if (!m.has(v)) m.set(v, 0);
+    const e = [...m.entries()], ord = FIXED_ORDER[k];
+    if (ord) return e.sort((a, b) => ord.indexOf(a[0]) - ord.indexOf(b[0]));
+    if (k === "R") return e.sort((a, b) => (parseFloat(a[0].slice(4)) || 0) - (parseFloat(b[0].slice(4)) || 0));
+    return e.sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]), undefined, { numeric: true }));
+  }
+  function setNarrow(k, values) {
+    if (values.length) state.narrow[k] = new Set(values); else delete state.narrow[k];
+    // one value left in the colour parameter: colour by the next parameter that still varies
+    const own = state.colorBefore || state.colorBy, one = state.narrow[own] && state.narrow[own].size === 1;
+    const pooled = document.querySelector("input[name=scope]:checked").value === "pooled";
+    applyFilters();
+    const next = one && pooled && narrowKeys().map(x => x[0]).find(x => x !== own && TABS[state.tab].colorBy.includes(x)
+      && new Set(state.filtered.map(r => valueOf(x, r))).size > 1);
+    state.colorBefore = next ? own : null;
+    state.colorBy = next || own;
+    $("#color-by").value = state.colorBy;
+    refresh();
+  }
+  function buildNarrow() {
+    const host = $("#narrow"), focus = document.activeElement && host.contains(document.activeElement) ? document.activeElement.dataset.nk : null;
+    const items = narrowKeys().map(([k, label]) => ({ k, label, vals: narrowCounts(k) })).filter(x => x.vals.length > 1 || state.narrow[x.k]);
+    host.style.display = items.length ? "" : "none";
+    host.innerHTML = "";
+    if (!items.length) return;
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const nf = n => n.toLocaleString("en-US");
+    const [first, ...rest] = items, sel = state.narrow[first.k] || new Set();
+    const row = el("div", "narrow-row"); row.setAttribute("role", "group"); row.setAttribute("aria-label", first.label);
+    row.appendChild(el("b", "", first.label));
+    const chip = (text, n, on, fn, id) => {
+      const b = el("button", "chip" + (on ? " on" : ""), text);
+      b.type = "button"; b.setAttribute("aria-pressed", on); b.dataset.nk = id;
+      if (n != null) b.appendChild(el("span", "", nf(n)));
+      b.addEventListener("click", fn); row.appendChild(b);
+    };
+    chip("All", null, !sel.size, () => setNarrow(first.k, []), "all");
+    const shown = first.vals.filter(([v], i) => i < NARROW_CHIPS || sel.has(v));
+    for (const [v, n] of shown) chip(v, n, sel.has(v), () => setNarrow(first.k, sel.has(v) ? [...sel].filter(x => x !== v) : [...sel, v]), "c:" + v);
+    const option = (s, v, text, on) => { const o = el("option", "", text); o.value = v; o.selected = !!on; s.appendChild(o); };
+    const more = first.vals.filter(([v]) => !shown.some(x => x[0] === v));
+    if (more.length) {
+      const s = el("select"); s.setAttribute("aria-label", `More: ${first.label}`); s.dataset.nk = "more";
+      option(s, "", `${more.length} more…`, true);
+      more.sort((a, b) => String(a[0]).localeCompare(String(b[0]), undefined, { numeric: true })).forEach(([v, n], i) => option(s, i + 1, `${v} (${nf(n)})`));
+      s.addEventListener("change", () => { if (s.value) setNarrow(first.k, [...sel, more[s.value - 1][0]]); });
+      row.appendChild(s);
+    }
+    host.appendChild(row);
+    const line = el("div", "narrow-row");
+    for (const { k, label, vals } of rest) {
+      const cur = state.narrow[k], lab = el("label", "", label), s = el("select", cur ? "on" : ""); s.dataset.nk = k;
+      option(s, "", "all", !cur);
+      vals.forEach(([v, n], i) => option(s, i + 1, `${v} (${nf(n)})`, cur && cur.has(v)));
+      s.addEventListener("change", () => setNarrow(k, s.value ? [vals[s.value - 1][0]] : []));
+      lab.appendChild(s); line.appendChild(lab);
+    }
+    if (Object.keys(state.narrow).length) {
+      const b = el("button", "btn light small", "Clear"); b.type = "button"; b.dataset.nk = "clear";
+      b.addEventListener("click", () => { state.narrow = {}; setNarrow(first.k, []); });
+      line.appendChild(b);
+    }
+    if (line.children.length) host.appendChild(line);
+    if (focus) { const f = [...host.querySelectorAll("[data-nk]")].find(e => e.dataset.nk === focus); if (f) f.focus(); }
   }
 
   // ----------------------------------- post-weld treatment class filter
@@ -299,8 +438,14 @@
   }
 
   // ------------------------------------------------------------- grouping
-  function groupKey(r) {
-    const k = state.colorBy;
+  const groupKey = r => valueOf(state.colorBy, r);
+  function valueOf(k, r) {
+    if (k === "material") return r.alloy || r.material || "(blank)";
+    if (k === "R_band") return rBand(r.R);
+    if (k === "al_alloy") return alAlloy(r) || "not aluminium";
+    if (k === "surface") return surfaceOf(r);
+    if (k === "post") return postOf(r);
+    if (k === "route") return routeOf(r);
     if (k === "fy_band") return r.fy_MPa > 0 && window.FatCodes ? `fy ${window.FatCodes.FY_BANDS[window.FatCodes.fyBand(r.fy_MPa)]} MPa` : "fy unknown";
     if (k === "R") return r.R == null ? "R unknown" : `R = ${r.R}`;
     return r[k] || "(blank)";
@@ -845,7 +990,7 @@
       const s = state.sources[r.source_id] || {}, d = state.datasetsMeta[r.dataset] || {};
       return { ...r, citation: s.citation || r.source || "", doi: s.doi || "", dataset_licence: d.licence || (r.dataset === "Your data" ? "your own data" : "") };
     });
-    const cols = Object.keys(rows[0] || {}).filter(c => c !== "series" && c !== "source");
+    const cols = Object.keys(rows[0] || {}).filter(c => c !== "series" && c !== "source" && c !== "alloy");
     download(`fatlas-${state.tab}-selection.csv`, csv(rows, cols));
   });
   $("#dl-res").addEventListener("click", () => {
@@ -859,6 +1004,7 @@
   // ------------------------------------------------------------- wiring
   function refresh() {
     applyFilters();
+    buildNarrow();
     buildMethods();
     runMethods();
   }
@@ -872,6 +1018,7 @@
 
   function resetFilters() {
     showPresetSketch(null);
+    state.preset = null; state.narrow = {}; state.colorBefore = null;
     state.facets = {};
     state.ptw = { treat: "", det: "", band: "" };
     state.edited.clear();
@@ -907,6 +1054,7 @@
   async function applyPreset(p) {
     resetFilters();
     showPresetSketch(p);
+    state.preset = p;
     state.methods = new Set(p.methods || []);
     if (p.color) state.colorBy = p.color;
     if (state.tab !== p.tab) { state.tab = p.tab; }
@@ -938,7 +1086,10 @@
     if ($("#r-min").value !== "" || $("#r-max").value !== "") v.r = [$("#r-min").value, $("#r-max").value];
     if (state.ptw.treat || state.ptw.det || state.ptw.band !== "") v.p = state.ptw;
     if (state.materialSet) v.ms = [...state.materialSet];
+    if (state.preset) v.q = slugOf(state.preset.name);
+    if (Object.keys(state.narrow).length) v.n = Object.fromEntries(Object.entries(state.narrow).map(([k, x]) => [k, [...x]]));
     v.c = state.colorBy;
+    if (state.colorBefore) v.cb = state.colorBefore;
     if ($("#yaxis").value !== "range") v.y = $("#yaxis").value;
     const sc = document.querySelector("input[name=scope]:checked").value;
     if (sc !== "pooled") v.sc = sc;
@@ -969,7 +1120,11 @@
     if (v.r) { $("#r-min").value = v.r[0]; $("#r-max").value = v.r[1]; }
     if (v.p) Object.assign(state.ptw, v.p);
     if (v.ms) state.materialSet = new Set(v.ms);
+    state.preset = PRESETS.find(p => p.tab === tab && slugOf(p.name) === v.q) || null;
+    showPresetSketch(state.preset);
+    for (const [k, vals] of Object.entries(v.n || {})) if (LABELS[k] && Array.isArray(vals)) state.narrow[k] = new Set(vals);
     if (v.c) state.colorBy = v.c;
+    if (TABS[tab].colorBy.includes(v.cb)) state.colorBefore = v.cb;
     $("#yaxis").value = v.y || "range";
     document.querySelector(`input[name=scope][value=${v.sc === "groups" ? "groups" : "pooled"}]`).checked = true;
     state.methods = new Set(v.m || []);
@@ -993,13 +1148,14 @@
     for (const p of PRESETS.filter(p => p.tab === state.tab)) {
       const b = document.createElement("button");
       b.textContent = p.name;
+      if (p === state.preset) { b.className = "on"; b.setAttribute("aria-pressed", "true"); }
       b.addEventListener("click", () => applyPreset(p));
       host.appendChild(b);
     }
   }
 
   document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
-  $("#color-by").addEventListener("change", e => { state.colorBy = e.target.value; refresh(); });
+  $("#color-by").addEventListener("change", e => { state.colorBy = e.target.value; state.colorBefore = null; refresh(); });
   $("#yaxis").addEventListener("change", () => { renderResults(); runMethods(); });
   $("#show-runouts").addEventListener("change", draw);
   document.querySelectorAll("input[name=scope]").forEach(r => r.addEventListener("change", runMethods));
@@ -1007,7 +1163,7 @@
   for (const id of ["#q-material", "#q-source", "#r-min", "#r-max"]) {
     $(id).addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(refresh, 250); });
   }
-  $("#reset").addEventListener("click", () => { resetFilters(); state.methods.clear(); buildFacets(); buildPtw(); refresh(); });
+  $("#reset").addEventListener("click", () => { resetFilters(); state.methods.clear(); buildFacets(); buildPtw(); buildPresets(); refresh(); });
 
   (async function init() {
     try {
