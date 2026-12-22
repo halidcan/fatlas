@@ -367,6 +367,8 @@ def _deng_class(base: str) -> str:
     b = base.lower()
     if re.search(r"nylon|polymer|polypropylene|talc|plastic|fiber reinforced|fibre reinforced|\bpa6|composite|cfrp|gfrp|polyamide", b):
         return "non-metal"
+    if "al-6xn" in b:                                # superaustenitic stainless steel (UNS N08367), not an Al alloy
+        return "steel"
     if re.search(r"\b(az\d|zk\d|we43|am\d0|magnes)", b):
         return "magnesium"
     if re.search(r"ti-?6al|titan|\bti\b|tc4|ta\d", b):

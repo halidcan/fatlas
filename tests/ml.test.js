@@ -13,7 +13,8 @@ model.check.raw.forEach((raw, i) => {
     else maxEnc = Math.max(maxEnc, Math.abs(v - xp[j]));
   });
   const q = ML.predict(model, xp, false);
-  model.check.y[i].forEach((v, j) => { maxPred = Math.max(maxPred, Math.abs(q[j] - v)); });
+  // the page puts crossing quantiles in ascending order, the raw Python values are not ordered
+  [...model.check.y[i]].sort((a, b) => a - b).forEach((v, j) => { maxPred = Math.max(maxPred, Math.abs(q[j] - v)); });
 });
 console.log("encoding max diff", maxEnc.toExponential(2), "prediction max diff", maxPred.toExponential(2));
 assert.ok(maxEnc < 1e-9, "encoding differs from Python");
