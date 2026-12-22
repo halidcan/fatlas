@@ -1347,7 +1347,7 @@ def screen_dadn(df: pd.DataFrame) -> pd.DataFrame:
 def drop_cross_source_reprints(df: pd.DataFrame, sources: dict, min_shared: int = 4) -> pd.DataFrame:
     """Two publications that share at least four failures (same material class, stress range within 0.5 %, life
     within 1 %) report the same tests. The shared points are kept once: in the original publication rather than
-    a compilation, and otherwise in the earlier one."""
+    a compilation, then in the curated FATLAS collections, and otherwise in the earlier one."""
     d = df.copy()
     f = d["runout"].fillna(0) == 0
     ks = (np.log10(d["stress_range_MPa"].astype(float)) / 0.002).round()
@@ -1364,7 +1364,8 @@ def drop_cross_source_reprints(df: pd.DataFrame, sources: dict, min_shared: int 
         m = sources.get(sid) or {}
         compiled = "compiled in" in str(m.get("citation", ""))
         year = m.get("year")
-        return (compiled, float(year) if year == year and year is not None else 9999.0, sid)
+        curated = str(m.get("dataset", "")).startswith("HCY-")
+        return (compiled, not curated, float(year) if year == year and year is not None else 9999.0, sid)
 
     drop = np.zeros(len(d), bool)
     for (a, b), c in pairs.items():

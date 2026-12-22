@@ -25,7 +25,7 @@
   },
   "HCY-welded": {
    "repeated failures (earliest source kept)": 5,
-   "same tests reported in two publications (kept once)": 11
+   "same tests reported in two publications (kept once)": 6
   },
   "Kowalski2026-FSW": {
    "repeated failures (earliest source kept)": 4,
@@ -33,6 +33,7 @@
   },
   "Ono2021-gusset": {
    "repeated failures (earliest source kept)": 19,
+   "same tests reported in two publications (kept once)": 5,
    "tests already in FATLAS": 317
   },
   "Sources": {
