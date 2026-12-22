@@ -53,7 +53,7 @@
     { tab: "sn", name: "S460NL cruciform joints", facets: { dataset: v => v === "Seitl2025-S460", process: v => v === "welded" }, color: "condition", methods: ["iiw", "ec3", "bayes"] },
     { tab: "sn", name: "Longitudinal gussets, as-welded (Ono et al. 2021)", facets: { dataset: v => v === "Ono2021-gusset" }, color: "fy_band",
       sketches: [["g_ax", "g_fl", "g_pl", "g_beam"], ["wd_fn", "wd_fr", "wd_p", "wd_g"]],
-      sketchNote: "Specimen types and weld end details in this set (not to scale). Colour by specimen loading to compare them; L, W, T and the weld end type of each test are in the notes column of the CSV download.", methods: ["iiw", "ec3", "bayes"] },
+      sketchNote: "Specimen types and weld end details in this set (not to scale). Colour by specimen loading to compare them; L, W, T and the weld end type of each test are in the notes column of the CSV download. Stress ranges are nominal stress ranges as reported in the original publications, even though the applied load cases may differ.", methods: ["iiw", "ec3", "bayes"] },
     { tab: "sn", name: "Deng 2025: as-welded steel", facets: { dataset: v => v === "Deng2025-welded", material_class: v => v === "steel", condition: v => v === "AW" }, color: "detail", methods: ["iiw", "ec3", "bayes"] },
     { tab: "sn", name: "Deng 2025: welded aluminium", facets: { dataset: v => v === "Deng2025-welded", material_class: v => v === "aluminium" }, color: "condition", methods: ["iiw", "bayes"] },
     { tab: "sn", name: "Mooring chains", facets: { dataset: v => v === "HCY-mooring" }, color: "detail", methods: ["ec3", "e739"] },

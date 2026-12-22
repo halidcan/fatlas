@@ -109,8 +109,9 @@
       const gus = rect(92, 34, 60, 28, P) + poly([[92, 34], [152, 34], [155, 32], [95, 32]], P) +
         poly([[85, 62], [92, 62], [92, 56]], W) + poly([[152, 56], [152, 62], [159, 62]], W);
       return top + front + side + gus + toe(85, 62) + toe(159, 62) +
-        dim(92, 152, 26, "L") + txt(86, 50, "H", "end") + txt(196, 90, "T", "start") + txt(212, 70, "W", "start") +
-        arrow(id, 30, 76, 12, 76) + arrow(id, 215, 56, 233, 56) + txt(226, 48, "σ");
+        dim(92, 152, 26, "L") + txt(86, 50, "H", "end") + txt(26, 80, "T", "end") + txt(208, 80, "W", "start") +
+        // load through the middle of the two end faces
+        arrow(id, 38, 65.5, 14, 65.5) + arrow(id, 202.5, 65.5, 238, 65.5) + txt(22, 59, "σ") + txt(228, 59, "σ");
     },
     g_fl(id) {
       const tri = (x) => poly([[x, 68], [x - 6, 78], [x + 6, 78]], P);
