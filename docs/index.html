@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=e16">
+  <link rel="stylesheet" href="assets/style.css?v=e17">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -33,6 +33,7 @@
     <a href="about.html">About</a>
   </nav>
 </div></header>
+<main id="content">
 
 <div class="hero"><div class="wrap">
   <h1>Fatigue <span style="color:#ff5a6e">atlas</span> of metallic structures: test data and assessment in one place</h1>
@@ -54,6 +55,7 @@
     <div class="stat"><b id="st-src">–</b><span>publications</span></div>
   </div>
 
+  <h2 class="sr-only">Data in FATLAS</h2>
   <div class="cards" style="grid-template-columns:repeat(4,1fr)">
     <div class="card">
       <h3>S-N data</h3>
@@ -129,7 +131,7 @@
       <h3>6. Predict before you test</h3>
       <ol>
         <li>Open the <a href="ml.html">machine learning page</a> and describe the joint or material: class, process, weld condition, detail, R, yield strength, thickness.</li>
-        <li>Read the predicted strength at 2·10⁶ cycles with its 90 % band, trained on 54,000 failures and checked on publications the model has not seen.</li>
+        <li>Read the predicted strength at 2·10⁶ cycles with its 90 % band, trained on 51,000 failures and checked on publications the model has not seen.</li>
         <li>See the <a href="ml.html#sim">most comparable published series</a> and the <a href="ml.html#checks">data checks</a> that flag points and series worth a second look.</li>
       </ol>
     </div>
@@ -161,6 +163,7 @@
   <p class="note">Papers, code and data packages: <a href="https://halidcan.github.io/highlight/">halidcan.github.io/highlight</a></p>
 
   <footer>FATLAS · Halid Can Yıldırım · Data are provided for research use; cite the original sources listed on the <a href="sources.html">sources page</a>.</footer>
+</main>
 </div>
 
 <script>
@@ -173,6 +176,6 @@ fetch("data/summary.json").then(r => r.json()).then(s => {
   if (s.mx) document.getElementById("st-mx").textContent = f(s.mx.points);
 });
 </script>
-<script src="assets/site.js?v=e16"></script>
+<script src="assets/site.js?v=e17"></script>
 </body>
 </html>

@@ -1,26 +1,26 @@
 {
- "sources": 2311,
+ "sources": 2256,
  "sn": {
-  "points": 63149,
-  "series": 6682,
+  "points": 59828,
+  "series": 6376,
   "by_class": {
-   "steel": 35515,
-   "aluminium": 11396,
-   "titanium": 8780,
-   "other": 2696,
-   "nickel": 2469,
-   "magnesium": 1159,
+   "steel": 33122,
+   "aluminium": 11156,
+   "titanium": 8424,
+   "other": 2471,
+   "nickel": 2435,
+   "magnesium": 1142,
    "high-entropy / MPEA": 565,
-   "copper": 409,
+   "copper": 353,
    "cobalt": 103,
    "cast iron": 57
   }
  },
  "en": {
-  "points": 4274,
-  "series": 545,
+  "points": 4265,
+  "series": 544,
   "by_class": {
-   "steel": 1956,
+   "steel": 1947,
    "aluminium": 735,
    "titanium": 668,
    "nickel": 416,
@@ -32,10 +32,10 @@
   }
  },
  "dadn": {
-  "points": 41419,
-  "series": 725,
+  "points": 40939,
+  "series": 717,
   "by_class": {
-   "titanium": 14371,
+   "titanium": 13891,
    "aluminium": 13869,
    "steel": 6068,
    "nickel": 4776,
@@ -55,6 +55,6 @@
   }
  },
  "version": "1.0.0",
- "built": "2026-12-21",
+ "built": "2026-12-22",
  "doi": "10.5281/zenodo.25418534"
 }

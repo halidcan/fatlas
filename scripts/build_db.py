@@ -1291,6 +1291,96 @@ def drop_duplicate_tests(df: pd.DataFrame, sources: dict) -> pd.DataFrame:
     return d[~dup].sort_index().drop(columns=["_year", "_k"]).reset_index(drop=True)
 
 
+
+EXCLUDED = "records with insufficient or implausible information (excluded)"
+NON_METAL = re.compile(r"epoxy|resin|carbon fib|cfrp|gfrp|polymer|peek|polyamide|elium", re.I)
+NOT_CA_AXIAL = re.compile(r"variable|spectrum|spectra|block|random|overload|gauss|high-low|low-high|torsion|torsional|"
+                          r"multiaxial|biaxial|in-phase|out-of-phase|crack growth|service load|"
+                          r"(?<!tensile[ -])(?<!tensile–)(?<!tensile)shear(?!.*cross)", re.I)
+
+
+def screen_sn(df: pd.DataFrame) -> pd.DataFrame:
+    """Exclude records that cannot be used in a constant amplitude S-N analysis: a stress ratio of 1, non-metallic
+    material, a run-out below 1e5 cycles, a life below 10 cycles, a maximum stress above 1.2 times the tensile strength
+    (twice the yield strength when no tensile strength is given),
+    and, for records extracted from text, tests that are not constant amplitude uniaxial (variable amplitude,
+    torsion, shear, multiaxial). A tensile strength below the yield strength is left blank."""
+    d = df.copy()
+    test = d["notes"].fillna("").astype(str).str.extract(r"test: ([^;]*)")[0].fillna("")
+    uts = pd.to_numeric(d["uts_MPa"], errors="coerce")
+    fy = pd.to_numeric(d["fy_MPa"], errors="coerce")
+    r = pd.to_numeric(d["R"], errors="coerce")
+    smax = d["stress_range_MPa"] / (1 - r.where(r < 0.99))     # maximum stress of the cycle
+    bad = ((pd.to_numeric(d["R"], errors="coerce") - 1).abs() < 1e-9) \
+        | d["material"].fillna("").astype(str).str.contains(NON_METAL) \
+        | ((d["runout"] == 1) & (d["N"] < 1e5)) | (d["N"] < 10) \
+        | (smax > 1.2 * uts.where(uts >= fy.fillna(0))) | (uts.isna() & (smax > 2 * fy)) \
+        | test.str.contains(NOT_CA_AXIAL)
+    d.loc[uts < fy, "uts_MPa"] = np.nan
+    _count_excluded(d, bad)
+    print(f"screened out: {int(bad.sum())}")
+    return d[~bad].reset_index(drop=True)
+
+
+
+def _count_excluded(df: pd.DataFrame, bad) -> None:
+    for ds, n in df.loc[bad, "dataset"].value_counts().items():
+        REPORT.setdefault(ds, {})
+        REPORT[ds][EXCLUDED] = REPORT[ds].get(EXCLUDED, 0) + int(n)
+
+
+def screen_en(df: pd.DataFrame) -> pd.DataFrame:
+    """Strain-life records with a strain ratio of 1 cannot describe a cycle and are excluded."""
+    bad = (pd.to_numeric(df["R"], errors="coerce") - 1).abs() < 1e-9
+    _count_excluded(df, bad)
+    return df[~bad].reset_index(drop=True)
+
+
+def screen_dadn(df: pd.DataFrame) -> pd.DataFrame:
+    """Crack growth curves of steel, titanium and nickel alloys that lie entirely below 1.5 MPa*sqrt(m), well under
+    the threshold of these alloys, are excluded (unit or digitising problem in the source)."""
+    mx = df.groupby("series_id")["dK_MPa_sqrtm"].transform("max")
+    bad = df["material_class"].isin(["steel", "titanium", "nickel"]) & (mx < 1.5)
+    _count_excluded(df, bad)
+    return df[~bad].reset_index(drop=True)
+
+def drop_cross_source_reprints(df: pd.DataFrame, sources: dict, min_shared: int = 4) -> pd.DataFrame:
+    """Two publications that share at least four failures (same material class, stress range within 0.5 %, life
+    within 1 %) report the same tests. The shared points are kept once: in the original publication rather than
+    a compilation, and otherwise in the earlier one."""
+    d = df.copy()
+    f = d["runout"].fillna(0) == 0
+    ks = (np.log10(d["stress_range_MPa"].astype(float)) / 0.002).round()
+    kn = (np.log10(d["N"].astype(float)) / 0.004).round()
+    d["_k"] = d["material_class"].astype(str) + "|" + ks.astype("Int64").astype(str) + "|" + kn.astype("Int64").astype(str)
+    g = d[f].groupby("_k")["source_id"].agg(lambda x: sorted(set(x)))
+    pairs: dict = {}
+    for ss in g[g.map(len).between(2, 4)]:
+        for i in range(len(ss)):
+            for j in range(i + 1, len(ss)):
+                pairs[(ss[i], ss[j])] = pairs.get((ss[i], ss[j]), 0) + 1
+
+    def rank(sid):                                   # lower rank is kept
+        m = sources.get(sid) or {}
+        compiled = "compiled in" in str(m.get("citation", ""))
+        year = m.get("year")
+        return (compiled, float(year) if year == year and year is not None else 9999.0, sid)
+
+    drop = np.zeros(len(d), bool)
+    for (a, b), c in pairs.items():
+        if c < min_shared:
+            continue
+        lose = b if rank(a) <= rank(b) else a
+        keep = a if lose == b else b
+        keys = set(d.loc[f & (d["source_id"] == keep), "_k"])
+        drop |= (f & (d["source_id"] == lose) & d["_k"].isin(keys)).to_numpy()
+    for ds, n in d.loc[drop, "dataset"].value_counts().items():
+        key = "same tests reported in two publications (kept once)"
+        REPORT.setdefault(ds, {})
+        REPORT[ds][key] = REPORT[ds].get(key, 0) + int(n)
+    print(f"cross-publication repeats removed: {int(drop.sum())}")
+    return d[~drop].drop(columns="_k").reset_index(drop=True)
+
 # --------------------------------------------------------------------------
 def finish(df: pd.DataFrame, cols: list, prefix: str) -> pd.DataFrame:
     df = df.copy()
@@ -1369,9 +1459,9 @@ def main():
         sn_parts.append(dedupe_deng(d_sn, old, sources))
         en_parts.append(d_en)
     sn_all = drop_glasses(pd.concat(sn_parts, ignore_index=True))
-    sn = finish(drop_duplicate_tests(sn_all, sources), SN_COLS, "SN")
-    en = finish(drop_glasses(pd.concat(en_parts, ignore_index=True)), EN_COLS, "EN")
-    dadn = finish(drop_glasses(pd.concat(dadn_parts, ignore_index=True)), DADN_COLS, "CG")
+    sn = finish(drop_cross_source_reprints(drop_cross_source_reprints(screen_sn(drop_duplicate_tests(sn_all, sources)), sources), sources), SN_COLS, "SN")
+    en = finish(screen_en(drop_glasses(pd.concat(en_parts, ignore_index=True))), EN_COLS, "EN")
+    dadn = finish(screen_dadn(drop_glasses(pd.concat(dadn_parts, ignore_index=True))), DADN_COLS, "CG")
     mx_raw, mx_geo = load_multiaxial(a.raw / "multiaxial" / "MultiaxialFatigueData.xlsx", sources)
     w_raw, w_geo = load_winther(Path(__file__).resolve().parent.parent / "data" / "external" /
                                 "winther2026_tableA8.csv", sources)
@@ -1397,6 +1487,14 @@ def main():
         for t in (sn, en, dadn, mx, va, c_strain):
             t["source_id"] = t["source_id"].replace(remap)
         REPORT.setdefault("Sources", {})["publications listed twice (merged by DOI)"] = len(remap)
+    # citations checked against the DOI registry (first author as registered, missing titles filled)
+    fix = pd.read_csv(ext / "citation_fixes.csv", dtype=str).fillna("")
+    for r in fix.itertuples(index=False):
+        m = src["doi"].astype(str).str.lower() == r.doi.lower()
+        if r.citation:
+            src.loc[m, "citation"] = r.citation
+        if r.title:
+            src.loc[m & src["title"].fillna("").astype(str).isin(["", "nan"]), "title"] = r.title
 
     sn.to_csv(a.out / "sn.csv", index=False, float_format="%.8g")
     en.to_csv(a.out / "en.csv", index=False, float_format="%.6g")

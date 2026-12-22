@@ -70,9 +70,7 @@ def export(name: str, cols: list[str]):
 # known limitations of each dataset, shown on the data quality cards of the sources page
 FLAGS = {
     "HCY-TiAM": ["The source files give no run-out flag; lives of 10⁷ cycles or more are treated as run-outs."],
-    "FatigueData-AM2022": ["The publisher states no licence; used with attribution to the original authors.",
-                           "Two TC11 (P-DED) da/dN sources (476 points) lie at ΔK 0.2–1.2 MPa√m, an order below the other "
-                           "titanium curves; kept as published, likely a unit or digitising issue in the source."],
+    "FatigueData-AM2022": ["The publisher states no licence; used with attribution to the original authors."],
     "FatigueData-CMA2022": ["The publisher states no licence; used with attribution.",
                             "Metallic glasses are left out (stress definitions of ribbon and bending tests differ)."],
     "Virkler1979": ["ΔK under verification: the file gives 11.7–66 MPa√m, above the range recomputed from the test loads. "

@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=e16">
+  <link rel="stylesheet" href="assets/style.css?v=e17">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -33,6 +33,7 @@
     <a href="about.html">About</a>
   </nav>
 </div></header>
+<main id="content">
 
 <div class="wrap doc" style="padding-top:24px">
   <div class="subnav"><a href="methods.html" class="on">Overview</a><a href="methods-ec3.html">Eurocode 3</a><a href="methods-iiw.html">IIW</a><a href="methods-astm.html">ASTM E739</a><a href="methods-bayes.html">Bayesian, censored</a><a href="methods-am.html">Yıldırım AM framework</a><a href="methods-crack.html">Crack growth</a><a href="methods-multiaxial.html">Multiaxial</a></div>
@@ -168,6 +169,7 @@
     <li>Stress range Δσ = 2 σ<sub>a</sub> for every row; the explorer can show either.</li>
     <li>Welded data use the nominal stress range as reported by the original study.</li>
     <li>Crack growth curves digitised with thousands of points are thinned to at most 60 points per curve.</li>
+    <li>Records whose information is insufficient or implausible for a constant amplitude analysis are excluded from the analyses. This covers, for example, tests that are not constant amplitude uniaxial tests, values outside the physical range of the material, and the same tests reported in more than one publication, which are kept once.</li>
   </ul>
 
   <h2 id="references">References</h2>
@@ -226,7 +228,8 @@
   </ul>
 
   <footer>FATLAS · Halid Can Yıldırım</footer>
+</main>
 </div>
-<script src="assets/site.js?v=e16"></script>
+<script src="assets/site.js?v=e17"></script>
 </body>
 </html>

@@ -11,7 +11,10 @@ Each release is archived on Zenodo with its own DOI.
   that disagree with their series, series that differ from comparable tests, and publications sharing identical points.
   The models run in the browser (scripts/train_ml.py, tests/ml.test.js).
 - Site on phones: menu button, collapsible filter and input panels, tables scroll inside the page, legend below the plot.
-- Sources: one entry per publication; 22 publications that were listed twice (same DOI) are merged (2,311 publications).
+- Sources: one entry per publication; 22 publications that were listed twice (same DOI) are merged. Every DOI was checked
+  against the registry and citations of the AM and CMA data sets now name the first author as registered.
+- Data: records with insufficient or implausible information for a constant amplitude analysis are excluded, and tests
+  reported in two publications are kept once (2,256 publications, 59,828 S-N records).
 - Downloads from the data explorer and the multiaxial page carry the citation, DOI and licence of each row.
 - Page descriptions and link previews for sharing; dataset metadata for search engines (About page), sitemap and a 404 page.
 - Footer on every page with version, build date and the Zenodo DOI; accessible names for all form fields.

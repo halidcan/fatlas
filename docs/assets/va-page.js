@@ -88,7 +88,7 @@
         of steel welded joints (Deul et al. 2025) reached Miner sums between <b>${fmt(s.q05, 2)}</b> (5 %) and <b>${fmt(s.q95, 1)}</b> (95 %), median <b>${fmt(s.median, 2)}</b>;
         ${(100 * s.below).toFixed(0)} % failed before D = 1. For your spectrum (without γ<sub>Mf</sub>) that is a life of
         <b>${fmt(life(s.q05), 1)}</b> to <b>${fmt(life(s.q95), 1)}</b> blocks, median <b>${fmt(life(s.median), 1)}</b>.
-        <a href="#" id="go-valid">See the tests</a>.`;
+        <a href="#" id="go-valid" style="text-decoration:underline">See the tests</a>.`;
       $("#go-valid").addEventListener("click", e => { e.preventDefault(); showTab("valid"); });
     } else host.innerHTML = `<span class="note">The comparison with test results is given for the EN 1993-1-9 and IIW (m = 3) rules.</span>`;
     drawCalc(levels, a, c, repeats, scale * gamma);

@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=e16">
+  <link rel="stylesheet" href="assets/style.css?v=e17">
 </head>
 <body>
 <header class="top"><div class="wrap wide">
@@ -72,6 +72,7 @@
   </aside>
 
   <main class="main">
+    <h1 class="sr-only">Multiaxial fatigue</h1>
     <div class="panel">
       <div class="toolbar" style="margin-bottom:6px">
         <b>Criterion</b>
@@ -102,7 +103,7 @@
     <div class="panel">
       <div class="toolbar"><b>Comparison of criteria</b><span style="margin-left:auto"></span>
         <button class="btn light small" id="dl-res">Download table (CSV)</button></div>
-      <div style="overflow-x:auto"><table class="res" id="results"></table></div>
+      <div style="overflow-x:auto" tabindex="0"><table class="res" id="results"></table></div>
       <p class="note">p = (N<sub>exp</sub>/N<sub>pred</sub>)<sup>1/m</sup> (m of the normal stress curve; of the shear curve for the shear reference and of the modified curve for MWCM), the ratio of the test strength to the predicted strength at the test life.
         p &lt; 1 is a non-conservative prediction. P<sub>NC</sub> is the probability of p &lt; 1 from a lognormal fit to p (and the observed share in brackets).
         Pedersen (2016) reports P<sub>NC</sub> from a 3-parameter Weibull fit to 351 tests in the notch system with FAT225/3 and FAT160/5; his values are shown for comparison.</p>
@@ -111,7 +112,7 @@
     <div class="panel">
       <div class="toolbar"><b>Non-proportional tests by type</b>
         <span class="note">Median prediction ratio p (n) of the selected criterion and the design-code methods, grouped by phase angle and frequency ratio. An ideal correction gives the same p for every group as for proportional loading.</span></div>
-      <div style="overflow-x:auto"><table class="res" id="np-break"></table></div>
+      <div style="overflow-x:auto" tabindex="0"><table class="res" id="np-break"></table></div>
     </div>
     <div class="panel" id="recommend">
       <div class="toolbar"><b>Recommended model for non-proportional loading</b></div>
@@ -151,7 +152,7 @@
         shift correctly). P<sub>NC</sub> is the posterior predictive probability of p &lt; 1 for a test of a new series,
         so it includes the between-series scatter τ that a pooled lognormal fit hides.</p>
       <p id="bh-summary" style="font-size:14px"></p>
-      <div style="overflow-x:auto"><table class="res" id="bh-res"></table></div>
+      <div style="overflow-x:auto" tabindex="0"><table class="res" id="bh-res"></table></div>
     </div>
 
     <div class="panel" id="bz-panel">
@@ -165,7 +166,7 @@
         optimised α is zero for every criterion, stress system and selection of these data, so the correction would
         leave the curve unchanged.</p>
       <div id="bz-plot" style="height:440px"></div>
-      <div style="overflow-x:auto"><table class="res" id="bz-res"></table></div>
+      <div style="overflow-x:auto" tabindex="0"><table class="res" id="bz-res"></table></div>
     </div>
     <div class="panel">
       <div class="toolbar"><b>Assess a load case</b>
@@ -179,7 +180,7 @@
         <label>Phase shift (°) <input type="number" id="c-ph" value="0" step="15"></label>
       </div>
       <div id="c-sketch"></div>
-      <div style="overflow-x:auto"><table class="res" id="c-res"></table></div>
+      <div style="overflow-x:auto" tabindex="0"><table class="res" id="c-res"></table></div>
       <p class="note" id="c-note"></p>
     </div>
 
@@ -188,17 +189,17 @@
         <label><input type="checkbox" id="cat-missing"> Only series not yet in FATLAS</label>
         <input type="text" id="cat-q" placeholder="Search author, material, loading" style="width:260px;padding:5px 8px;border:1px solid var(--line);border-radius:6px">
         <span class="count" id="cat-count"></span></div>
-      <div style="overflow:auto;max-height:420px"><table class="res" id="cat"></table></div>
+      <div style="overflow:auto;max-height:420px" tabindex="0"><table class="res" id="cat"></table></div>
       <p class="note">Catalogue compiled in IIW Commission XIII WG3 (229 test series). It lists what exists in the literature; only the series marked ✓ have test points in FATLAS so far.</p>
     </div>
   </main>
 </div>
 
 <script src="vendor/plotly.min.js"></script>
-<script src="assets/methods.js?v=e16"></script>
-<script src="assets/multiaxial.js?v=e16"></script>
-<script src="assets/schematics.js?v=e16"></script>
-<script src="assets/multiaxial-page.js?v=e16"></script>
-<script src="assets/site.js?v=e16"></script>
+<script src="assets/methods.js?v=e17"></script>
+<script src="assets/multiaxial.js?v=e17"></script>
+<script src="assets/schematics.js?v=e17"></script>
+<script src="assets/multiaxial-page.js?v=e17"></script>
+<script src="assets/site.js?v=e17"></script>
 </body>
 </html>
