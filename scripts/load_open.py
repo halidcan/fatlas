@@ -363,12 +363,45 @@ def _num(v):
         return np.nan
 
 
+# Names whose group the patterns below cannot tell (or get wrong), checked by hand one by one. Joints of two
+# different metals and names that do not identify the metal are left to the patterns.
+DENG_CLASS = {
+    "aluminium": [
+        "AA7075 aluminum alloy (Al-Zn-Mg-Cu alloy)", "2219 aluminum alloy (Al–Cu–Mn system)",
+        "7A52-T5 (Al-Zn-Mg-Cu) aluminum alloy", "Aluminium-lithium alloys 1460 (Al-Cu-Li)",
+        "AA7075 (Al-5.7wt.%Zn-2.5wt.%Mg-1.4wt.%Cu)", "2198-T851 Al–Cu–Li alloy", "2060 Al–Cu–Li alloy",
+        "AA2024 (Aluminum-Copper-Magnesium alloy)", "Alloy 6082 (T6 heat treatment) and Alloy 5083 (H116 tempered)",
+        "6061Al-T651", "6082Al-T4 alloy", "7050", "5083-H321", "A6N01 (6005C in ISO)", "EN-AW 6082 T6", "A6016-T4, ADC12"],
+    "magnesium": ["Mg-6%Al-1%Zn-2%Ca alloy", "Mg-4%Al-1%Ca-0.2%Mn (AX41)", "Mg-9Al-Zn-Ca (AZX911)"],
+    "steel": [
+        "AL-6XN (ASTM B688, UNS N08367)", "Low carbon 18%Cr–Ti ferritic stainless steel", "17Cr-1Mo-Ti ferritic stainless steel",
+        "Ferritic stainless steel (17Cr–1Mo–Ti)", "3.5 wt.% nickel steel (3.58Ni)", "3.5 wt.% nickel steel (3.49Ni)",
+        "STPT410", "STPT370", "SAF2205", "Xabo 890", "CR210LA-GI40/40, CR240LA-GI50/50", "TP310HCBN", "P91",
+        "22MnB5 (standard) and NbMo modified 22MnB5", "Super-duplex 2507 (EN 1.4410)", "Duplex 2205 (EN 1.4462)", "FE510",
+        "AISI H13", "AISI415 (CA6NM grade)", "RUUKKI Optim 700QL", "Fe15Mn (Fe-0.7C-15Mn-2Al)", "Fe16Mn2Al", "QStE380TM",
+        "20MoCr4", "AISI P20", "SPCEN (KS D 3512)", "Z3CN20.09M", "SSAB 700 MC Plus", "16Mn", "SMA490AW", "Ducol W30",
+        "Fortiweld", "MS1 (additively manufactured)", "HY100", "HY80", "ER70S-6 (additively manufactured)",
+        "Fe-17Mn-5Si-10Cr-4Ni-1(V,C)", "12Cr10Co3W2Mo", "CPW800", "St 52.3 N", "16MND5 (equivalent to ASME SA-508 Gr.3 Cl.1)",
+        "AISI4130 (30KhMF)", "13% Cr SMSS and 2205 DSS", "30Cr1Mo1V, 30Cr2Ni4MoV", "A105", "Rolled C-Mn", "EQ47TM",
+        "SA 387 Gr. 11 Class 2", "SPH400W", "RAFMS F82H IEA", "BS 968", "22SiMn2TiB", "SPC590R, SAC1500HP", "SPC980Y",
+        "SPC590Y", "Docol 1200 M", "SPCD", "SPCC", "SPCC, SPCD"],
+    "nickel": ["Nimonic 80A", "Alloy 718", "Alloy 617M", "Ni-based Alloy 617", "Alloy 617 (Ni-based alloy)", "IN 617",
+               "FGH96 (powder superalloy)", "Incoloy 901"],
+    "titanium": ["Ti6.5Al2Zr1Mo1V alloy (α + β microstructure)", "TC17 alloy", "Ti531C"],
+    "cast iron": ["Ductile Cast Iron (DCI)", "QT600"],
+    "cobalt": ["Co-based superalloy FSX-414"],
+    "high-entropy / MPEA": ["CoCrFeMnNi HEA", "CoCrFeNiMn-type high entropy alloy"],
+    "non-metal": ["ABS (Acrylonitrile Butadiene Styrene)", "GF/PEI (Glass Fiber/Polyetherimide)"],
+}
+_DENG_BY_NAME = {name: cls for cls, names in DENG_CLASS.items() for name in names}
+
+
 def _deng_class(base: str) -> str:
+    if base.strip() in _DENG_BY_NAME:
+        return _DENG_BY_NAME[base.strip()]
     b = base.lower()
     if re.search(r"nylon|polymer|polypropylene|talc|plastic|fiber reinforced|fibre reinforced|\bpa6|composite|cfrp|gfrp|polyamide", b):
         return "non-metal"
-    if "al-6xn" in b:                                # superaustenitic stainless steel (UNS N08367), not an Al alloy
-        return "steel"
     if re.search(r"\b(az\d|zk\d|we43|am\d0|magnes)", b):
         return "magnesium"
     if re.search(r"ti-?6al|titan|\bti\b|tc4|ta\d", b):

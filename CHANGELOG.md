@@ -8,7 +8,8 @@ Each release is archived on Zenodo with its own DOI.
 - Data explorer: every quick view can be narrowed above the plot to one material or to the parameters that matter most in
   it (detail, yield strength, R ratio, process, surface, heat treatment, source). High-entropy alloys of the same
   composition written in a different element order are listed under one name. The choice is kept in shared links.
-- AL-6XN (UNS N08367, a stainless steel; 76 welded tests) is classed as steel instead of aluminium.
+- Material class of the welded joint data set of Deng et al. checked name by name: alloys filed under a wrong or no
+  metal group are moved to the right one (list in scripts/load_open.py, DENG_CLASS), and two polymers are left out.
 - Quick views of additively manufactured alloys show additively manufactured tests only.
 - Machine learning page: strength at 2·10⁶ cycles predicted from the attributes of a joint or material by
   gradient-boosted quantile trees (5/50/95 %, validated by holding out whole publications, band calibrated to 90 %),
@@ -19,7 +20,7 @@ Each release is archived on Zenodo with its own DOI.
 - Sources: one entry per publication; 22 publications that were listed twice (same DOI) are merged. Every DOI was checked
   against the registry and citations of the AM and CMA data sets now name the first author as registered.
 - Data: records with insufficient or implausible information for a constant amplitude analysis are excluded, and tests
-  reported in two publications are kept once (2,256 publications, 59,828 S-N records).
+  reported in two publications are kept once (2,254 publications, 59,791 S-N records).
 - Downloads from the data explorer and the multiaxial page carry the citation, DOI and licence of each row.
 - Page descriptions and link previews for sharing; dataset metadata for search engines (About page), sitemap and a 404 page.
 - Footer on every page with version, build date and the Zenodo DOI; accessible names for all form fields.
