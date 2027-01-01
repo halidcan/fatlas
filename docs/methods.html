@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview · Methods · FATLAS</title>
+  <meta name="description" content="How FATLAS evaluates fatigue data: EN 1993-1-9, IIW, ASTM E739, Bayesian censored regression, yield strength correction, crack growth, multiaxial and variable amplitude methods, and local stress from finite element models.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/methods.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="Overview · Methods · FATLAS">
+  <meta property="og:description" content="How FATLAS evaluates fatigue data: EN 1993-1-9, IIW, ASTM E739, Bayesian censored regression, yield strength correction, crack growth, multiaxial and variable amplitude methods, and local stress from finite element models.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/methods.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e23">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a href="multiaxial.html">Multiaxial</a>
+    <a href="variable-amplitude.html">Variable amplitude</a>
+    <a href="local-stress.html">Local stress</a>
+    <a href="ml.html">Machine learning</a>
+    <a class="active" href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+<main id="content">
+
+<div class="wrap doc" style="padding-top:24px">
+  <div class="subnav"><a href="methods.html" class="on">Overview</a><a href="methods-ec3.html">Eurocode 3</a><a href="methods-iiw.html">IIW</a><a href="methods-astm.html">ASTM E739</a><a href="methods-bayes.html">Bayesian, censored</a><a href="methods-am.html">Yıldırım AM framework</a><a href="methods-crack.html">Crack growth</a><a href="methods-local.html">Local stress (FE)</a><a href="methods-multiaxial.html">Multiaxial</a></div>
+  <h1>Assessment methods</h1>
+  <p>FATLAS evaluates fatigue data with design codes, test standards and Bayesian inference, and calculates the local stresses of welded joints with finite element models. Each method has its own
+    page with the background needed to assess fatigue with it, the rules as implemented in the browser and, for the
+    design codes, a design check. The fits run on the points selected in the <a href="explorer.html">data explorer</a>,
+    on the pooled selection or for each colour group; the explorer only offers a method where it applies.</p>
+  <div class="mcards">
+    <a href="methods-ec3.html"><b>Eurocode 3</b><span>EN 1993-1-9:2025 detail categories, design curves, partial factors and a design check.</span></a>
+    <a href="methods-iiw.html"><b>IIW</b><span>IIW FAT classes, stress approaches, thickness and mean stress effects, post-weld treatment and a design check.</span></a>
+    <a href="methods-astm.html"><b>ASTM E739</b><span>Statistical analysis of linear S-N and ε-N data: fit, confidence band, replication and linearity test.</span></a>
+    <a href="methods-bayes.html"><b>Bayesian, censored</b><span>Bayesian S-N regression that keeps run-outs as censored data and gives characteristic curves.</span></a>
+    <a href="methods-am.html"><b>Yıldırım AM framework</b><span>SWT correction, yield strength correction and Bayesian model for additively manufactured metals.</span></a>
+    <a href="methods-crack.html"><b>Crack growth</b><span>Paris law fits and IIW reference crack growth laws and thresholds.</span></a>
+    <a href="methods-local.html"><b>Local stress (FE)</b><span>Hot spot stress and effective notch stress at the weld toe and the weld root, from finite element models run in the browser, with IIW classes for as-welded, TIG-dressed and HFMI-treated joints.</span></a>
+    <a href="methods-multiaxial.html"><b>Multiaxial</b><span>Criteria for welded joints under combined normal and shear stress, and the recommended non-proportional model.</span></a>
+    <a href="variable-amplitude.html#calc"><b>Variable amplitude</b><span>Rainflow counting, Palmgren-Miner damage with EN 1993-1-9 and IIW curves, damage-equivalent stress range, and Miner sums of 277 tests.</span></a>
+    <a href="ml.html#how"><b>Machine learning</b><span>Gradient-boosted quantile trees for the strength at 2·10⁶ cycles, validated by holding out whole publications; similarity search and data checks.</span></a>
+  </div>
+
+  <h2>Which method for which data</h2>
+  <table>
+    <tr><th>Data</th><th>Design and evaluation</th><th>Statistics</th></tr>
+    <tr><td>Welded steel joints (nominal, hot-spot or notch stress)</td><td><a href="methods-iiw.html">IIW</a>, <a href="methods-ec3.html">EN 1993-1-9:2025</a></td><td><a href="methods-bayes.html">Bayesian censored</a>, <a href="methods-astm.html">ASTM E739</a></td></tr>
+    <tr><td>Post-weld treated joints (HFMI, TIG, grinding)</td><td><a href="methods-iiw.html#improvement">IIW improvement rules, HFMI guideline</a></td><td><a href="methods-bayes.html">Bayesian censored</a></td></tr>
+    <tr><td>Welded aluminium joints</td><td><a href="methods-iiw.html">IIW</a> (aluminium FAT classes)</td><td><a href="methods-bayes.html">Bayesian censored</a>, <a href="methods-astm.html">ASTM E739</a></td></tr>
+    <tr><td>Additively manufactured and other unwelded metals (S-N)</td><td>no design curve in EN 1993-1-9:2025 or IIW</td><td><a href="methods-am.html">Yıldırım AM framework</a>, <a href="methods-bayes.html">Bayesian censored</a>, <a href="methods-astm.html">ASTM E739</a></td></tr>
+    <tr><td>Strain-life (ε-N)</td><td>–</td><td><a href="methods-astm.html">ASTM E739</a> on log ε<sub>a</sub></td></tr>
+    <tr><td>Crack growth (da/dN-ΔK)</td><td><a href="methods-crack.html">IIW reference laws</a></td><td><a href="methods-crack.html">Paris fit</a></td></tr>
+    <tr><td>Combined normal and shear stress in welds</td><td><a href="methods-multiaxial.html">EN 1993-1-9:2025, IIW, DNV, ASME, FKM criteria</a></td><td><a href="multiaxial.html">Bayesian S-N curve of the equivalent stress</a></td></tr>
+    <tr><td>A new joint or material without own tests</td><td><a href="ml.html">Machine learning prediction (planning, not design)</a></td><td><a href="ml.html#sim">Comparable published series</a></td></tr>
+    <tr><td>Weld detail given by its dimensions, without a nominal stress class</td><td><a href="local-stress.html">Hot spot and notch stress to IIW, from a finite element model</a></td><td><a href="methods-local.html">Tests of similar joints in the S-N plots</a></td></tr>
+    <tr><td>Welds without full penetration (failure from the weld root)</td><td><a href="local-stress.html">Notch stress at the root to IIW</a></td><td>–</td></tr>
+    <tr><td>Variable amplitude loading of welded joints</td><td><a href="variable-amplitude.html">EN 1993-1-9:2025 and IIW damage summation</a></td><td><a href="variable-amplitude.html#valid">Miner sums at failure of 277 tests</a></td></tr>
+  </table>
+
+  <h2 id="read-sn">How to read an S-N diagram</h2>
+  <p>Each circle is one test: the stress range applied and the number of cycles to failure, both on log scales.
+    The methods on this site fit lines to such points and turn them into design values.</p>
+  <figure class="sn-fig">
+<svg viewBox="0 0 700 390" class="sn-explain" role="img" aria-label="Annotated S-N diagram">
+<defs><clipPath id="snclip"><rect x="80" y="30" width="540" height="300"/></clipPath><marker id="snar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<line x1="80.0" y1="30" x2="80.0" y2="330" stroke="#e5e8ee"/>
+<text x="80.0" y="346" font-size="11" text-anchor="middle">10<tspan dy="-5" font-size="8">4</tspan></text>
+<line x1="215.0" y1="30" x2="215.0" y2="330" stroke="#e5e8ee"/>
+<text x="215.0" y="346" font-size="11" text-anchor="middle">10<tspan dy="-5" font-size="8">5</tspan></text>
+<line x1="350.0" y1="30" x2="350.0" y2="330" stroke="#e5e8ee"/>
+<text x="350.0" y="346" font-size="11" text-anchor="middle">10<tspan dy="-5" font-size="8">6</tspan></text>
+<line x1="485.0" y1="30" x2="485.0" y2="330" stroke="#e5e8ee"/>
+<text x="485.0" y="346" font-size="11" text-anchor="middle">10<tspan dy="-5" font-size="8">7</tspan></text>
+<line x1="620.0" y1="30" x2="620.0" y2="330" stroke="#e5e8ee"/>
+<text x="620.0" y="346" font-size="11" text-anchor="middle">10<tspan dy="-5" font-size="8">8</tspan></text>
+<line x1="80" y1="330.0" x2="620" y2="330.0" stroke="#e5e8ee"/>
+<text x="74" y="334.0" font-size="11" text-anchor="end">20</text>
+<line x1="80" y1="289.4" x2="620" y2="289.4" stroke="#e5e8ee"/>
+<text x="74" y="293.4" font-size="11" text-anchor="end">30</text>
+<line x1="80" y1="238.2" x2="620" y2="238.2" stroke="#e5e8ee"/>
+<text x="74" y="242.2" font-size="11" text-anchor="end">50</text>
+<line x1="80" y1="168.8" x2="620" y2="168.8" stroke="#e5e8ee"/>
+<text x="74" y="172.8" font-size="11" text-anchor="end">100</text>
+<line x1="80" y1="99.4" x2="620" y2="99.4" stroke="#e5e8ee"/>
+<text x="74" y="103.4" font-size="11" text-anchor="end">200</text>
+<line x1="80" y1="30.0" x2="620" y2="30.0" stroke="#e5e8ee"/>
+<text x="74" y="34.0" font-size="11" text-anchor="end">400</text>
+<rect x="80" y="30" width="540" height="300" fill="none" stroke="#888"/>
+<text x="350.0" y="366" font-size="12" text-anchor="middle">Number of cycles N (log scale)</text>
+<text x="22" y="180.0" font-size="12" text-anchor="middle" transform="rotate(-90 22 180.0)">Stress range Δσ, MPa (log scale)</text>
+<g clip-path="url(#snclip)">
+<polygon points="80.0,-42.3 86.7,-38.5 93.5,-34.6 100.3,-30.8 107.0,-27.0 113.8,-23.1 120.5,-19.3 127.2,-15.4 134.0,-11.6 140.8,-7.7 147.5,-3.9 154.2,-0.1 161.0,3.8 167.8,7.6 174.5,11.5 181.2,15.3 188.0,19.2 194.7,23.0 201.5,26.8 208.3,30.7 215.0,34.5 221.7,38.4 228.5,42.2 235.3,46.1 242.0,49.9 248.8,53.7 255.5,57.6 262.2,61.4 269.0,65.3 275.8,69.1 282.5,73.0 289.2,76.8 296.0,80.6 302.8,84.5 309.5,88.3 316.2,92.2 323.0,96.0 329.7,99.9 336.5,103.7 343.2,107.5 350.0,111.4 356.8,115.2 363.5,119.1 370.3,122.9 377.0,126.8 383.8,130.6 390.5,134.4 397.2,138.3 404.0,142.1 410.8,146.0 417.5,149.8 424.3,153.7 431.0,157.5 437.8,161.4 444.5,165.2 451.2,169.0 458.0,172.9 464.7,176.7 471.5,180.6 478.2,184.4 485.0,188.3 485.0,256.8 478.2,253.0 471.5,249.2 464.7,245.3 458.0,241.5 451.2,237.6 444.5,233.8 437.8,229.9 431.0,226.1 424.3,222.3 417.5,218.4 410.8,214.6 404.0,210.7 397.2,206.9 390.5,203.0 383.8,199.2 377.0,195.4 370.3,191.5 363.5,187.7 356.8,183.8 350.0,180.0 343.2,176.1 336.5,172.3 329.7,168.5 323.0,164.6 316.2,160.8 309.5,156.9 302.8,153.1 296.0,149.2 289.2,145.4 282.5,141.6 275.8,137.7 269.0,133.9 262.2,130.0 255.5,126.2 248.8,122.3 242.0,118.5 235.3,114.7 228.5,110.8 221.7,107.0 215.0,103.1 208.3,99.3 201.5,95.4 194.7,91.6 188.0,87.8 181.2,83.9 174.5,80.1 167.8,76.2 161.0,72.4 154.2,68.5 147.5,64.7 140.8,60.9 134.0,57.0 127.2,53.2 120.5,49.3 113.8,45.5 107.0,41.6 100.3,37.8 93.5,33.9 86.7,30.1 80.0,26.3" fill="#1f4e9c" opacity="0.07"/>
+<polyline points="80.0,-8.0 86.7,-4.2 93.5,-0.3 100.3,3.5 107.0,7.3 113.8,11.2 120.5,15.0 127.2,18.9 134.0,22.7 140.8,26.6 147.5,30.4 154.2,34.2 161.0,38.1 167.8,41.9 174.5,45.8 181.2,49.6 188.0,53.5 194.7,57.3 201.5,61.1 208.3,65.0 215.0,68.8 221.7,72.7 228.5,76.5 235.3,80.4 242.0,84.2 248.8,88.0 255.5,91.9 262.2,95.7 269.0,99.6 275.8,103.4 282.5,107.3 289.2,111.1 296.0,114.9 302.8,118.8 309.5,122.6 316.2,126.5 323.0,130.3 329.7,134.2 336.5,138.0 343.2,141.8 350.0,145.7 356.8,149.5 363.5,153.4 370.3,157.2 377.0,161.1 383.8,164.9 390.5,168.7 397.2,172.6 404.0,176.4 410.8,180.3 417.5,184.1 424.3,188.0 431.0,191.8 437.8,195.6 444.5,199.5 451.2,203.3 458.0,207.2 464.7,211.0 471.5,214.9 478.2,218.7 485.0,222.6 491.8,223.1 498.5,223.6 505.3,224.1 512.0,224.6 518.8,225.2 525.5,225.7 532.2,226.2 539.0,226.7 545.8,227.3 552.5,227.8 559.3,228.3 566.0,228.8 572.8,229.4 579.5,229.9 586.2,230.4 593.0,230.9 599.8,231.5 606.5,232.0 613.2,232.5 620.0,233.0" fill="none" stroke="#1f4e9c" stroke-width="2"/>
+<polyline points="80.0,26.3 86.7,30.1 93.5,33.9 100.3,37.8 107.0,41.6 113.8,45.5 120.5,49.3 127.2,53.2 134.0,57.0 140.8,60.9 147.5,64.7 154.2,68.5 161.0,72.4 167.8,76.2 174.5,80.1 181.2,83.9 188.0,87.8 194.7,91.6 201.5,95.4 208.3,99.3 215.0,103.1 221.7,107.0 228.5,110.8 235.3,114.7 242.0,118.5 248.8,122.3 255.5,126.2 262.2,130.0 269.0,133.9 275.8,137.7 282.5,141.6 289.2,145.4 296.0,149.2 302.8,153.1 309.5,156.9 316.2,160.8 323.0,164.6 329.7,168.5 336.5,172.3 343.2,176.1 350.0,180.0 356.8,183.8 363.5,187.7 370.3,191.5 377.0,195.4 383.8,199.2 390.5,203.0 397.2,206.9 404.0,210.7 410.8,214.6 417.5,218.4 424.3,222.3 431.0,226.1 437.8,229.9 444.5,233.8 451.2,237.6 458.0,241.5 464.7,245.3 471.5,249.2 478.2,253.0 485.0,256.8 491.8,257.4 498.5,257.9 505.3,258.4 512.0,258.9 518.8,259.5 525.5,260.0 532.2,260.5 539.0,261.0 545.8,261.6 552.5,262.1 559.3,262.6 566.0,263.1 572.8,263.7 579.5,264.2 586.2,264.7 593.0,265.2 599.8,265.8 606.5,266.3 613.2,266.8 620.0,267.3" fill="none" stroke="#c62828" stroke-width="2.2"/>
+<circle cx="411.3" cy="170.1" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="427.6" cy="182.0" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="394.5" cy="194.9" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="278.2" cy="87.9" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="262.5" cy="93.0" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="410.6" cy="164.2" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="421.7" cy="179.4" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="225.8" cy="69.4" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="255.6" cy="83.7" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="365.2" cy="176.4" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="348.1" cy="159.4" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="208.0" cy="80.0" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="254.9" cy="76.3" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="297.7" cy="106.7" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="335.3" cy="130.8" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="453.9" cy="191.5" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="233.3" cy="68.3" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="354.9" cy="160.8" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="178.1" cy="72.1" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="215.4" cy="81.0" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="296.6" cy="130.5" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<circle cx="359.0" cy="141.7" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<polygon points="481.0,212.7 489.0,216.7 481.0,220.7" fill="#333"/>
+<line x1="489.0" y1="216.7" x2="503.0" y2="216.7" stroke="#333" marker-end="url(#snar)"/>
+<polygon points="481.0,219.4 489.0,223.4 481.0,227.4" fill="#333"/>
+<line x1="489.0" y1="223.4" x2="503.0" y2="223.4" stroke="#333" marker-end="url(#snar)"/>
+<polygon points="481.0,230.3 489.0,234.3 481.0,238.3" fill="#333"/>
+<line x1="489.0" y1="234.3" x2="503.0" y2="234.3" stroke="#333" marker-end="url(#snar)"/>
+<line x1="390.6" y1="203.1" x2="390.6" y2="330" stroke="#c62828" stroke-dasharray="4 3"/>
+<line x1="80" y1="203.1" x2="390.6" y2="203.1" stroke="#c62828" stroke-dasharray="4 3"/>
+<circle cx="390.6" cy="203.1" r="4.5" fill="#c62828"/>
+</g>
+<text x="86" y="197.1" font-size="11.5" fill="#c62828">FAT 71 = characteristic Δσ at 2·10⁶ cycles</text>
+<circle cx="485.0" cy="256.8" r="4.5" fill="none" stroke="#c62828" stroke-width="1.6"/>
+
+<g font-size="11.5">
+<rect x="356" y="38" width="258" height="84" fill="#fff" stroke="#d5dae2"/>
+<line x1="366" y1="54" x2="390" y2="54" stroke="#1f4e9c" stroke-width="2"/><text x="396" y="58">Mean curve, 50 % survival</text>
+<line x1="366" y1="72" x2="390" y2="72" stroke="#c62828" stroke-width="2.2"/><text x="396" y="76">Characteristic curve (95 % survival,</text>
+<text x="396" y="89">75 % confidence): design basis</text>
+<circle cx="378" cy="104" r="3.4" fill="#fff" stroke="#333" stroke-width="1.2"/><text x="386" y="108">failure</text>
+<polygon points="450,100 458,104 450,108" fill="#333"/><text x="464" y="108">run-out (no failure)</text>
+</g>
+<text x="90" y="296" font-size="11.5" fill="#1f4e9c">Slope m = 3: halving Δσ</text>
+<text x="90" y="309" font-size="11.5" fill="#1f4e9c">gives 2³ = 8 times the life</text>
+<line x1="520" y1="298" x2="490" y2="288" stroke="#c62828" stroke-width="0.9" marker-end="url(#snar)"/>
+<text x="612" y="301" font-size="11.5" fill="#c62828" text-anchor="end">Knee point at 10⁷ cycles;</text>
+<text x="612" y="313" font-size="11.5" fill="#c62828" text-anchor="end">beyond it m = 22 (variable</text>
+<text x="612" y="325" font-size="11.5" fill="#c62828" text-anchor="end">amplitude) or a fatigue limit</text>
+</svg>
+  <figcaption>Illustration with made-up points, for an IIW detail of class FAT 71.</figcaption></figure>
+
+  <h2>Notation</h2>
+  <p>Δσ is the stress range, Δτ the shear stress range, σ<sub>a</sub> = Δσ/2 the amplitude, N the number of cycles,
+    ε<sub>a</sub> the strain amplitude, R = σ<sub>min</sub>/σ<sub>max</sub> the stress ratio. All S-N fits work in
+    log<sub>10</sub> space:</p>
+  <div class="eq">log N = log C − m · log Δσ + e,&nbsp;&nbsp;&nbsp; e ~ Normal(0, s)</div>
+  <p>A characteristic value is the 95 % survival fractile estimated with 75 % confidence (IIW, EN 1993-1-9:2025); the
+    FAT class or detail category is the characteristic stress range at 2·10⁶ cycles. The source code is in
+    <code>assets/methods.js</code> (fits) and <code>assets/codes.js</code> (design checks).</p>
+
+  <h2>Data conventions</h2>
+  <ul>
+    <li>Stress range Δσ = 2 σ<sub>a</sub> for every row; the explorer can show either.</li>
+    <li>Welded data use the nominal stress range as reported by the original study.</li>
+    <li>Crack growth curves digitised with thousands of points are thinned to at most 60 points per curve.</li>
+    <li>Records whose information is insufficient or implausible for a constant amplitude analysis are excluded from the analyses. This covers, for example, tests that are not constant amplitude uniaxial tests, values outside the physical range of the material, and the same tests reported in more than one publication, which are kept once.</li>
+  </ul>
+
+  <h2 id="references">References</h2>
+  <p>Literature behind the methods and data on this site. Data sources of individual test series are listed on the <a href="sources.html">sources page</a>.</p>
+  <h3>Design rules and guidelines</h3>
+  <ul class="refs">
+    <li>European Committee for Standardization (2025). EN 1993-1-9:2025, Eurocode 3: Design of steel structures, Part 1-9: Fatigue.</li>
+    <li>Hobbacher, A.F. and Baumgartner, J. (2024). Recommendations for Fatigue Design of Welded Joints and Components, 3rd ed. IIW Collection, Springer Cham. International Institute of Welding 2024; eBook ISBN 978-3-031-57667-6, hardcover ISBN 978-3-031-57666-9. <a href="https://doi.org/10.1007/978-3-031-57667-6">doi:10.1007/978-3-031-57667-6</a></li>
+    <li>Fricke, W. (2012). IIW Recommendations for the Fatigue Assessment of Welded Structures by Notch Stress Analysis, IIW-2006-09. Woodhead Publishing. <a href="https://doi.org/10.1533/9780857098566">doi:10.1533/9780857098566</a></li>
+    <li>Marquis, G.B. and Barsoum, Z. (2016). IIW Recommendations on High Frequency Mechanical Impact (HFMI) Treatment for Improving the Fatigue Strength of Welded Joints. Springer Singapore, 1-34. <a href="https://doi.org/10.1007/978-981-10-2504-4_1">doi:10.1007/978-981-10-2504-4_1</a></li>
+    <li>Marquis, G.B., Barsoum, Z. and Leitner, M. (2025). New developments and guideline updates for HFMI treatment for improving the fatigue strength of welded joints. Welding in the World 69(8), 2195-2211. <a href="https://doi.org/10.1007/s40194-024-01882-7">doi:10.1007/s40194-024-01882-7</a></li>
+    <li>Yıldırım, H.C. and Marquis, G.B. (2012). Fatigue strength improvement factors for high strength steel welded joints treated by high frequency mechanical impact. International Journal of Fatigue 44, 168-176. <a href="https://doi.org/10.1016/j.ijfatigue.2012.05.002">doi:10.1016/j.ijfatigue.2012.05.002</a></li>
+    <li>Yıldırım, H.C. (2015). Review of fatigue data for welds improved by tungsten inert gas dressing. International Journal of Fatigue 79, 36-45. <a href="https://doi.org/10.1016/j.ijfatigue.2015.04.017">doi:10.1016/j.ijfatigue.2015.04.017</a></li>
+    <li>Yıldırım, H.C. (2026). Fatigue design of TIG-dressed welded steel joints: reassessment of nominal-stress classes and evaluation of local-stress approaches. Manuscript submitted for publication.</li>
+  </ul>
+  <h3>Post-weld treatment and welded joint data (background to the welded data sets)</h3>
+  <ul class="refs">
+    <li>Yıldırım, H.C. (2014). Fatigue strength assessment of HFMI-treated butt welds by the effective notch stress method. Welding in the World 58(3), 279-288. <a href="https://doi.org/10.1007/s40194-014-0113-3">doi:10.1007/s40194-014-0113-3</a></li>
+    <li>Yıldırım, H.C. and Marquis, G.B. (2014). Fatigue design of axially-loaded high frequency mechanical impact treated welds by the effective notch stress method. Materials and Design 58, 543-550. <a href="https://doi.org/10.1016/j.matdes.2014.02.001">doi:10.1016/j.matdes.2014.02.001</a></li>
+    <li>Yıldırım, H.C. (2017). Recent results on fatigue strength improvement of high-strength steel welded joints. International Journal of Fatigue 101, 408-420. <a href="https://doi.org/10.1016/j.ijfatigue.2016.10.026">doi:10.1016/j.ijfatigue.2016.10.026</a></li>
+    <li>Baumgartner, J., Yıldırım, H.C. and Barsoum, Z. (2019). Fatigue strength assessment of TIG-dressed welded steel joints by local approaches. International Journal of Fatigue 126, 72-78. <a href="https://doi.org/10.1016/j.ijfatigue.2019.04.038">doi:10.1016/j.ijfatigue.2019.04.038</a></li>
+    <li>Braun, M. and Wang, X. (2021). A review of fatigue test data on weld toe grinding and weld profiling. International Journal of Fatigue 145, 106073. <a href="https://doi.org/10.1016/j.ijfatigue.2020.106073">doi:10.1016/j.ijfatigue.2020.106073</a></li>
+    <li>Pedersen, M.M., Mouritsen, O.Ø., Hansen, M.R., Andersen, J.G. and Wenderby, J. (2010). Re-analysis of fatigue data for welded joints using the notch stress approach. International Journal of Fatigue 32(10), 1620-1626. <a href="https://doi.org/10.1016/j.ijfatigue.2010.03.001">doi:10.1016/j.ijfatigue.2010.03.001</a></li>
+    <li>Al-Karawi, H., von Bock und Polach, R.U.F. and Al-Emrani, M. (2020). Fatigue crack repair in welded structures via tungsten inert gas remelting and high frequency mechanical impact. Journal of Constructional Steel Research 172, 106200. <a href="https://doi.org/10.1016/j.jcsr.2020.106200">doi:10.1016/j.jcsr.2020.106200</a> (test data not yet in FATLAS)</li>
+    <li>Duchet, M., Haouas, J., Gibeau, E., Pechenot, F., Honecker, C., Munier, R. and Weber, B. (2019). Improvement of the fatigue strength of welds for lightweight chassis application made of advanced high strength steels. Procedia Structural Integrity 19, 585-594. <a href="https://doi.org/10.1016/j.prostr.2019.12.063">doi:10.1016/j.prostr.2019.12.063</a> (test data not yet in FATLAS)</li>
+    <li>Wu, L.C. and Wang, D.P. (2012). Improve the fatigue performance of welded joints with undercuts by TIG dressing treatment. Advanced Materials Research 472-475, 1300-1304. <a href="https://doi.org/10.4028/www.scientific.net/AMR.472-475.1300">doi:10.4028/www.scientific.net/AMR.472-475.1300</a> (test data not yet in FATLAS)</li>
+  </ul>
+  <h3>Additive manufacturing, multi-principal element alloys and crack growth</h3>
+  <ul class="refs">
+    <li>Yıldırım, H.C. (2026). Knowledge-infused probabilistic modelling for decision support in metal additive manufacturing. Knowledge-Based Systems 335, 115212. <a href="https://doi.org/10.1016/j.knosys.2025.115212">doi:10.1016/j.knosys.2025.115212</a></li>
+    <li>Johnsen, A.R., Petersen, J.E., Pedersen, M.M. and Yıldırım, H.C. (2024). Factors affecting the fatigue strength of additively manufactured Ti-6Al-4V parts. Welding in the World 68(2), 361-409. <a href="https://doi.org/10.1007/s40194-023-01604-5">doi:10.1007/s40194-023-01604-5</a></li>
+    <li>Yıldırım, H.C. and Liaw, P.K. (2024). Data-driven conditional probability to predict fatigue properties of multi-principal element alloys (MPEAs). Computer Methods in Applied Mechanics and Engineering 432, 117358. <a href="https://doi.org/10.1016/j.cma.2024.117358">doi:10.1016/j.cma.2024.117358</a></li>
+    <li>Yıldırım, H.C. (2025). Predicting fast crack propagation in welded steel plates with random flaws using recurrent neural networks. Advanced Engineering Informatics 68, 103671. <a href="https://doi.org/10.1016/j.aei.2025.103671">doi:10.1016/j.aei.2025.103671</a></li>
+    <li>Wang, L., Zhu, S.-P., Wu, B., Xu, Z., Luo, C. and Wang, Q. (2025). Multi-fidelity physics-informed machine learning framework for fatigue life prediction of additive manufactured materials. Computer Methods in Applied Mechanics and Engineering 439, 117924. <a href="https://doi.org/10.1016/j.cma.2025.117924">doi:10.1016/j.cma.2025.117924</a></li>
+    <li>Gelman, A., Simpson, D. and Betancourt, M. (2017). The prior can often only be understood in the context of the likelihood. Entropy 19(10), 555. <a href="https://doi.org/10.3390/e19100555">doi:10.3390/e19100555</a></li>
+  </ul>
+  <h3>Multiaxial fatigue</h3>
+  <ul class="refs">
+    <li>Pedersen, M.M. (2016). Multiaxial fatigue assessment of welded joints using the notch stress approach. International Journal of Fatigue 83, 269-279.</li>
+    <li>Winther, N.B., Larsen, M.L., Jensen, S.M., Andreasen, J.H. and Schjødt-Thomsen, J. (2026). Multiaxial fatigue testing of welded steel joints under frequency- and phase-shifted non-proportional loading. International Journal of Fatigue 209, 109580. <a href="https://doi.org/10.1016/j.ijfatigue.2026.109580">doi:10.1016/j.ijfatigue.2026.109580</a></li>
+    <li>Morettini, G., Chiocca, A., &amp; Janssens, K. (2026). Multiaxial Fatigue Dataset for Benchmark and Verification of Multiaxial Criteria (COST Action CA23109 - WG4.3 - Fatigue Estimation. Load Multiaxiality Effect) [Dataset]. Zenodo. <a href="https://doi.org/10.5281/zenodo.23083493">https://doi.org/10.5281/zenodo.23083493</a></li>
+    <li>Papuga, J. FatLim: database of multiaxial fatigue limits of metals (FatLim4Metals21). PragTic. <a href="https://www.pragtic.com/">https://www.pragtic.com/</a></li>
+    <li>Winther, N.B., Bauer, N.M., Faß, M., Baumgartner, J., Andreasen, J.H. and Schjødt-Thomsen, J. (2026). Non-proportional fatigue stress criteria in welded joints: a design code perspective. Welding in the World 70, 1949-1970. <a href="https://doi.org/10.1007/s40194-026-02378-2">doi:10.1007/s40194-026-02378-2</a></li>
+    <li>Wei, Z. and Dong, P. (2010). Multiaxial fatigue life assessment of welded structures. Engineering Fracture Mechanics 77, 3011.</li>
+  </ul>
+  <h3>Data-driven fatigue life prediction (related work)</h3>
+  <ul class="refs">
+    <li>Gan, L., Fan, Z.-M., Wu, H. and Zhong, Z. (2025). Prediction of multiaxial fatigue life with a data-driven knowledge transfer model. International Journal of Fatigue 190, 108636. <a href="https://doi.org/10.1016/j.ijfatigue.2024.108636">doi:10.1016/j.ijfatigue.2024.108636</a></li>
+    <li>Liao, H., Pan, J., Su, X., Sun, X. and Chen, X. (2025). A path-dependent adaptive physics-informed neural network for multiaxial fatigue life prediction. International Journal of Fatigue 193, 108799. <a href="https://doi.org/10.1016/j.ijfatigue.2024.108799">doi:10.1016/j.ijfatigue.2024.108799</a></li>
+    <li>Sun, X., Zhou, K., Shi, S., Song, K. and Chen, X. (2022). A new cyclical generative adversarial network based data augmentation method for multiaxial fatigue life prediction. International Journal of Fatigue 162, 106996. <a href="https://doi.org/10.1016/j.ijfatigue.2022.106996">doi:10.1016/j.ijfatigue.2022.106996</a></li>
+    <li>Zhang, D., Dai, W. and Ding, Y. (2025). Bayesian optimization-based physics-informed neural network for adaptive prediction of multiaxial fatigue life in metallic materials. Fatigue and Fracture of Engineering Materials and Structures. <a href="https://doi.org/10.1111/ffe.70101">doi:10.1111/ffe.70101</a></li>
+    <li>Zhang, P. and Tang, K. (2025). A TCN-based feature fusion framework for multiaxial fatigue life prediction: bridging loading dynamics and material characteristics. International Journal of Fatigue 197, 108915. <a href="https://doi.org/10.1016/j.ijfatigue.2025.108915">doi:10.1016/j.ijfatigue.2025.108915</a></li>
+    <li>Zhang, P., Wang, A. and Tang, K. (2025). Cross-material transfer learning for multiaxial fatigue prediction: a data-efficient adaptive framework. Engineering Fracture Mechanics 326, 111372. <a href="https://doi.org/10.1016/j.engfracmech.2025.111372">doi:10.1016/j.engfracmech.2025.111372</a></li>
+    <li>Jiang, L., Hu, Y., Li, H., Shao, X., Zhang, X., Kan, Q. and Kang, G. (2025). A cGAN-based fatigue life prediction of 316 austenitic stainless steel in high-temperature and high-pressure water environments. International Journal of Fatigue 190, 108633. <a href="https://doi.org/10.1016/j.ijfatigue.2024.108633">doi:10.1016/j.ijfatigue.2024.108633</a></li>
+    <li>Li, S.-G., Chen, Q.-R., Huang, L. et al. (2024). Data-driven approach to predict the fatigue properties of ferrous metal materials using the cGAN and machine-learning algorithms. Advances in Manufacturing 12(3), 447-464. <a href="https://doi.org/10.1007/s40436-024-00491-3">doi:10.1007/s40436-024-00491-3</a></li>
+    <li>Lu, N., Liu, X., Luo, Y. and Liu, Y. (2025). A small-sample fatigue life prediction framework for welded joints in orthotropic steel decks using data augmentation and CNN-based feature learning. Ocean Engineering 341, 122628. <a href="https://doi.org/10.1016/j.oceaneng.2025.122628">doi:10.1016/j.oceaneng.2025.122628</a></li>
+  </ul>
+
+  <footer>FATLAS · Halid Can Yıldırım</footer>
+</main>
+</div>
+<script src="assets/site.js?v=e23"></script>
+</body>
+</html>

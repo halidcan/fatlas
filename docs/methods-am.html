@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yıldırım AM framework · Methods · FATLAS</title>
+  <meta name="description" content="The yield strength correction and Bayesian framework for fatigue of additively manufactured alloys, as implemented in FATLAS.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/methods-am.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="Yıldırım AM framework · Methods · FATLAS">
+  <meta property="og:description" content="The yield strength correction and Bayesian framework for fatigue of additively manufactured alloys, as implemented in FATLAS.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/methods-am.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e23">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a href="multiaxial.html">Multiaxial</a>
+    <a href="variable-amplitude.html">Variable amplitude</a>
+    <a href="local-stress.html">Local stress</a>
+    <a href="ml.html">Machine learning</a>
+    <a class="active" href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+<main id="content">
+
+<div class="wrap doc" style="padding-top:24px">
+  <div class="subnav"><a href="methods.html">Overview</a><a href="methods-ec3.html">Eurocode 3</a><a href="methods-iiw.html">IIW</a><a href="methods-astm.html">ASTM E739</a><a href="methods-bayes.html">Bayesian, censored</a><a href="methods-am.html" class="on">Yıldırım AM framework</a><a href="methods-crack.html">Crack growth</a><a href="methods-local.html">Local stress (FE)</a><a href="methods-multiaxial.html">Multiaxial</a></div>
+  <h1>Yıldırım AM framework: SWT, yield strength correction and Bayesian model</h1>
+  <p>A browser port of the framework in Yıldırım, <i>Knowledge-infused probabilistic modelling for decision
+    support in metal additive manufacturing</i> (2025), step by step. Run it
+    per material (colour by material, fit each group):</p>
+  <ol>
+    <li><b>Filters.</b> Run-outs are kept by default (tick the option to remove them); lives outside the 2nd–98th percentile removed; points with
+      σ<sub>a</sub> ≥ 0.9 σ<sub>y</sub> removed.</li>
+    <li><b>SWT load-ratio correction.</b> σ<sub>a,SWT</sub> = k<sub>R</sub> σ<sub>a</sub>,
+      k<sub>R</sub> = √(2/(1 − R)), capped at 2 in the correction stage.</li>
+    <li><b>Reference S-N curve.</b> Robust iteratively reweighted fit of log N on log σ<sub>a,SWT</sub>
+      (N between 10² and 10⁹), giving m and σ<sub>a,50%</sub> at 2·10⁶ cycles.</li>
+    <li><b>Yield strength correction.</b> For each point, the fictitious stress at 2·10⁶ and its deviation
+      μ<sub>i</sub> = log(σ<sub>fict,i</sub>/σ<sub>a,50%</sub>); the correction
+      c<sub>i</sub> = α μ<sub>i</sub> (σ<sub>y,i</sub> − σ<sub>y,0</sub>)/σ<sub>y,0</sub> with σ<sub>y,0</sub>
+      the median yield strength; α ∈ [0, 0.2] minimises the life-weighted RMSE plus 0.1 α² and a penalty on
+      corrections beyond ±50 %; the final stresses are bounded to ±20 % of the SWT value.</li>
+    <li><b>Bayesian model.</b> log σ<sub>a,corr</sub> against log N with a heteroscedastic normal likelihood:
+      mean quadratic and log standard deviation linear in log N, Normal(0, 1) priors on standardised data,
+      sampled by Metropolis. The dotted band is epistemic (uncertainty of the mean), the dashed band is the
+      95 % predictive interval (aleatoric + epistemic), as in the paper's Case 4.</li>
+    <li><b>Benchmark.</b> The paper's closed-form Bayesian linear regression is reported alongside.</li>
+  </ol>
+  <p class="note">The browser runs a compact heteroscedastic Bayesian model so that the fit takes seconds; the
+    reference fit and α are the same as in the paper's script.</p>
+
+  <h2 id="yield-groups">Yield strength correction with the Bayesian model, other material groups</h2>
+  <p>The full framework, yield strength correction followed by the Bayesian model, was applied unchanged to every
+    group in the database with enough tests and a spread of yield strength (<code>scripts/yield_correction.py</code>
+    and <code>scripts/yield_bayes.js</code>, results in <a href="data/yield_correction.json">data/yield_correction.json</a>).
+    Each group is fitted twice with the same Bayesian model: with the optimised α and with α = 0 (no correction). The
+    multiaxial data were also tested, with the equivalent stress amplitude of each criterion in place of the SWT stress
+    (welded joints of the <a href="multiaxial.html">multiaxial page</a> in notch, hot-spot and nominal stress, and the
+    tension-torsion tests of Chen et al. 2024): the optimised α is zero for every criterion and selection, because each
+    joint series or material was tested in one grade, so the multiaxial page uses the Bayesian model without the
+    correction and those groups are not listed. Columns: scatter of log N about the reference curve;
+    posterior median amplitude at 2·10⁶ cycles and width of the 95 % predictive band there (upper/lower bound), each
+    without → with correction; rank correlation ρ between yield strength and the reference residual.</p>
+  <table>
+    <tr><th>Group</th><th>Family</th><th>n</th><th>σ<sub>y</sub> (MPa)</th><th>α</th><th>s<sub>log N</sub></th><th>σ<sub>a</sub> at 2·10⁶ (MPa)</th><th>95 % band at 2·10⁶</th><th>ρ</th></tr>
+<tr><td>17-4 PH</td><td>AM alloy</td><td>287</td><td>441–1300</td><td>0.000</td><td>0.791 → 0.791</td><td>366 → 366</td><td>×4.93 → ×4.93</td><td>0.17</td></tr>
+<tr><td>18Ni300</td><td>AM alloy</td><td>174</td><td>910–1893</td><td>0.164</td><td>0.698 → 0.686</td><td>360 → 346</td><td>×6.03 → ×5.30</td><td>0.24</td></tr>
+<tr><td>300M steel</td><td>AM alloy</td><td>49</td><td>1029–1618</td><td>0.010</td><td>0.325 → 0.325</td><td>506 → 507</td><td>×1.42 → ×1.42</td><td>-0.14</td></tr>
+<tr><td>316L</td><td>AM alloy</td><td>726</td><td>153–640</td><td>0.000</td><td>0.552 → 0.552</td><td>203 → 203</td><td>×3.93 → ×3.93</td><td>0.31</td></tr>
+<tr><td>AlSi10Mg</td><td>AM alloy</td><td>886</td><td>115–319</td><td>0.000</td><td>1.026 → 1.026</td><td>90 → 90</td><td>×4.63 → ×4.63</td><td>0.20</td></tr>
+<tr><td>AlSi7Mg0.6</td><td>AM alloy</td><td>72</td><td>170–271</td><td>0.137</td><td>0.410 → 0.406</td><td>88 → 88</td><td>×1.71 → ×1.75</td><td>0.05</td></tr>
+<tr><td>Hastelloy-X</td><td>AM alloy</td><td>61</td><td>350–814</td><td>0.200</td><td>0.759 → 0.732</td><td>236 → 233</td><td>×7.88 → ×6.59</td><td>0.41</td></tr>
+<tr><td>IN625</td><td>AM alloy</td><td>132</td><td>363–719</td><td>0.000</td><td>0.573 → 0.573</td><td>256 → 256</td><td>×4.09 → ×4.09</td><td>0.15</td></tr>
+<tr><td>IN718</td><td>AM alloy</td><td>623</td><td>420–1379</td><td>0.000</td><td>0.819 → 0.819</td><td>339 → 339</td><td>×7.08 → ×7.08</td><td>-0.10</td></tr>
+<tr><td>Maraging Steel</td><td>AM alloy</td><td>155</td><td>920–1974</td><td>0.200</td><td>0.831 → 0.799</td><td>259 → 249</td><td>×9.82 → ×9.21</td><td>-0.06</td></tr>
+<tr><td>Maraging Steel MS1</td><td>AM alloy</td><td>71</td><td>1032–1960</td><td>0.000</td><td>0.775 → 0.775</td><td>255 → 255</td><td>×2.10 → ×2.10</td><td>0.16</td></tr>
+<tr><td>Ti</td><td>AM alloy</td><td>76</td><td>412–792</td><td>0.049</td><td>0.607 → 0.607</td><td>240 → 239</td><td>×1.52 → ×1.52</td><td>0.08</td></tr>
+<tr><td>Ti-6Al-4V</td><td>AM alloy</td><td>2530</td><td>514–1213</td><td>0.062</td><td>1.074 → 1.071</td><td>291 → 290</td><td>×9.71 → ×9.91</td><td>0.07</td></tr>
+<tr><td>all AM titanium</td><td>AM material class (pooled)</td><td>2844</td><td>412–1213</td><td>0.010</td><td>1.047 → 1.047</td><td>286 → 286</td><td>×9.12 → ×9.12</td><td>0.03</td></tr>
+<tr><td>all AM aluminium</td><td>AM material class (pooled)</td><td>1377</td><td>82–578</td><td>0.100</td><td>0.958 → 0.942</td><td>90 → 89</td><td>×4.63 → ×4.46</td><td>0.09</td></tr>
+<tr><td>all AM steel</td><td>AM material class (pooled)</td><td>1631</td><td>153–1974</td><td>0.147</td><td>0.678 → 0.650</td><td>257 → 245</td><td>×5.84 → ×4.88</td><td>0.12</td></tr>
+<tr><td>all AM nickel</td><td>AM material class (pooled)</td><td>928</td><td>228–1379</td><td>0.000</td><td>0.773 → 0.773</td><td>321 → 321</td><td>×6.30 → ×6.30</td><td>-0.04</td></tr>
+<tr><td>all HEA / MPEA</td><td>High-entropy alloys (pooled)</td><td>284</td><td>159–1284</td><td>0.000</td><td>0.837 → 0.837</td><td>339 → 339</td><td>×8.86 → ×8.86</td><td>0.05</td></tr>
+<tr><td>as-welded</td><td>Welded steel joints</td><td>536</td><td>260–1100</td><td>0.200</td><td>0.352 → 0.330</td><td>78 → 77</td><td>×3.73 → ×3.33</td><td>0.14</td></tr>
+<tr><td>HFMI treated</td><td>Welded steel joints</td><td>503</td><td>267–969</td><td>0.000</td><td>0.378 → 0.378</td><td>154 → 154</td><td>×3.43 → ×3.43</td><td>0.06</td></tr>
+<tr><td>TIG dressed</td><td>Welded steel joints</td><td>481</td><td>272–1100</td><td>0.000</td><td>0.427 → 0.427</td><td>143 → 143</td><td>×5.50 → ×5.50</td><td>-0.03</td></tr>
+<tr><td>all FSW butt joints (nominal base-metal fy)</td><td>Friction stir welded aluminium</td><td>799</td><td>80–260</td><td>0.000</td><td>0.534 → 0.534</td><td>71 → 71</td><td>×3.07 → ×3.07</td><td>-0.08</td></tr>
+<tr><td>6xxx FSW butt joints</td><td>Friction stir welded aluminium</td><td>479</td><td>110–260</td><td>0.000</td><td>0.477 → 0.477</td><td>71 → 71</td><td>×2.62 → ×2.62</td><td>-0.38</td></tr>
+<tr><td>steel, as-welded</td><td>Welded joints, Deng et al. 2025</td><td>8517</td><td>131–1340</td><td>0.044</td><td>0.662 → 0.653</td><td>122 → 119</td><td>×11.49 → ×10.59</td><td>0.00</td></tr>
+<tr><td>steel, HFMI treated</td><td>Welded joints, Deng et al. 2025</td><td>1755</td><td>235–1424</td><td>0.102</td><td>0.607 → 0.592</td><td>190 → 186</td><td>×6.36 → ×5.70</td><td>0.05</td></tr>
+<tr><td>steel, as-welded butt weld</td><td>Welded joints, Deng et al. 2025</td><td>3224</td><td>177–1200</td><td>0.138</td><td>0.593 → 0.572</td><td>152 → 146</td><td>×8.13 → ×7.18</td><td>0.03</td></tr>
+<tr><td>steel, as-welded cruciform joint</td><td>Welded joints, Deng et al. 2025</td><td>1356</td><td>152–1100</td><td>0.200</td><td>0.515 → 0.507</td><td>96 → 96</td><td>×4.68 → ×4.52</td><td>-0.08</td></tr>
+<tr><td>steel, as-welded T-joint</td><td>Welded joints, Deng et al. 2025</td><td>894</td><td>170–1340</td><td>0.050</td><td>0.842 → 0.833</td><td>104 → 102</td><td>×19.05 → ×16.97</td><td>-0.23</td></tr>
+<tr><td>steel, as-welded transverse attachment</td><td>Welded joints, Deng et al. 2025</td><td>595</td><td>350–1100</td><td>0.000</td><td>0.602 → 0.602</td><td>156 → 156</td><td>×7.36 → ×7.36</td><td>0.02</td></tr>
+<tr><td>steel, as-welded longitudinal attachment</td><td>Welded joints, Deng et al. 2025</td><td>484</td><td>325–1000</td><td>0.193</td><td>0.571 → 0.555</td><td>72 → 70</td><td>×12.71 → ×11.55</td><td>-0.06</td></tr>
+<tr><td>titanium, as-welded</td><td>Welded joints, Deng et al. 2025</td><td>167</td><td>250–1150</td><td>0.000</td><td>0.687 → 0.687</td><td>161 → 161</td><td>×6.22 → ×6.22</td><td>-0.06</td></tr>
+  </table>
+  <p class="note">Inside the Bayesian model the correction matters more than the scatter of log N suggests. Where α &gt; 0 it
+    narrows the 95 % predictive band at 2·10⁶ cycles by 5 to 20 %: pooled AM steels (×5.8 → ×4.9), Hastelloy-X
+    (×7.9 → ×6.6), 18Ni300, as-welded joints (×3.7 → ×3.3) and the welded steel joints of Deng et al. (2025): as-welded (×11.5 → ×10.6),
+    HFMI treated (×6.4 → ×5.7), butt welds (×8.1 → ×7.2) and T-joints (×19 → ×17). The median moves by 1 to 5 %. For
+    most groups the optimum α is zero and the two fits coincide, including the friction stir welded aluminium joints,
+    whose yield strengths are nominal values of the base alloy and say little about the softened weld zone. Two
+    reasons stand out. The correction scales each point's own deviation μ<sub>i</sub> by its yield strength offset,
+    so it narrows existing scatter but cannot remove a plain trend with yield strength, and several groups (316L,
+    Hastelloy-X, 6xxx FSW joints, aluminium tension-torsion) show such a trend (|ρ| = 0.25 to 0.4). And the robust
+    reference fit gives very flat curves (m between 0.6 and 2 for most groups), so μ<sub>i</sub> is large and the
+    ±20 % bound on the corrected stress is reached early. The Deng et al. bands are wide because that data set pools
+    many joint geometries, grades and test set-ups extracted automatically from the literature.</p>
+
+  <footer>FATLAS · Halid Can Yıldırım</footer>
+</main>
+</div>
+<script src="assets/site.js?v=e23"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bayesian censored · Methods · FATLAS</title>
+  <meta name="description" content="Bayesian S-N regression with censored run-outs in FATLAS: likelihood, priors and how the posterior is used for fatigue assessment.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/methods-bayes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="Bayesian censored · Methods · FATLAS">
+  <meta property="og:description" content="Bayesian S-N regression with censored run-outs in FATLAS: likelihood, priors and how the posterior is used for fatigue assessment.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/methods-bayes.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e23">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a href="multiaxial.html">Multiaxial</a>
+    <a href="variable-amplitude.html">Variable amplitude</a>
+    <a href="local-stress.html">Local stress</a>
+    <a href="ml.html">Machine learning</a>
+    <a class="active" href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+<main id="content">
+
+<div class="wrap doc" style="padding-top:24px">
+  <div class="subnav"><a href="methods.html">Overview</a><a href="methods-ec3.html">Eurocode 3</a><a href="methods-iiw.html">IIW</a><a href="methods-astm.html">ASTM E739</a><a href="methods-bayes.html" class="on">Bayesian, censored</a><a href="methods-am.html">Yıldırım AM framework</a><a href="methods-crack.html">Crack growth</a><a href="methods-local.html">Local stress (FE)</a><a href="methods-multiaxial.html">Multiaxial</a></div>
+  <h1>Bayesian inference with censored run-outs</h1>
+  <p>A Bayesian S-N regression that keeps run-outs as right-censored observations, the treatment used for
+    post-weld treated joints in Mülkoglu, Kandemir and Yıldırım (2026). Failures enter the likelihood through the normal density and
+    run-outs through the survival function, so unfailed specimens inform the curve instead of being dropped:</p>
+  <div class="eq">L = Π<sub>failures</sub> φ((y<sub>i</sub> − μ<sub>i</sub>)/s)/s · Π<sub>run-outs</sub> [1 − Φ((y<sub>i</sub> − μ<sub>i</sub>)/s)]</div>
+  <ul>
+    <li>Prior on the slope: m ~ Normal(m<sub>0</sub>, s<sub>m</sub>). The default is m<sub>0</sub> = 3,
+      s<sub>m</sub> = 0.5 for welded joints (the physics of crack growth from weld toes) and a weak prior
+      elsewhere. Both can be changed in the explorer.</li>
+    <li>Posterior sampled by random-walk Metropolis (6,000 iterations, 1,500 burn-in, fixed seed, so results
+      repeat exactly). Selections above 2,500 points are thinned evenly.</li>
+    <li>Reported: the posterior median curve with its 95 % credible band, and the characteristic curve,
+      which is the 25 % posterior quantile of the 5 % survival fractile. This matches the 95 %/75 %
+      definition of IIW and EN 1993-1-9:2025.</li>
+  </ul>
+
+  <h2>Assessing fatigue with the posterior</h2>
+  <ul>
+    <li>The characteristic curve plays the role of the IIW or EN 1993-1-9:2025 characteristic curve, so its value at
+      2·10⁶ cycles can be compared with a FAT class or detail category.</li>
+    <li>For a required survival probability other than 95 % or another confidence level, take the matching fractile and
+      posterior quantile; the sample is kept in the browser.</li>
+    <li>With few failures the slope prior matters. For welded joints m<sub>0</sub> = 3 follows crack growth from weld toes;
+      HFMI-treated joints are better described with m<sub>0</sub> ≈ 5.</li>
+    <li>Run-outs above the knee of the S-N curve pull the slope; restrict the selection to the finite-life region
+      when the knee is inside the data.</li>
+  </ul>
+
+  <h2>References</h2>
+  <ul class="refs">
+    <li>Mülkoglu, Kandemir and Yıldırım (2026). Fatigue data augmentation of post-weld treated joints (see <a href="https://halidcan.github.io/highlight/">publications</a>).</li>
+    <li>Gelman, A., Carlin, J.B., Stern, H.S., Dunson, D.B., Vehtari, A. and Rubin, D.B. (2013). Bayesian Data Analysis, 3rd ed. CRC Press.</li>
+  </ul>
+
+  <footer>FATLAS · Halid Can Yıldırım</footer>
+</main>
+</div>
+<script src="assets/site.js?v=e23"></script>
+</body>
+</html>

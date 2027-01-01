@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eurocode 3 · Methods · FATLAS</title>
+  <meta name="description" content="EN 1993-1-9 fatigue strength curves, partial factors and verification as implemented in FATLAS, and how test data are evaluated against detail categories.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/methods-ec3.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="Eurocode 3 · Methods · FATLAS">
+  <meta property="og:description" content="EN 1993-1-9 fatigue strength curves, partial factors and verification as implemented in FATLAS, and how test data are evaluated against detail categories.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/methods-ec3.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e23">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a href="multiaxial.html">Multiaxial</a>
+    <a href="variable-amplitude.html">Variable amplitude</a>
+    <a href="local-stress.html">Local stress</a>
+    <a href="ml.html">Machine learning</a>
+    <a class="active" href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+<main id="content">
+
+<div class="wrap doc" style="padding-top:24px">
+  <div class="subnav"><a href="methods.html">Overview</a><a href="methods-ec3.html" class="on">Eurocode 3</a><a href="methods-iiw.html">IIW</a><a href="methods-astm.html">ASTM E739</a><a href="methods-bayes.html">Bayesian, censored</a><a href="methods-am.html">Yıldırım AM framework</a><a href="methods-crack.html">Crack growth</a><a href="methods-local.html">Local stress (FE)</a><a href="methods-multiaxial.html">Multiaxial</a></div>
+  <h1>Eurocode 3: EN 1993-1-9:2025</h1>
+  <p>EN 1993-1-9:2025 gives the fatigue resistance of steel structures by the nominal stress method, with the modified
+    nominal and the geometric (hot-spot) stress methods for details where those apply. The site uses the second generation
+    EN 1993-1-9:2025; see <a href="#en2025">the changes</a> below.</p>
+
+  <h2>Fatigue strength curves</h2>
+  <p>Each detail category Δσ<sub>C</sub> (36 to 160 MPa, 14 curves) is the reference fatigue strength at
+    N<sub>C</sub> = 2·10⁶ cycles. For direct stress ranges:</p>
+  <div class="eq">N ≤ 5·10⁶: &nbsp;Δσ<sub>R</sub><sup>3</sup> N<sub>R</sub> = Δσ<sub>C</sub><sup>3</sup> · 2·10⁶<br>
+    constant amplitude fatigue limit Δσ<sub>D</sub> = (2/5)<sup>1/3</sup> Δσ<sub>C</sub> = 0.737 Δσ<sub>C</sub> at 5·10⁶<br>
+    5·10⁶ &lt; N ≤ 10⁸: &nbsp;Δσ<sub>R</sub><sup>5</sup> N<sub>R</sub> = Δσ<sub>D</sub><sup>5</sup> · 5·10⁶<br>
+    cut-off limit Δσ<sub>L</sub> = (5/100)<sup>1/5</sup> Δσ<sub>D</sub> = 0.405 Δσ<sub>C</sub> at 10⁸</div>
+  <p>For shear stress ranges (detail categories Δτ<sub>C</sub> = 80 and 100 MPa) there is one slope, m = 5, down
+    to the cut-off Δτ<sub>L</sub> = (2/100)<sup>1/5</sup> Δτ<sub>C</sub> = 0.457 Δτ<sub>C</sub> at 10⁸ cycles.
+    Under constant amplitude loading a stress range below Δσ<sub>D</sub> causes no damage; under variable
+    amplitude loading ranges between Δσ<sub>L</sub> and Δσ<sub>D</sub> count with the m = 5 branch and those
+    below Δσ<sub>L</sub> are ignored.</p>
+
+  <h2>Stress range to use</h2>
+  <ul>
+    <li><b>Welded details</b>: the full stress range Δσ = σ<sub>max</sub> − σ<sub>min</sub>, whatever the mean
+      stress, because residual stresses near the yield strength are assumed.</li>
+    <li><b>Non-welded or stress-relieved welded details</b>: the compressive part of the range may be reduced to 60 %.</li>
+    <li><b>Size effect</b>: for the details marked in the tables (transverse butt welds and similar), the resistance
+      is reduced with k<sub>s</sub> = (25/t)<sup>0.2</sup> for t &gt; 25 mm; for bolts and rods in tension
+      k<sub>s</sub> = (30/d)<sup>0.25</sup> for d &gt; 30 mm.</li>
+    <li><b>Hot-spot stress</b> (Annex B): detail categories 90, 100 and 112 for the joints listed there; the stress
+      is the structural stress at the weld toe, with the notch effect of the weld itself left out.</li>
+    <li>Stress ranges should not exceed 1.5 f<sub>y</sub> (direct) or 1.5 f<sub>y</sub>/√3 (shear).</li>
+  </ul>
+
+  <h2>Partial factors</h2>
+  <p>γ<sub>Ff</sub> = 1.0 on the fatigue loads. Recommended γ<sub>Mf</sub> (Table 3.1; National Annexes may set others):</p>
+  <table>
+    <tr><th>Assessment method</th><th>Low consequence of failure</th><th>High consequence of failure</th></tr>
+    <tr><td>Damage tolerant</td><td>1.00</td><td>1.15</td></tr>
+    <tr><td>Safe life</td><td>1.15</td><td>1.35</td></tr>
+  </table>
+
+  <h2>Verification</h2>
+  <div class="eq">γ<sub>Ff</sub> Δσ<sub>E,2</sub> / (Δσ<sub>C</sub>/γ<sub>Mf</sub>) ≤ 1.0 &nbsp;&nbsp;&nbsp;
+    γ<sub>Ff</sub> Δτ<sub>E,2</sub> / (Δτ<sub>C</sub>/γ<sub>Mf</sub>) ≤ 1.0<br>
+    combined: [γ<sub>Ff</sub> Δσ<sub>E,2</sub> / (Δσ<sub>C</sub>/γ<sub>Mf</sub>)]<sup>3</sup> +
+    [γ<sub>Ff</sub> Δτ<sub>E,2</sub> / (Δτ<sub>C</sub>/γ<sub>Mf</sub>)]<sup>5</sup> ≤ 1.0</div>
+  <p>Δσ<sub>E,2</sub> is the damage equivalent constant amplitude range at 2·10⁶ cycles. For bridges it comes from
+    the damage equivalence factors λ = λ<sub>1</sub> λ<sub>2</sub> λ<sub>3</sub> λ<sub>4</sub> ≤ λ<sub>max</sub> of
+    EN 1993-2; in general it follows from the stress spectrum and the Palmgren-Miner rule, with D<sub>d</sub> ≤ 1.0.</p>
+
+  <h2 id="check">Design check</h2>
+  <p>Constant amplitude check of one detail. Δσ<sub>E,2</sub> is formed with slope 3 (and Δτ<sub>E,2</sub> with slope 5)
+    from the n applied cycles.</p>
+  <form class="calc" id="ec3-form" onsubmit="return false">
+    <label><span>Detail category Δσ<sub>C</sub> (MPa)</span><select name="cat"><option value="36">36</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="56">56</option><option value="63">63</option><option value="71" selected>71</option><option value="80">80</option><option value="90">90</option><option value="100">100</option><option value="112">112</option><option value="125">125</option><option value="140">140</option><option value="160">160</option></select></label>
+    <label><span>σ<sub>max</sub> (MPa)</span><input name="smax" type="number" value="80"></label>
+    <label><span>σ<sub>min</sub> (MPa)</span><input name="smin" type="number" value="0"></label>
+    <label><span>Applied cycles n</span><input name="n" type="number" value="2000000"></label>
+    <label><span>γ<sub>Ff</sub></span><input name="gFf" type="number" step="0.05" value="1.0"></label>
+    <label><span>γ<sub>Mf</sub></span><select name="gMf"><option value="1">1.00 damage tolerant, low</option><option value="1.15">1.15 damage tolerant high / safe life low</option><option value="1.35" selected>1.35 safe life, high</option></select></label>
+    <label><span>Thickness t (mm)</span><input name="t" type="number" value="20"></label>
+    <label class="chk"><input name="useKs" type="checkbox"><span> apply k<sub>s</sub> (detail requires it)</span></label>
+    <label class="chk"><input name="relieved" type="checkbox"><span> non-welded or stress-relieved (60 % rule)</span></label>
+    <label><span>Shear range Δτ (MPa, 0 = none)</span><input name="dtau" type="number" value="0"></label>
+    <label><span>Δτ<sub>C</sub> (MPa)</span><select name="catTau"><option value="80" selected>80</option><option value="100">100</option></select></label>
+  </form>
+  <div class="calc-out" id="ec3-out"></div>
+
+  <h2>Evaluating test data against EN 1993-1-9:2025</h2>
+  <p>In the explorer, the detail category is estimated from the selected failures: mean regression with m = 3, the
+    characteristic curve k·s below the mean with the one-sided tolerance factor k for 95 % survival at 75 %
+    confidence (exact non-central t), and the category is the highest one at or below the characteristic stress range
+    at 2·10⁶ cycles. The EN 1993-1-9:2025 design curve of that category is drawn over the data. Run-outs are left out unless "include run-outs (censored)" is ticked; they then enter the
+    regression as right-censored values (maximum likelihood). "Mean stress correction (R)" applies 7.2.1(2): for
+    non-welded or stress-relieved welded details tested at R &lt; 0 the compressive part counts 60 %, so the effective
+    range is Δσ(1 − 0.6R)/(1 − R); as-welded tests are not changed. "Thickness correction" applies the size factor
+    k<sub>s</sub> = (25/t)<sup>0.2</sup> of the transverse butt welds for t &gt; 25 mm by dividing the stress range by
+    k<sub>s</sub>; other details, whose category already depends on their dimensions, are not changed.</p>
+
+  <h2 id="en2025">EN 1993-1-9:2025</h2>
+  <p>The second generation part was published by CEN in March 2025 and replaces the 2005 edition. Changes reported by
+    the drafting committee (JRC Eurocode 3 workshop, June 2025):</p>
+  <ul>
+    <li>separate fatigue resistance curves for non-welded and welded details, with changed slope and knee point;</li>
+    <li>revised detail tables, aligned with the execution standard EN 1090-2 and with the required weld quality stated;</li>
+    <li>an extended hot-spot stress annex (Annex B) and a new effective notch stress annex (Annex C);</li>
+    <li>a new Annex F for post-weld treatment by high frequency mechanical impact (HFMI), with gains that depend on
+      stress ratio and yield strength, for transverse and longitudinal stiffeners and butt welds;</li>
+    <li>a new informative Annex D with stress magnification factors (truss nodes, thickness transitions).</li>
+  </ul>
+  <p class="note">The design check above and the explorer follow EN 1993-1-9:2025. National Annexes may set other values for
+    the nationally determined parameters.</p>
+
+  <h2>References</h2>
+  <ul class="refs">
+    <li>CEN (2025). EN 1993-1-9:2025, Eurocode 3: Design of steel structures, Part 1-9: Fatigue.</li>
+    <li>CEN (2006). EN 1993-2, Eurocode 3: Design of steel structures, Part 2: Steel bridges (damage equivalence factors).</li>
+    <li>Nussbaumer, A., Borges, L. and Davaine, L. (2018). Fatigue Design of Steel and Composite Structures, 2nd ed. ECCS Eurocode Design Manuals, Ernst &amp; Sohn.</li>
+  </ul>
+
+  <footer>FATLAS · Halid Can Yıldırım</footer>
+</main>
+</div>
+<script src="assets/codes.js?v=e23"></script>
+<script>FatCodes.wireEC3(document.getElementById("ec3-form"), document.getElementById("ec3-out"));</script>
+<script src="assets/site.js?v=e23"></script>
+</body>
+</html>

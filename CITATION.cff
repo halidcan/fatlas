@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use FATLAS, please cite it as below and cite the original sources of the data you use (see docs/sources.html)."
+title: "FATLAS: Fatigue atlas of metallic structures"
+type: dataset
+version: 1.0.0
+date-released: 2026-12-19
+doi: 10.5281/zenodo.25418534
+authors:
+  - family-names: "Yıldırım"
+    given-names: "Halid Can"
+    orcid: "https://orcid.org/0000-0003-2040-120X"
+    affiliation: "Aarhus University"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25418534
+    description: "All versions (resolves to the latest)"
+  - type: doi
+    value: 10.5281/zenodo.25418535
+    description: "Version 1.0.0"
+repository-code: "https://github.com/halidcan/fatlas"
+url: "https://halidcan.github.io/fatlas/"
+license: CC-BY-4.0
+keywords:
+  - fatigue
+  - S-N curves
+  - welded joints
+  - strain-life
+  - fatigue crack growth
+  - multiaxial fatigue
+  - Eurocode 3
+  - IIW
+  - Bayesian inference
+  - variable amplitude
+  - structural hot spot stress
+  - effective notch stress
+  - finite element analysis
+  - machine learning
+abstract: >-
+  FATLAS is an open database and web hub for fatigue test data of metallic
+  structures: stress-life, strain-life, crack growth, multiaxial and variable
+  amplitude tests, harmonised to one schema with links to the original sources, together with
+  browser tools to assess them with EN 1993-1-9, IIW, ASTM E739 and Bayesian
+  censored regression, to calculate the hot spot and notch stress of welded
+  joints with finite element models, and to predict fatigue strength with
+  machine learning. Data under CC BY 4.0, code under MIT; third-party
+  collections keep their own terms.

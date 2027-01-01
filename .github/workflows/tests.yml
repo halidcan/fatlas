@@ -1,0 +1,30 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tests/methods.test.js
+      - run: node tests/codes.test.js
+      - run: node tests/multiaxial.test.js
+      - run: node tests/va.test.js
+      - run: node tests/ml.test.js
+      - run: node tests/local.test.js
+  local-fe:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        model: [2d, 3d]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tests/local-fe.test.js ${{ matrix.model }}

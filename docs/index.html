@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FATLAS · Fatigue data of metallic structures</title>
+  <meta name="description" content="Open atlas of fatigue test data for metallic structures: S-N, strain-life, crack growth, multiaxial and variable amplitude tests, with IIW, EN 1993-1-9, ASTM E739 and Bayesian assessment and finite element models for hot spot and notch stress in the browser.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="FATLAS · Fatigue data of metallic structures">
+  <meta property="og:description" content="Open atlas of fatigue test data for metallic structures: S-N, strain-life, crack growth, multiaxial and variable amplitude tests, with IIW, EN 1993-1-9, ASTM E739 and Bayesian assessment and finite element models for hot spot and notch stress in the browser.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e23">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a class="active" href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a href="multiaxial.html">Multiaxial</a>
+    <a href="variable-amplitude.html">Variable amplitude</a>
+    <a href="local-stress.html">Local stress</a>
+    <a href="ml.html">Machine learning</a>
+    <a href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+<main id="content">
+
+<div class="hero"><div class="wrap">
+  <h1>Fatigue <span style="color:#ff5a6e">atlas</span> of metallic structures: test data and assessment in one place</h1>
+  <p>Fatigue test data for welded steel joints, additively manufactured alloys, high-entropy alloys and more: stress-life,
+    strain-life, crack growth, multiaxial and variable amplitude tests. Filter the data and assess them right in the browser
+    with IIW, Eurocode 3 (EN 1993-1-9:2025), ASTM E739, Bayesian inference with censored run-outs or multiaxial criteria.
+    Check load spectra against tests, calculate hot spot and notch stresses of welded joints with finite element models,
+    and predict fatigue strength with machine learning.</p>
+  <p style="margin-top:22px">
+    <a class="btn" href="explorer.html">Open the data explorer</a>
+    <a class="btn ghost" href="local-stress.html" style="margin-left:8px">Calculate a weld</a>
+    <a class="btn ghost" href="methods.html" style="margin-left:8px">How the methods work</a>
+  </p>
+</div></div>
+
+<div class="wrap">
+  <div class="stats" id="stats">
+    <div class="stat"><b id="st-sn">–</b><span>S-N test points</span></div>
+    <div class="stat"><b id="st-en">–</b><span>ε-N test points</span></div>
+    <div class="stat"><b id="st-dadn">–</b><span>da/dN points</span></div>
+    <div class="stat"><b id="st-src">–</b><span>publications</span></div>
+  </div>
+
+  <h2 class="sr-only">Data in FATLAS</h2>
+  <div class="cards" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card">
+      <h3>S-N data</h3>
+      <p>Welded joints of steel, aluminium (including friction stir welds) and titanium, as-welded, TIG dressed and HFMI treated, including longitudinal gussets with weld length, width and thickness; AM titanium, aluminium, nickel and steel; mooring chains; high-entropy alloys.</p>
+      <a href="explorer.html#sn">Explore S-N →</a>
+    </div>
+    <div class="card">
+      <h3>Strain-life data</h3>
+      <p>Low-cycle fatigue of additively manufactured alloys, multi-principal element alloys, wrought metals and welded joints.</p>
+      <a href="explorer.html#en">Explore ε-N →</a>
+    </div>
+    <div class="card">
+      <h3>Crack growth data</h3>
+      <p>da/dN-ΔK curves, including replicate tests on 2024-T3 aluminium, with Paris fits and IIW reference laws.</p>
+      <a href="explorer.html#dadn">Explore da/dN →</a>
+    </div>
+    <div class="card">
+      <h3>Multiaxial data</h3>
+      <p><span id="st-mx">1,957</span> stress-controlled tests under combined normal and shear stress: welded steel joints, plain and notched bars of steels, cast irons and Ti-6Al-4V (COST Action CA23109 benchmark data), multiaxial fatigue limits of steels, cast irons, aluminium and copper alloys, tension-torsion tests of aluminium alloys and steels, and LPBF 18Ni300 maraging steel with mean stresses, proportional, out of phase and at different frequencies. A further 910 strain-controlled tests are in the download.</p>
+      <a href="multiaxial.html">Assess multiaxial →</a>
+    </div>
+  </div>
+
+  <h2 class="section-title">How to use FATLAS</h2>
+  <p>The data explorer works in three steps: <b>choose data</b> with the quick views or the filters on the left,
+    <b>look at the plot</b> (each point is one test, triangles are run-outs), then <b>tick an assessment method</b> below the
+    plot to fit a curve and read its design value. A <b>?</b> next to each method says in two lines what it does.
+    New to S-N diagrams? See <a href="methods.html#read-sn">how to read one</a>.</p>
+  <div class="cards howto">
+    <div class="card">
+      <h3>1. Check the TIG and HFMI classes</h3>
+      <ol>
+        <li>Open the <a href="explorer.html?view=tig-classes-yildirim-2015#sn">TIG classes view</a> or the
+          <a href="explorer.html?view=hfmi-classes-yildirim-and-marquis-2012#sn">HFMI classes view</a>.
+          Each keeps the treated joints with 0 ≤ R ≤ 0.15 and colours them by yield strength band.</li>
+        <li>Under <i>Post-weld treatment classes</i>, pick a detail and a yield band, for example longitudinal attachment, 550–750 MPa.</li>
+        <li>The plot shows the proposed FAT curve (m = 4 for TIG, m = 5 for HFMI); the results table gives how many failures lie on or above it.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>2. Fit a curve to AM titanium</h3>
+      <ol>
+        <li>Open the <a href="explorer.html?view=am-ti-6al-4v-r-1#sn">AM Ti-6Al-4V view</a> (fully reversed loading, R = −1).</li>
+        <li>Tick <i>Bayesian, censored run-outs</i> and compare it with <i>ASTM E739</i>: the Bayesian fit also uses the run-outs.</li>
+        <li>Switch <i>Fit each colour group</i> to get one curve per process, and download the selection as CSV.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>3. Assess a multiaxial load case</h3>
+      <ol>
+        <li>Open the <a href="multiaxial.html">multiaxial page</a> and choose a stress system (notch, hot-spot or nominal).</li>
+        <li>In <i>Comparison of criteria</i>, look at the ratio p of test to predicted strength: a median near 1 with small scatter and a low share of p &lt; 1 means the criterion fits the tests.</li>
+        <li>In <i>Assess a load case</i>, pick a specimen geometry, enter the stress ranges and the phase shift, and read the life from each criterion.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>4. Compare your own tests</h3>
+      <ol>
+        <li>In the <a href="explorer.html#sn">data explorer</a>, open <i>Compare your own tests</i> and paste or open a CSV of your series (stress, cycles, run-out flag).</li>
+        <li>Narrow the data on the left to comparable tests: same detail, treatment and steel grade.</li>
+        <li>The box above the results says how many of your failures lie above the curve of the comparable tests, and which class your series gives on its own. Your data stay in your browser.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>5. Check a load spectrum</h3>
+      <ol>
+        <li>Open the <a href="variable-amplitude.html">variable amplitude page</a> and paste a stress range histogram, or a stress time series (counted by rainflow).</li>
+        <li>Choose the EN 1993-1-9 detail category or the IIW FAT class, and read the damage sum, the life and the damage-equivalent stress range.</li>
+        <li>Compare with what 277 variable amplitude tests of welded joints reached: <a href="variable-amplitude.html#valid">Miner sums at failure</a> scatter widely around the values codes assume.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>6. Calculate the local stress of a weld</h3>
+      <ol>
+        <li>Open the <a href="local-stress.html">local stress page</a> and choose a transverse or longitudinal attachment, a cruciform joint, a T-joint or a butt joint.</li>
+        <li>Enter the dimensions, and the length of the unfused root face if the weld has no full penetration. Press <i>Calculate</i>. A finite element model runs in your browser and shows its mesh and stresses.</li>
+        <li>Enter the nominal stress range and the weld condition, and read the hot spot stress, the notch stress at the toe and the root, and the lives with the IIW classes. The S-N plots show tests of similar joints.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>7. Predict before you test</h3>
+      <ol>
+        <li>Open the <a href="ml.html">machine learning page</a> and describe the joint or material: class, process, weld condition, detail, R, yield strength, thickness.</li>
+        <li>Read the predicted strength at 2·10⁶ cycles with its 90 % band, trained on 51,000 failures and checked on publications the model has not seen.</li>
+        <li>See the <a href="ml.html#sim">most comparable published series</a> and the <a href="ml.html#checks">data checks</a> that flag points and series worth a second look.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="note">Every view of the explorer can be shared: <i>Copy link to this view</i> keeps the filters, colours and methods.</p>
+
+  <h2 class="section-title">Assessment methods</h2>
+  <div class="cards">
+    <div class="card"><h3>IIW recommendations</h3><p>FAT class from the characteristic curve at 95 % survival and 75 % confidence, fixed or free slope.</p></div>
+    <div class="card"><h3>Eurocode 3, EN 1993-1-9:2025</h3><p>Detail category Δσc and the full design curve with the slope change at 5·10⁶ cycles.</p></div>
+    <div class="card"><h3>ASTM E739</h3><p>Linear log-log regression with the confidence band of the median curve.</p></div>
+    <div class="card"><h3>AM framework</h3><p>SWT and yield strength corrections with a Bayesian model of aleatoric and epistemic uncertainty, for additively manufactured alloys.</p></div>
+    <div class="card"><h3>Bayesian, censored run-outs</h3><p>Regression that keeps run-outs in the likelihood, with an informed prior on the slope.</p></div>
+    <div class="card"><h3>Multiaxial criteria</h3><p>Criteria for welded joints and design-code methods: principal and von Mises stress, EN 1993-1-9:2025, IIW, DNV, ASME and FKM, EESH, Carpinteri-Spagnoli, Findley and MWCM, in notch, hot-spot or nominal stress, with a Bayesian S-N curve of the equivalent stress. For the non-welded data, each series is assessed with its own reference curves and a hierarchical Bayesian model separates the error of each criterion between series and within series.</p></div>
+    <div class="card"><h3>Paris law</h3><p>Crack growth fits compared with the IIW reference laws for steel and aluminium.</p></div>
+    <div class="card"><h3>Local stress</h3><p>Hot spot stress and effective notch stress (r = 1 mm) of five weld details from finite element models, with IIW classes for as-welded, TIG-dressed and HFMI-treated joints. Welds without full penetration have a keyhole notch at the root.</p></div>
+    <div class="card"><h3>Machine learning</h3><p>Gradient-boosted quantile trees predict the strength at 2·10⁶ cycles with a calibrated 90 % band, run in the browser.</p></div>
+      </div>
+
+  <h2 class="section-title">Research behind the data</h2>
+  <ul class="list" id="papers">
+    <li><span class="tag">2026</span> A Physics-Constrained Framework for Fatigue Data Augmentation of Post-Weld Treated Joints</li>
+    <li><span class="tag">2025</span> Knowledge-infused Probabilistic Modelling for Decision Support in Metal Additive Manufacturing</li>
+    <li><span class="tag">2025</span> Defect-Aware Fatigue Life Framework for Corroded Mooring Chains Integrating Cyclic Plasticity and Crack Growth</li>
+    <li><span class="tag">2025</span> Predicting Fast Crack Propagation in Welded Steel Plates Using Machine Learning</li>
+    <li><span class="tag">2025</span> A Novel Fatigue Assessment Tool for Advanced Metallic Alloys</li>
+    <li><span class="tag">2023</span> Key Factors Influencing the Fatigue Strength of Additively Manufactured Parts</li>
+    <li><span class="tag">2020</span> Yield Strength Correction to Enhance the Fatigue Strength of High-Strength Steel Welds</li>
+  </ul>
+  <p class="note">Papers, code and data packages: <a href="https://halidcan.github.io/highlight/">halidcan.github.io/highlight</a></p>
+
+  <footer>FATLAS · Halid Can Yıldırım · Data are provided for research use; cite the original sources listed on the <a href="sources.html">sources page</a>.</footer>
+</main>
+</div>
+
+<script>
+fetch("data/summary.json").then(r => r.json()).then(s => {
+  const f = n => n.toLocaleString();
+  document.getElementById("st-sn").textContent = f(s.sn.points);
+  document.getElementById("st-en").textContent = f(s.en.points);
+  document.getElementById("st-dadn").textContent = f(s.dadn.points);
+  document.getElementById("st-src").textContent = f(s.sources);
+  if (s.mx) document.getElementById("st-mx").textContent = f(s.mx.points);
+});
+</script>
+<script src="assets/site.js?v=e23"></script>
+</body>
+</html>

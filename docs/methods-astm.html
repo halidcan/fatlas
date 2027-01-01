@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASTM E739 · Methods · FATLAS</title>
+  <meta name="description" content="ASTM E739 regression of S-N and strain-life data in FATLAS: model, confidence band, replication and linearity test.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/methods-astm.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="ASTM E739 · Methods · FATLAS">
+  <meta property="og:description" content="ASTM E739 regression of S-N and strain-life data in FATLAS: model, confidence band, replication and linearity test.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/methods-astm.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e23">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a href="multiaxial.html">Multiaxial</a>
+    <a href="variable-amplitude.html">Variable amplitude</a>
+    <a href="local-stress.html">Local stress</a>
+    <a href="ml.html">Machine learning</a>
+    <a class="active" href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+<main id="content">
+
+<div class="wrap doc" style="padding-top:24px">
+  <div class="subnav"><a href="methods.html">Overview</a><a href="methods-ec3.html">Eurocode 3</a><a href="methods-iiw.html">IIW</a><a href="methods-astm.html" class="on">ASTM E739</a><a href="methods-bayes.html">Bayesian, censored</a><a href="methods-am.html">Yıldırım AM framework</a><a href="methods-crack.html">Crack growth</a><a href="methods-local.html">Local stress (FE)</a><a href="methods-multiaxial.html">Multiaxial</a></div>
+  <h1>ASTM E739</h1>
+  <p>ASTM E739, <i>Standard Practice for Statistical Analysis of Linear or Linearized Stress-Life (S-N) and Strain-Life
+    (ε-N) Fatigue Data</i>, gives the fit and confidence statements for data where log N is linear in log S (or log ε).
+    It is an analysis practice, not a design rule: it gives no characteristic curve and no safety factors.</p>
+
+  <h2>Model</h2>
+  <div class="eq">log N = A + B · log S (or log ε<sub>a</sub>)</div>
+  <p>log N is the dependent variable, because the life scatters at a given test stress. A and B are least-squares
+    estimates over failures, σ̂ the standard deviation of the residuals with k − 2 degrees of freedom (k specimens).
+    Confidence intervals of A and B use Student's t with k − 2 degrees of freedom.</p>
+
+  <h2>Confidence band for the whole median line</h2>
+  <div class="eq">A + B·X ± √(2 F<sub>p</sub>) · σ̂ · √(1/k + (X − X̄)² / Σ(X<sub>i</sub> − X̄)²)</div>
+  <p>F<sub>p</sub> is the quantile of the F distribution with 2 and k − 2 degrees of freedom (95 % in the explorer).
+    The band holds for the entire line at once, so it is wider than a pointwise band. It is a band for the median
+    life, not a prediction or tolerance band for single specimens.</p>
+
+  <h2>Test planning</h2>
+  <table>
+    <tr><th>Type of test</th><th>Minimum number of specimens</th><th>Percent replication</th></tr>
+    <tr><td>Preliminary and exploratory (research and development)</td><td>6 to 12</td><td>17 to 33</td></tr>
+    <tr><td>Research and development of components and specimens</td><td>6 to 12</td><td>33 to 50</td></tr>
+    <tr><td>Design allowables data</td><td>12 to 24</td><td>50 to 75</td></tr>
+    <tr><td>Reliability data</td><td>12 to 24</td><td>75 to 88</td></tr>
+  </table>
+  <p>Percent replication = 100 (1 − number of stress levels / number of specimens).</p>
+
+  <h2>Linearity test</h2>
+  <p>When several specimens are tested at each of l stress levels, the linear model can be checked with</p>
+  <div class="eq">F = [Σ<sub>i</sub> m<sub>i</sub> (Ŷ<sub>i</sub> − Ȳ<sub>i</sub>)² / (l − 2)] / [Σ<sub>i</sub>Σ<sub>j</sub> (Y<sub>ij</sub> − Ȳ<sub>i</sub>)² / (k − l)]</div>
+  <p>compared with F(l − 2, k − l). A large F (small p) means the data are not linear in the chosen variables, for
+    example because the test range crosses the knee of the S-N curve.</p>
+
+  <h2>What the explorer reports</h2>
+  <ul>
+    <li>A, B (and m = −B), σ̂, R², the median Δσ at 2·10⁶ cycles, the line and its 95 % whole-line band;</li>
+    <li>the number of stress levels (tests within 0.1 % count as one level) and the percent replication;</li>
+    <li>the linearity F-test with its p-value, where levels are replicated.</li>
+  </ul>
+  <p>E739 assumes all specimens failed. Run-outs are left out and counted; use the
+    <a href="methods-bayes.html">censored Bayesian fit</a> when run-outs carry information.</p>
+
+  <h2>Reference</h2>
+  <ul class="refs">
+    <li>ASTM E739-23. Standard Practice for Statistical Analysis of Linear or Linearized Stress-Life (S-N) and Strain-Life (ε-N) Fatigue Data. ASTM International, West Conshohocken.</li>
+  </ul>
+
+  <footer>FATLAS · Halid Can Yıldırım</footer>
+</main>
+</div>
+<script src="assets/site.js?v=e23"></script>
+</body>
+</html>

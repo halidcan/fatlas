@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multiaxial assessment · FATLAS</title>
+  <meta name="description" content="Assess welded and non-welded multiaxial fatigue tests with 16 criteria in nominal, hot-spot or notch stress, for proportional and non-proportional loading.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/multiaxial.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="Multiaxial assessment · FATLAS">
+  <meta property="og:description" content="Assess welded and non-welded multiaxial fatigue tests with 16 criteria in nominal, hot-spot or notch stress, for proportional and non-proportional loading.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/multiaxial.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e23">
+</head>
+<body>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a class="active" href="multiaxial.html">Multiaxial</a>
+    <a href="variable-amplitude.html">Variable amplitude</a>
+    <a href="local-stress.html">Local stress</a>
+    <a href="ml.html">Machine learning</a>
+    <a href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+
+<div class="explorer">
+  <aside class="side">
+    <h3>Data set</h3>
+    <select id="dataset">
+      <option value="HCY-multiaxial-welded">Pedersen (2016) collection: 362 tests, 11 joint types</option>
+      <option value="Winther2026">Winther et al. (2026): 125 tube-to-tube butt welds, phase and frequency shift</option>
+      <option value="COST-CA23109">COST CA23109 WG4.3 (2026): non-welded metals, 12 materials</option>
+      <option value="FatLim">FatLim (Papuga): multiaxial fatigue limits of metals, 35 test groups</option>
+      <option value="Karolczuk2025-18Ni300">Karolczuk &amp; Kurek 2025: LPBF 18Ni300 maraging steel, 22 stress paths with mean stresses</option>
+      <option value="Chen2024">Chen et al. 2024: tension-torsion tests of aluminium alloys and steels, 7 materials</option>
+    </select>
+    <p class="note" id="dataset-note"></p>
+    <h3>Stress system</h3>
+    <select id="system">
+      <option value="nominal" selected>Nominal stress</option>
+      <option value="hotspot">Structural hot-spot stress</option>
+      <option value="notch">Effective notch stress (r = 1 mm)</option>
+    </select>
+    <p class="note" id="system-note"></p>
+    <h3>Reference S-N curves</h3>
+    <div class="row mini"><span>Normal ΔσR</span><input type="number" id="dsR" step="1"><span>m</span><input type="number" id="mS" step="0.5"></div>
+    <div class="row mini"><span>Shear ΔτR</span><input type="number" id="dtR" step="1"><span>m</span><input type="number" id="mT" step="0.5"></div>
+    <p class="note">Strength at 2·10⁶ cycles (MPa). Defaults follow the IIW for the chosen system and can be edited.</p>
+    <h3>Criterion parameters</h3>
+    <div class="row mini"><span>Findley k</span><input type="number" id="findleyK" step="0.05"></div>
+    <div class="row mini"><span>IIW CV, non-prop.</span><input type="number" id="cvNP" step="0.1"></div>
+    <div class="row mini"><span>C-S Rm (MPa)</span><input type="number" id="rm" step="10"></div>
+    <div class="row mini"><span>EESH μ</span><input type="number" id="mu" step="0.05"></div>
+    <h3>Loading</h3>
+    <div class="facet" id="f-load"></div>
+    <h3>Specimen series</h3>
+    <div class="facet" id="f-spec" style="max-height:260px"></div>
+    <div class="facet-actions"><a id="spec-all">all</a><a id="spec-none">none</a></div>
+    <h3>Options</h3>
+    <label style="font-size:13px"><input type="checkbox" id="show-runouts" checked> Show run-outs (not used in statistics)</label>
+  </aside>
+
+  <main class="main">
+    <h1 class="sr-only">Multiaxial fatigue</h1>
+    <div class="panel">
+      <div class="toolbar" style="margin-bottom:6px">
+        <b>Criterion</b>
+        <span class="note">Pick one to plot. All are evaluated for the table below.</span>
+        <span style="margin-left:auto"></span>
+        <span id="busy" class="busy"></span>
+      </div>
+      <div class="methods" id="criteria"></div>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <span class="count" id="count">Loading…</span>
+        <label>Plot
+          <select id="view">
+            <option value="sn">Equivalent stress range vs life</option>
+            <option value="life">Predicted vs experimental life</option>
+            <option value="hist">Prediction ratio histogram</option>
+          </select>
+        </label>
+        <span style="margin-left:auto"></span>
+        <button class="btn light small" id="dl-data">Download selection with results (CSV)</button>
+      </div>
+      <div id="plot"></div>
+      <p class="note" id="plot-note"></p>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar"><b>Comparison of criteria</b><span style="margin-left:auto"></span>
+        <button class="btn light small" id="dl-res">Download table (CSV)</button></div>
+      <div style="overflow-x:auto" tabindex="0"><table class="res" id="results"></table></div>
+      <p class="note">p = (N<sub>exp</sub>/N<sub>pred</sub>)<sup>1/m</sup> (m of the normal stress curve; of the shear curve for the shear reference and of the modified curve for MWCM), the ratio of the test strength to the predicted strength at the test life.
+        p &lt; 1 is a non-conservative prediction. P<sub>NC</sub> is the probability of p &lt; 1 from a lognormal fit to p (and the observed share in brackets).
+        Pedersen (2016) reports P<sub>NC</sub> from a 3-parameter Weibull fit to 351 tests in the notch system with FAT225/3 and FAT160/5; his values are shown for comparison.</p>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar"><b>Non-proportional tests by type</b>
+        <span class="note">Median prediction ratio p (n) of the selected criterion and the design-code methods, grouped by phase angle and frequency ratio. An ideal correction gives the same p for every group as for proportional loading.</span></div>
+      <div style="overflow-x:auto" tabindex="0"><table class="res" id="np-break"></table></div>
+    </div>
+    <div class="panel" id="recommend">
+      <div class="toolbar"><b>Recommended model for non-proportional loading</b></div>
+      <div class="prose" style="font-size:14px">
+        <p><b>Equivalent stress:</b> the phase-corrected von Mises range of the ASME code,
+          Δσ<sub>eq</sub> = √(Δσ² + 3Δτ²) / F(δ), with
+          F(δ) = [ (1 + √(1 − 12 Δσ²Δτ² sin²δ / (Δσ² + 3Δτ²)²)) / 2 ]<sup>½</sup> and F = 1/√2 when the loads run at
+          different frequencies. F(δ) is the closed form, for sinusoidal loading, of the path-dependent maximum range of
+          Dong and co-workers (Wei and Dong, Eng Fract Mech 77 (2010) 3011), so it follows the rotation of the stress
+          path: it is 1 for 0° and 180° and smallest at 90°, the trend Winther et al. (2026) measured.
+          <b>Curve and scatter:</b> the Bayesian model of Yıldırım (2025) fitted to these equivalent stresses (panel
+          below).</p>
+        <p><b>Why this one.</b> It is the only method here that keeps the same level of conservatism for proportional
+          and non-proportional tests in both data sets, without being calibrated on them (see the table: Pedersen
+          collection in the notch system, median p 1.57 proportional and 1.60 for all non-proportional tests (1.58 at 90°); Winther tests with their own
+          uniaxial curves, 1.23 proportional, 0.9 to 1.2 for the phase groups and 1.16 for frequency shift). This agrees with
+          Winther et al. (2026, Int J Fatigue), who found ASME the best of five codes, and with Winther et al. (2026,
+          Weld World), who rank IIW first and ASME second on 801 tests. IIW with CV = 0.5 is safer but loses accuracy away
+          from 90° (very conservative at 10° and 180°). The critical plane criteria (Findley, MWCM) lose conservatism at
+          90° and cannot be used with frequency-shifted loading in this closed form. The k<sub>NP</sub> factor of Winther
+          et al. fits their own tests best but was calibrated on them and needs a combined proportional S-N curve.</p>
+        <p class="note">Limits: constant amplitude, sinusoidal loading, steel welded joints, failure at the weld toe or
+          root as in the tests. F(δ) uses the nominal or local component ranges of one weld point; the ASME code applies it
+          to structural stresses. Run-outs are not used.</p>
+      </div>
+    </div>
+    <div class="panel" id="bh-panel" style="display:none">
+      <div class="toolbar"><b>Bayesian model of the prediction error, across test series</b>
+        <button class="btn light small" id="bh-dl">Download (CSV)</button>
+        <span id="bh-busy" class="busy"></span></div>
+      <p class="note">For each criterion, ln p of the selected multiaxial tests (proportional and non-proportional; the
+        uniaxial reference tests are left out because their p is close to 1 by construction) is modelled as
+        ln p = μ + β·NP + u<sub>series</sub> + ε, with a random effect u ~ N(0, τ²) for each material and specimen series and
+        test scatter ε ~ N(0, σ²). Run-outs enter as censored values (p is a lower bound). Priors: μ, β ~ N(0, 10²);
+        τ², σ² ~ inverse gamma(1, 0.01); Gibbs sampling, 1000 posterior draws. The table gives posterior medians with
+        95 % credible intervals. exp(β) is the change for non-proportional loading (1 = the criterion treats phase
+        shift correctly). P<sub>NC</sub> is the posterior predictive probability of p &lt; 1 for a test of a new series,
+        so it includes the between-series scatter τ that a pooled lognormal fit hides.</p>
+      <p id="bh-summary" style="font-size:14px"></p>
+      <div style="overflow-x:auto" tabindex="0"><table class="res" id="bh-res"></table></div>
+    </div>
+
+    <div class="panel" id="bz-panel">
+      <div class="toolbar"><b>Bayesian S-N curve of the equivalent stress</b>
+        <button class="btn small" id="bz-run">Refit</button>
+        <span id="bz-busy" class="busy"></span></div>
+      <p class="note">The framework of Yıldırım (2025) applied to the selected criterion: equivalent stress amplitude
+        Δσ<sub>eq</sub>/2 of the selected failures, life filter (2–98 % of N) and a yield filter on the peak nominal stress (the notch and hot-spot stresses are elastic and may exceed f<sub>y</sub>), then the heteroscedastic Bayesian model. It refits by itself when the criterion, data set or selection changes, and the load case calculator below uses the ASME fit for the recommended life (epistemic and predictive 95 % bands). Welded joints are
+        taken as R = −1 (no mean stress correction, as for as-welded joints in the IIW recommendations). The yield
+        strength correction of the framework is not used here: each joint series was tested in one steel grade, and the
+        optimised α is zero for every criterion, stress system and selection of these data, so the correction would
+        leave the curve unchanged.</p>
+      <div id="bz-plot" style="height:440px"></div>
+      <div style="overflow-x:auto" tabindex="0"><table class="res" id="bz-res"></table></div>
+    </div>
+    <div class="panel">
+      <div class="toolbar"><b>Assess a load case</b>
+        <span class="note">Constant-amplitude sinusoidal loading on one of the specimen geometries, or a plain plate where the nominal stresses are the local stresses.</span></div>
+      <div class="calc">
+        <label>Geometry <select id="c-geo"></select></label>
+        <label>Δσ primary (MPa) <input type="number" id="c-d1" value="200"></label>
+        <label>R primary <input type="number" id="c-r1" value="-1" step="0.1"></label>
+        <label>Δτ / secondary (MPa) <input type="number" id="c-d2" value="100"></label>
+        <label>R secondary <input type="number" id="c-r2" value="-1" step="0.1"></label>
+        <label>Phase shift (°) <input type="number" id="c-ph" value="0" step="15"></label>
+      </div>
+      <div id="c-sketch"></div>
+      <div style="overflow-x:auto" tabindex="0"><table class="res" id="c-res"></table></div>
+      <p class="note" id="c-note"></p>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar"><b>Literature catalogue: multiaxial tests on welded joints</b>
+        <label><input type="checkbox" id="cat-missing"> Only series not yet in FATLAS</label>
+        <input type="text" id="cat-q" placeholder="Search author, material, loading" style="width:260px;padding:5px 8px;border:1px solid var(--line);border-radius:6px">
+        <span class="count" id="cat-count"></span></div>
+      <div style="overflow:auto;max-height:420px" tabindex="0"><table class="res" id="cat"></table></div>
+      <p class="note">Catalogue compiled in IIW Commission XIII WG3 (229 test series). It lists what exists in the literature; only the series marked ✓ have test points in FATLAS so far.</p>
+    </div>
+  </main>
+</div>
+
+<script src="vendor/plotly.min.js"></script>
+<script src="assets/methods.js?v=e23"></script>
+<script src="assets/multiaxial.js?v=e23"></script>
+<script src="assets/schematics.js?v=e23"></script>
+<script src="assets/multiaxial-page.js?v=e23"></script>
+<script src="assets/site.js?v=e23"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local stress · FATLAS</title>
+  <meta name="description" content="Structural hot spot stress and effective notch stress of welded details to IIW, from a finite element model that runs in the browser. Transverse and longitudinal attachments, cruciform joints, T-joints and butt joints, with or without full penetration.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/local-stress.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="Local stress · FATLAS">
+  <meta property="og:description" content="Structural hot spot stress and effective notch stress of welded details to IIW, from a finite element model that runs in the browser. Transverse and longitudinal attachments, cruciform joints, T-joints and butt joints, with or without full penetration.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/local-stress.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e23">
+</head>
+<body>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a href="multiaxial.html">Multiaxial</a>
+    <a href="variable-amplitude.html">Variable amplitude</a>
+    <a class="active" href="local-stress.html">Local stress</a>
+    <a href="ml.html">Machine learning</a>
+    <a href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+
+<div class="explorer">
+  <aside class="side open" id="side-local">
+    <form id="ls-form" novalidate>
+    <h3>Weld detail</h3>
+    <select id="ls-detail" aria-label="Weld detail"></select>
+    <label class="va-row" id="ls-load-row"><span>Load</span><select id="ls-load"><option value="axial">axial</option><option value="bending">bending</option></select></label>
+    <div id="ls-sketch"></div>
+    <div id="ls-fields"></div>
+    <p class="note" id="ls-leg">Leg length = 1.414 × throat thickness for a 45° weld.</p>
+    <p class="note" id="ls-angle"></p>
+    <p class="note" id="ls-root-hint"></p>
+
+    <h3>Condition, loading, steel</h3>
+    <label class="va-row"><span>Condition</span><select id="ls-cond"></select></label>
+    <label class="va-row"><span>Nominal stress range at the weld toe [MPa]</span><input type="number" id="ls-dS" step="any" min="0" inputmode="decimal"></label>
+    <label class="va-row"><span>Stress ratio R (used for HFMI)</span><input type="number" id="ls-R" step="any"></label>
+    <label class="va-row"><span>Yield strength f<sub>y</sub> [MPa] (needed for HFMI)</span><input type="number" id="ls-fy" step="any" min="0" inputmode="decimal"></label>
+    <p class="note">In bending, the nominal stress is the bending stress at the plate surface. The condition changes only the fatigue class
+      and the slope. The model keeps the as-welded shape with a reference radius of 1 mm.</p>
+
+    <div class="ls-error" id="ls-error" role="alert"></div>
+    <p class="note" id="ls-long">This detail needs a 3D model. The calculation takes about one minute on a recent computer and longer on a phone. You can cancel it.</p>
+    <div class="ls-actions">
+      <button type="submit" class="btn small" id="ls-run">Calculate</button>
+      <button type="button" class="btn small light" id="ls-cancel" hidden>Cancel</button>
+    </div>
+    <p class="note"><span id="ls-status" role="status"></span><span id="ls-time" aria-hidden="true"></span></p>
+    </form>
+  </aside>
+
+  <main class="main">
+    <h1 class="sr-only">Local stress: hot spot stress and notch stress of welded details</h1>
+    <div class="panel note" id="ls-empty"></div>
+    <div id="ls-results" style="display:none">
+      <div class="panel">
+        <div class="va-kpis ls-kpis" id="ls-kpis"></div>
+        <div class="toolbar ls-tools">
+          <button class="btn small light" id="ls-copy" type="button">Copy link</button>
+          <button class="btn small light" id="ls-csv" type="button">Download CSV</button>
+          <button class="btn small light" id="ls-json" type="button">Download JSON</button>
+          <label><input type="checkbox" id="ls-mesh-on"> Show the FE mesh</label>
+        </div>
+      </div>
+      <div class="va-two">
+        <div class="panel"><h2 class="ls-h">Structural hot spot stress</h2><div id="ls-hs"></div></div>
+        <div class="panel"><h2 class="ls-h">Effective notch stress, r = 1 mm</h2><div id="ls-notch"></div></div>
+      </div>
+      <div class="panel" id="ls-root-panel">
+        <h2 class="ls-h">Weld root, effective notch stress, keyhole with r = 1 mm</h2>
+        <div class="va-two ls-rootgrid"><div id="ls-root"></div><div id="ls-root-plot" class="va-plot"></div></div>
+      </div>
+      <div class="panel" id="ls-both"></div>
+      <div id="ls-contours">
+        <div class="va-two ls-wide">
+          <div class="panel"><h2 class="ls-h">Maximum principal stress near the weld</h2><div id="ls-near" class="va-plot"></div></div>
+          <div class="panel"><h2 class="ls-h">Weld toe</h2><div id="ls-toe" class="va-plot"></div></div>
+        </div>
+        <p class="note ls-under" id="ls-contour-note"></p>
+      </div>
+      <div class="panel" id="ls-solid"><h2 class="ls-h">Maximum principal stress on the 3D model</h2><div id="ls-solid-plot" class="va-plot"></div>
+        <p class="note">One eighth of the joint is modelled. Drag to turn it and scroll to zoom. The stresses are read at the end of the attachment, on the centre line
+          of the plate. The colour scale ends at this notch stress. Single higher values on the weld along the side of the attachment come from distorted elements and are not used.</p></div>
+      <div class="panel ls-full" id="ls-path-panel"><h2 class="ls-h">Stress below the notch</h2><div id="ls-path" class="va-plot"></div>
+        <p class="note">Along the normal to the surface at the weld toe, from the point of the highest notch stress.</p></div>
+      <div class="panel" id="ls-tests">
+        <h2 class="ls-h">Fatigue tests of similar joints</h2>
+        <div class="toolbar">
+          <label><input type="checkbox" id="ls-tests-on"> Show in the S-N plots</label>
+          <label>Thickness <select id="ls-tests-t"><option value="25">within 25 %</option><option value="50">within 50 %</option><option value="any">any</option></select></label>
+          <label>Stress ratio <select id="ls-tests-R"><option value="0.1">R ± 0.1</option><option value="0.2">R ± 0.2</option><option value="any">any</option></select></label>
+          <label>Yield strength <select id="ls-tests-fy"><option value="auto">same IIW band for HFMI, else any</option><option value="band">same IIW band</option><option value="any">any</option></select></label>
+          <button class="btn small light" id="ls-tests-csv" type="button">Download tests (CSV)</button>
+        </div>
+        <p class="note" id="ls-tests-info" role="status"></p>
+        <p class="note">The tests are reported in nominal stress. Here they are multiplied by K<sub>hs</sub> and K<sub>n</sub> of the geometry you entered, not of
+          each specimen, because the weld size of most specimens is not reported. Misalignment in the specimens is not removed. The comparison is therefore approximate.</p>
+      </div>
+      <div class="va-two">
+        <div class="panel"><h2 class="ls-h">S-N curve, hot spot stress</h2><div id="ls-sn-hs" class="va-plot ls-sn"></div><p class="note" id="ls-sn-hs-note"></p></div>
+        <div class="panel"><h2 class="ls-h">S-N curve, notch stress</h2><div id="ls-sn-notch" class="va-plot ls-sn"></div><p class="note" id="ls-sn-notch-note"></p></div>
+      </div>
+      <p class="note ls-under" id="ls-model"></p>
+    </div>
+
+    <div class="panel doc">
+      <h2 style="margin-top:0">Method</h2>
+      <p>The model is linear elastic and has no misalignment. The welds have full penetration, or a root gap of a given length in the 2D details. It gives the structural hot spot stress and the effective
+        notch stress with a reference radius of 1 mm. The fatigue classes and the limits follow the IIW recommendations
+        (Hobbacher and Baumgartner 2024). See <a href="methods-local.html">how the model and the classes work</a>.</p>
+      <p>Stresses from misalignment are not included and have to be added by the user. For the longitudinal attachment, weld root failure is not covered.</p>
+      <p><b>Results are for research use and do not replace a design check.</b></p>
+    </div>
+    <footer>FATLAS · Halid Can Yıldırım</footer>
+  </main>
+</div>
+
+<script src="vendor/plotly.min.js"></script>
+<script src="assets/local-classes.js?v=e23"></script>
+<script src="assets/local.js?v=e23"></script>
+<script src="assets/local-sketch.js?v=e23"></script>
+<script src="assets/local-page.js?v=e23"></script>
+<script src="assets/site.js?v=e23"></script>
+</body>
+</html>

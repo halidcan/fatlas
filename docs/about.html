@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About · FATLAS</title>
+  <meta name="description" content="About FATLAS, the fatigue atlas of metallic structures: what it contains, how to cite it, licences and disclaimer.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="About · FATLAS">
+  <meta property="og:description" content="About FATLAS, the fatigue atlas of metallic structures: what it contains, how to cite it, licences and disclaimer.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/about.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e23">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "name": "FATLAS: Fatigue atlas of metallic structures",
+ "alternateName": "FATLAS",
+ "description": "Curated and deduplicated fatigue test data of metals and welded joints from 2,250 publications (1945-2026): stress-life (S-N), strain-life, fatigue crack growth (da/dN), multiaxial and variable amplitude tests, in one schema with source, loading ratio, run-out flag, material class, process, post-weld condition and joint detail. Released with build scripts and a web explorer with IIW, EN 1993-1-9, ASTM E739 and Bayesian evaluation, multiaxial criteria, damage calculation for variable amplitude loading, finite element models for the structural hot spot stress and the effective notch stress of welded joints, and machine learning prediction of fatigue strength.",
+ "url": "https://halidcan.github.io/fatlas/",
+ "sameAs": "https://github.com/halidcan/fatlas",
+ "identifier": "https://doi.org/10.5281/zenodo.25418534",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "isAccessibleForFree": true,
+ "creator": {
+  "@type": "Person",
+  "name": "Halid Can Yıldırım",
+  "sameAs": "https://orcid.org/0000-0003-2040-120X",
+  "affiliation": {
+   "@type": "Organization",
+   "name": "Aarhus University"
+  }
+ },
+ "keywords": [
+  "fatigue",
+  "S-N curve",
+  "welded joints",
+  "strain-life",
+  "fatigue crack growth",
+  "multiaxial fatigue",
+  "variable amplitude",
+  "structural hot spot stress",
+  "effective notch stress",
+  "finite element analysis",
+  "machine learning",
+  "additive manufacturing",
+  "IIW",
+  "Eurocode 3",
+  "EN 1993-1-9",
+  "HFMI",
+  "TIG dressing"
+ ],
+ "temporalCoverage": "1945/2026",
+ "variableMeasured": [
+  "stress range",
+  "cycles to failure",
+  "run-out",
+  "stress ratio R",
+  "strain amplitude",
+  "stress intensity factor range",
+  "crack growth rate",
+  "yield strength",
+  "thickness"
+ ],
+ "distribution": [
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "name": "sn.csv",
+   "contentUrl": "https://raw.githubusercontent.com/halidcan/fatlas/main/data/processed/sn.csv"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "name": "en.csv",
+   "contentUrl": "https://raw.githubusercontent.com/halidcan/fatlas/main/data/processed/en.csv"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "name": "dadn.csv",
+   "contentUrl": "https://raw.githubusercontent.com/halidcan/fatlas/main/data/processed/dadn.csv"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "name": "mx.csv",
+   "contentUrl": "https://raw.githubusercontent.com/halidcan/fatlas/main/data/processed/mx.csv"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "name": "va.csv",
+   "contentUrl": "https://raw.githubusercontent.com/halidcan/fatlas/main/data/processed/va.csv"
+  },
+  {
+   "@type": "DataDownload",
+   "encodingFormat": "text/csv",
+   "name": "sources.csv",
+   "contentUrl": "https://raw.githubusercontent.com/halidcan/fatlas/main/data/processed/sources.csv"
+  }
+ ],
+ "creditText": "Cite FATLAS (doi:10.5281/zenodo.25418534) and the original data sets listed on the Sources page; some data sets keep their own licence (see Sources)."
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a href="multiaxial.html">Multiaxial</a>
+    <a href="variable-amplitude.html">Variable amplitude</a>
+    <a href="local-stress.html">Local stress</a>
+    <a href="ml.html">Machine learning</a>
+    <a href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a href="contribute.html">Contribute</a>
+    <a class="active" href="about.html">About</a>
+  </nav>
+</div></header>
+<main id="content">
+
+<div class="wrap doc" style="padding-top:24px">
+  <h1>About FATLAS</h1>
+  <p>FATLAS collects fatigue test data of metallic structures and components (stress-life, strain-life,
+    crack growth, multiaxial and variable amplitude) in one consistent format, and provides tools to assess them. All tools
+    run in the browser:</p>
+  <ul>
+    <li><a href="explorer.html">Data explorer</a>: filter the data and assess them with IIW, EN 1993-1-9:2025, ASTM E739 and Bayesian inference.</li>
+    <li><a href="multiaxial.html">Multiaxial</a>: compare criteria for combined normal and shear stress with tests, and assess a load case.</li>
+    <li><a href="variable-amplitude.html">Variable amplitude</a>: count a load history, sum the damage and compare with tests.</li>
+    <li><a href="local-stress.html">Local stress</a>: calculate the structural hot spot stress and the effective notch stress at the weld toe and the weld root
+      with finite element models of five weld details, and assess them with the IIW classes. <a href="methods-local.html">Model and limits</a>.</li>
+    <li><a href="ml.html">Machine learning</a>: predict the fatigue strength of a joint or material and find comparable published tests.</li>
+  </ul>
+  <p>FATLAS is developed by <b>Halid Can Yıldırım</b>, Aarhus University. Related papers, code and data
+    packages: <a href="https://halidcan.github.io/highlight/">halidcan.github.io/highlight</a>.</p>
+
+  <h2>Using the data</h2>
+  <p>Each point keeps a link to its original publication; please cite the original sources (see
+    <a href="sources.html">Sources</a>) as well as FATLAS. Third-party collections included here are
+    credited on the sources page with their licences.</p>
+  <p><b>Licence.</b> The data compiled for FATLAS are licensed under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the code under the
+    <a href="https://github.com/halidcan/fatlas/blob/main/LICENSE">MIT licence</a>. Third-party collections keep their
+    own terms (see <a href="sources.html">Sources</a>). The welded-joint rows from Deng et al. (2025) are under
+    <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>: non-commercial use only.</p>
+
+  <h2 id="cite">How to cite</h2>
+  <div class="eq">Yıldırım, H.C. (2026). FATLAS: Fatigue atlas of metallic structures [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25418534</div>
+  <p class="note">This DOI always points to the latest version. To cite the exact data you used, take the DOI of that
+    version from <a href="https://doi.org/10.5281/zenodo.25418534">Zenodo</a> (v1.0.0:
+    <a href="https://doi.org/10.5281/zenodo.25418535">10.5281/zenodo.25418535</a>). Changes between versions are listed in the
+    <a href="https://github.com/halidcan/fatlas/blob/main/CHANGELOG.md">changelog</a>.</p>
+
+  <h2>Contributing data</h2>
+  <p>New datasets are welcome. The <a href="contribute.html">Contribute</a> page has the submission template, the
+    minimum information and how contributed series are checked and credited.</p>
+
+  <h2>Disclaimer</h2>
+  <p>The data and tools are provided for research and education. They do not replace the design rules or
+    the judgement required for a specific structure.</p>
+  <footer>FATLAS · Halid Can Yıldırım</footer>
+</main>
+</div>
+<script src="assets/site.js?v=e23"></script>
+</body>
+</html>

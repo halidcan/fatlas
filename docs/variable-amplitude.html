@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Variable amplitude · FATLAS</title>
+  <meta name="description" content="Rainflow counting and Palmgren-Miner damage with EN 1993-1-9 and IIW curves, checked against 277 variable amplitude tests of steel welded joints.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/variable-amplitude.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="Variable amplitude · FATLAS">
+  <meta property="og:description" content="Rainflow counting and Palmgren-Miner damage with EN 1993-1-9 and IIW curves, checked against 277 variable amplitude tests of steel welded joints.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/variable-amplitude.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e23">
+</head>
+<body>
+<header class="top"><div class="wrap wide">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a href="multiaxial.html">Multiaxial</a>
+    <a class="active" href="variable-amplitude.html">Variable amplitude</a>
+    <a href="local-stress.html">Local stress</a>
+    <a href="ml.html">Machine learning</a>
+    <a href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+
+<div class="explorer">
+  <aside class="side">
+    <h3>Load spectrum</h3>
+    <p class="note">Paste a spectrum as two columns, <b>stress range Δσ [MPa]</b> and <b>cycles per block</b>,
+      or a stress time series as one column; a time series is counted by rainflow (ASTM E1049).</p>
+    <div class="presets" id="va-examples"></div>
+    <textarea id="va-text" rows="9" class="va-text"></textarea>
+    <p class="note" id="va-parse"></p>
+    <label class="va-row"><span>Stress factor</span><input type="number" id="va-scale" value="1" step="0.05" min="0"></label>
+    <label class="va-row"><span>Block repeats in design life</span><input type="number" id="va-repeats" value="2" min="0"></label>
+
+    <h3>Resistance curve</h3>
+    <select id="va-rule">
+      <option value="ec3">EN 1993-1-9: detail category, m = 3/5, cut-off</option>
+      <option value="iiw" selected>IIW: FAT class, m = 3 then 5, no cut-off</option>
+      <option value="custom">Own curve (e.g. from the data explorer)</option>
+    </select>
+    <div id="va-curve-opts"></div>
+    <label class="va-row"><span>Partial factor γ<sub>Mf</sub></span><input type="number" id="va-gamma" value="1" step="0.05" min="1"></label>
+    <p class="note">The design stress ranges are multiplied by the stress factor and by γ<sub>Mf</sub>.</p>
+  </aside>
+
+  <main class="main">
+    <h1 class="sr-only">Variable amplitude fatigue</h1>
+    <div class="tabs" id="va-tabs">
+      <button class="tab active" data-tab="calc">Damage calculator</button>
+      <button class="tab" data-tab="valid">Check against 277 tests</button>
+    </div>
+
+    <section id="tab-calc">
+      <div class="panel">
+        <div class="va-kpis" id="va-kpis"></div>
+        <div id="va-calib" class="va-calib"></div>
+      </div>
+      <div class="va-two">
+        <div class="panel"><b>Spectrum and resistance curve</b><div id="va-plot" class="va-plot"></div>
+          <p class="note">Cumulative spectrum (cycles with a range at least Δσ, for the design life) against the resistance curve.</p></div>
+        <div class="panel"><b>Where the damage comes from</b><div id="va-dmg" class="va-plot"></div>
+          <p class="note">Share of the damage sum from each stress range level.</p></div>
+      </div>
+      <div class="panel">
+        <b>Levels</b>
+        <div style="overflow-x:auto;max-height:320px"><table class="res" id="va-table"></table></div>
+      </div>
+    </section>
+
+    <section id="tab-valid" style="display:none">
+      <div class="panel">
+        <div class="toolbar">
+          <label>Rule <select id="vv-rule">
+            <option value="iiw">IIW (m = 3, then 5 without cut-off)</option>
+            <option value="ec3">EN 1993-1-9 (m = 3/5, cut-off at 10⁸)</option>
+            <option value="single">Single slope m = 3 (elementary Miner)</option>
+          </select></label>
+          <label>Curve <select id="vv-level">
+            <option value="ec3">design: detail category of each joint</option>
+            <option value="ec3m">mean: mean detail category (DASt 2019)</option>
+          </select></label>
+          <label>Colour by <select id="vv-color">
+            <option value="source">source</option>
+            <option value="spectrum">spectrum</option>
+            <option value="detail">detail</option>
+          </select></label>
+        </div>
+        <div id="vv-summary" class="va-calib"></div>
+        <div id="vv-plot" style="height:520px"></div>
+        <p class="note">Each point is one test. The life predicted by Palmgren-Miner (damage sum D = 1) is plotted against the
+          test life; points above the diagonal failed later than predicted (Miner sum at failure above 1). Dotted lines: D = 0.5 and 2.
+          Run-outs are drawn open and left out of the statistics.</p>
+      </div>
+      <div class="panel">
+        <b>Miner sums at failure by series</b>
+        <div style="overflow-x:auto"><table class="res" id="vv-table"></table></div>
+      </div>
+    </section>
+
+    <div class="panel doc">
+      <h2 style="margin-top:0">Method</h2>
+      <p><b>Counting.</b> A time series is reduced to turning points and counted by the rainflow method of ASTM E1049-85
+        (three-point method; residual half cycles counted as halves). A two-column input is taken as a stress range histogram of one block.</p>
+      <p><b>Damage.</b> Palmgren-Miner: D = Σ n<sub>i</sub>/N<sub>i</sub> over the levels of the block, with N<sub>i</sub> from the
+        resistance curve at the design stress range γ<sub>Mf</sub>·Δσ<sub>i</sub>. The life is D<sub>spec</sub>/D blocks.</p>
+      <ul>
+        <li><b>EN 1993-1-9</b> (2005 formulas): N = 2·10⁶ (Δσ<sub>C</sub>/Δσ)³ down to Δσ<sub>D</sub> = 0.737 Δσ<sub>C</sub> at 5·10⁶ cycles,
+          then slope 5 down to the cut-off Δσ<sub>L</sub> = 0.405 Δσ<sub>C</sub> at 10⁸ cycles; ranges below the cut-off cause no damage; D ≤ 1.</li>
+        <li><b>IIW</b> (3rd edition, Sect. 4.2.3.1): slope m<sub>1</sub> to the knee at 10⁷ cycles and m<sub>3</sub> = 2m<sub>1</sub> − 1 beyond it,
+          without a cut-off. The specified damage sum is D<sub>spec</sub> = 0.5, and down to 0.2 for spectra with strongly fluctuating mean stress (Eq. 4.17).</li>
+        <li><b>Damage-equivalent stress range</b> Δσ<sub>E,2·10⁶</sub>: the constant amplitude range that does the same damage in
+          2·10⁶ cycles as the spectrum over the design life, Δσ<sub>E,2·10⁶</sub> = Δσ<sub>ref</sub> (D<sub>life</sub>/D<sub>spec</sub>)<sup>1/3</sup>,
+          compared directly with the detail category or FAT class.</li>
+      </ul>
+      <p><b>What tests say.</b> The 277 tests on steel welded joints of Deul, Slange, den Besten and Maljaars (2025) carry their full block
+        spectra. For each failure the block is scaled to the test life and the Miner sum at failure is computed with the same rule.
+        Their spread shows how far a single damage sum can be from test results; the calculator uses the 5 %, 50 % and 95 % values
+        of these sums to give a range of lives for your spectrum next to the code check.</p>
+      <h3>References</h3>
+      <ul class="refs">
+        <li>Deul M, Slange R, den Besten H, Maljaars J (2025). MATLAB database of variable amplitude fatigue tests of steel welded joints.
+          Zenodo. <a href="https://doi.org/10.5281/zenodo.17183982">doi:10.5281/zenodo.17183982</a> (CC BY 4.0). Paper: Structural Engineering
+          International, <a href="https://doi.org/10.1080/10168664.2025.2610472">doi:10.1080/10168664.2025.2610472</a>.</li>
+        <li>EN 1993-1-9:2025 Eurocode 3: Design of steel structures, Part 1-9: Fatigue. CEN, Brussels.</li>
+        <li>Hobbacher AF, Baumgartner J (2024). Recommendations for fatigue design of welded joints and components, 3rd ed. IIW Collection, Springer.</li>
+        <li>ASTM E1049-85 (reapproved 2017). Standard practices for cycle counting in fatigue analysis. ASTM International.</li>
+        <li>Miner MA (1945). Cumulative damage in fatigue. Journal of Applied Mechanics 12: A159–A164.</li>
+      </ul>
+    </div>
+    <footer>FATLAS · Halid Can Yıldırım</footer>
+  </main>
+</div>
+
+<script src="vendor/plotly.min.js"></script>
+<script src="assets/methods.js?v=e23"></script>
+<script src="assets/va.js?v=e23"></script>
+<script src="assets/va-page.js?v=e23"></script>
+<script src="assets/site.js?v=e23"></script>
+</body>
+</html>

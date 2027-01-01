@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IIW · Methods · FATLAS</title>
+  <meta name="description" content="IIW recommendations for fatigue design of welded joints as implemented in FATLAS: FAT classes, stress approaches, improvement methods and test data evaluation.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/methods-iiw.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="IIW · Methods · FATLAS">
+  <meta property="og:description" content="IIW recommendations for fatigue design of welded joints as implemented in FATLAS: FAT classes, stress approaches, improvement methods and test data evaluation.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/methods-iiw.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e23">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a href="multiaxial.html">Multiaxial</a>
+    <a href="variable-amplitude.html">Variable amplitude</a>
+    <a href="local-stress.html">Local stress</a>
+    <a href="ml.html">Machine learning</a>
+    <a class="active" href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+<main id="content">
+
+<div class="wrap doc" style="padding-top:24px">
+  <div class="subnav"><a href="methods.html">Overview</a><a href="methods-ec3.html">Eurocode 3</a><a href="methods-iiw.html" class="on">IIW</a><a href="methods-astm.html">ASTM E739</a><a href="methods-bayes.html">Bayesian, censored</a><a href="methods-am.html">Yıldırım AM framework</a><a href="methods-crack.html">Crack growth</a><a href="methods-local.html">Local stress (FE)</a><a href="methods-multiaxial.html">Multiaxial</a></div>
+  <h1>IIW recommendations</h1>
+  <p>The International Institute of Welding (Commission XIII) recommendations cover welded joints in steel and
+    aluminium assessed by nominal, structural hot-spot or effective notch stress, or by fracture mechanics. This page
+    follows the 3rd edition: Hobbacher, A.F. and Baumgartner, J. (2024). <i>Recommendations for Fatigue Design of Welded Joints and Components</i>, 3rd ed. IIW Collection, Springer Cham. <a href="https://doi.org/10.1007/978-3-031-57667-6">doi:10.1007/978-3-031-57667-6</a>. Section and table numbers below refer to it.</p>
+
+  <h2>S-N curves</h2>
+  <p>The fatigue class FAT is the characteristic stress range at 2·10⁶ cycles. For normal stress the slope is
+    m<sub>1</sub> = 3 with the knee at N<sub>knee</sub> = 10⁷; for shear stress m<sub>1</sub> = 5 with the knee at 10⁸
+    (Sect. 3.2). The stress range at the knee is 0.585·FAT (m = 3), 0.725·FAT (m = 5) and 0.457·FAT (shear) (Eqs. 4.6 to 4.8).
+    Beyond the knee three cases are distinguished (Sect. 4.2):</p>
+  <table>
+    <tr><th>Application</th><th>Beyond the knee</th></tr>
+    <tr><td>Standard, constant amplitude</td><td>fatigue limit: N = ∞ below the knee stress</td></tr>
+    <tr><td>High cycle, constant amplitude</td><td>slope m<sub>2</sub> = 22 (about 10 % per decade); recommended where very large numbers of cycles occur, and for aluminium and austenitic steel</td></tr>
+    <tr><td>Variable amplitude (Palmgren-Miner)</td><td>slope m<sub>3</sub> = 2m<sub>1</sub> − 1 = 5 (normal) or 9 (shear)</td></tr>
+  </table>
+  <p>The fatigue resistance of weld details is limited by that of the parent metal: higher than FAT 160 (steel) or
+    FAT 71 (aluminium, 80 for AA 7000) only if verified by test. Nominal stress ranges are limited to 1.5 f<sub>y</sub>
+    (normal) and 1.5 f<sub>y</sub>/√3 (shear).</p>
+
+  <h2>Stress approaches</h2>
+  <table>
+    <tr><th>Approach</th><th>Stress</th><th>Resistance (steel / aluminium)</th></tr>
+    <tr><td>Nominal stress (Table 3.1)</td><td>membrane + bending stress in the section, without the local effect of the weld</td><td>FAT of the detail in the catalogue</td></tr>
+    <tr><td>Structural hot-spot stress (Table 3.3)</td><td>stress at the weld toe extrapolated from reference points, e.g. σ<sub>hs</sub> = 1.67 σ<sub>0.4t</sub> − 0.67 σ<sub>1.0t</sub></td><td>FAT 100 / 40; load-carrying fillet welds FAT 90 / 36</td></tr>
+    <tr><td>Effective notch stress (Tables 3.4, 3.5)</td><td>principal stress at a fictitious radius r = 1 mm at toe and root (also r = 0.3 and 0.05 mm for thin sheets)</td><td>r = 1 mm: FAT 225 / 71 (normal), FAT 160 / 63 (shear); m = 3 (normal) and 5 (shear) for t ≥ 7 mm, 5 and 7 for t &lt; 7 mm; thickness effect included</td></tr>
+  </table>
+  <p>The <a href="local-stress.html">local stress page</a> calculates the hot spot stress and the notch stress of five weld details with a finite element model. See <a href="methods-local.html">model and limits</a>.</p>
+
+  <h2>Modifications of the fatigue resistance</h2>
+  <h3>Mean stress (Sect. 3.5.1)</h3>
+  <p>The FAT class may be multiplied by f(R) only with reliable information on residual stresses; otherwise f(R) = 1.</p>
+  <table>
+    <tr><th>Case</th><th>Residual stresses</th><th>f(R)</th></tr>
+    <tr><td>I</td><td>unwelded base material and wrought products (residual stress &lt; 0.2 f<sub>y</sub>), stress-relieved welded components, proven absence of tensile residual stress</td><td>1.6 for R &lt; −1; 1.2 − 0.4R for −1 ≤ R ≤ 0.5; 1.0 for R &gt; 0.5</td></tr>
+    <tr><td>II</td><td>welded components with experimentally proven moderate residual stress, thermally cut edges</td><td>1.3 for R &lt; −1; 0.9 − 0.4R for −1 ≤ R ≤ 0.25; 1.0 above</td></tr>
+    <tr><td>III</td><td>complex welded components, global residual stresses, thick-walled components (normal case)</td><td>1.0</td></tr>
+  </table>
+  <p class="note">For thick-walled steel structures a simplified approach counts only 60 % of the compressive part of the stress.</p>
+
+  <h3>Thickness (Sect. 3.5.2)</h3>
+  <div class="eq">Eq. 3.7: f(t) = (t<sub>ref</sub>/t)<sup>n</sup> &nbsp;&nbsp;
+    Eq. 3.8/3.9 (transverse attachments, cruciform joints, transverse butt welds): f(t) = (t<sub>ref</sub>/t)<sup>n</sup> · (2t/L)<sup>0.1</sup><br>
+    t<sub>ref</sub> = 25 mm, f(t) ≤ 1, L = toe distance (L = 2 t<sub>attach</sub> if unknown), t<sub>attach</sub>/t ≤ 2</div>
+  <table>
+    <tr><th>Joint category</th><th>Condition</th><th>n</th></tr>
+    <tr><td>Cruciform joints, transverse T-joints, plates with transverse attachments (Eq. 3.8)</td><td>as-welded</td><td>0.30</td></tr>
+    <tr><td>Ends of longitudinal stiffeners (Eq. 3.7)</td><td>as-welded</td><td>0.25</td></tr>
+    <tr><td>Cruciform, T-joints, transverse attachments (Eq. 3.8)</td><td>hammer peening or HFMI</td><td>0.20</td></tr>
+    <tr><td>same</td><td>geometrical improvement methods</td><td>0.10</td></tr>
+    <tr><td>Ends of longitudinal stiffeners (Eq. 3.7)</td><td>weld toe improved</td><td>0.20</td></tr>
+    <tr><td>Transverse butt welds (Eq. 3.8)</td><td>as-welded</td><td>0.20</td></tr>
+    <tr><td>Transverse butt welds (Eq. 3.8)</td><td>geometrical improvement methods</td><td>0.10</td></tr>
+    <tr><td>Longitudinal welds or attachments to plate edges (Eq. 3.7)</td><td>any</td><td>0.10</td></tr>
+    <tr><td>Butt welds ground flush, base material, details with FAT ≥ 125 (except cut edges)</td><td>–</td><td>0.00</td></tr>
+    <tr><td>Cut edges</td><td>–</td><td>0.05</td></tr>
+    <tr><td>Tubular joints (Eq. 3.7)</td><td>as-welded / geometrical improvement</td><td>0.25 / 0.20</td></tr>
+  </table>
+  <p class="note">Not needed with the notch stress or fracture mechanics methods.</p>
+
+  <h3 id="improvement">Post-weld improvement (Sect. 3.5.3)</h3>
+  <p>For steels with f<sub>y</sub> ≤ 960 MPa and t = 5 to 150 mm (aluminium 4 to 50 mm), with the nominal or hot-spot
+    stress method. The benefit applies to the weld toe only; the root and other sites keep the as-welded resistance,
+    and the improved curve is limited by the parent metal. Nominal stress values:</p>
+  <table>
+    <tr><th>Method</th><th>Benefit on FAT (steel)</th><th>Applies to as-welded</th><th>Max FAT</th><th>Slope</th><th>Conditions</th></tr>
+    <tr><td>Weld toe grinding</td><td>× 1.3</td><td>FAT ≤ 80</td><td>112</td><td>m = 4</td><td>depth ≥ 0.5 mm; n = 0.1</td></tr>
+    <tr><td>Weld profiling</td><td>× 1.4</td><td>FAT ≤ 80</td><td>125</td><td>m = 4</td><td>full weld face machined; n = 0.1</td></tr>
+    <tr><td>TIG dressing</td><td>× 1.3</td><td>FAT ≤ 80</td><td>112</td><td>m = 4</td><td>t ≥ 10 mm; n = 0.1</td></tr>
+    <tr><td>Hammer peening</td><td>× 1.3 (f<sub>y</sub> &lt; 355), × 1.5 (f<sub>y</sub> ≥ 355)</td><td>FAT ≤ 90</td><td>112 / 125</td><td>–</td><td>f<sub>y</sub> ≤ 900 MPa, t = 10 to 50 mm; compressive stress &lt; 0.25 f<sub>y</sub>; R &lt; 0: full range, 0 &lt; R ≤ 0.4: enter the curve with σ<sub>max</sub>, R &gt; 0.4: no benefit; n = 0.2</td></tr>
+    <tr><td>Needle peening</td><td>as hammer peening</td><td>FAT ≤ 90</td><td>112 / 125</td><td>–</td><td>as hammer peening; n = 0.1</td></tr>
+    <tr><td>HFMI</td><td>+4 classes (f<sub>y</sub> ≤ 355), +5 (355 to 550), +6 (550 to 750), +7 (750 to 950), +8 (≥ 950)</td><td>FAT 50 to 160 (Table 3.26)</td><td>180</td><td>m = 5; CA: limit at 10⁷; VA: m = 9</td><td>t ≥ 5 mm; minus 1 class for 0.15 ≤ R ≤ 0.28, 2 for ≤ 0.4, 3 for ≤ 0.52, testing above; σ<sub>max</sub> ≤ 1.5 f<sub>y</sub></td></tr>
+  </table>
+  <p>Hot-spot and notch stress values for improved joints are given in Tables 3.8 to 3.21 and 3.28 to 3.31 (HFMI notch
+    stress: FAT 320 to 500 with m = 5, depending on f<sub>y</sub>). Because the improved curves are flatter, they cross
+    the as-welded curve; at fewer cycles than the intersection the as-welded curve applies.</p>
+
+
+  <h3 id="grade">Yield-strength-dependent classes for HFMI and TIG dressing (Yıldırım)</h3>
+  <p>As-welded joints get the same FAT class whatever the steel grade, because toe flaws, the sharp toe and tensile
+    residual stresses control their life. Treatments that remove the toe flaws and blunt the toe leave a longer
+    initiation phase, in which the material strength counts again. Two reviews of published test data therefore
+    proposed nominal stress classes that rise with the yield strength f<sub>y</sub> and depend on the detail:</p>
+  <ul>
+    <li><b>HFMI</b>, Yıldırım and Marquis (2012): 228 results (R = 0.1, f<sub>y</sub> 260 to 960 MPa) for longitudinal
+      attachments, transverse welds and butt welds; about 12.5 % (one FAT class) per 200 MPa above f<sub>y</sub> = 355 MPa,
+      slope m = 5. This proposal was taken over in the IIW HFMI guideline (Marquis and Barsoum 2016) and in the IIW 3rd
+      edition (Tables 3.24 and 3.26), with the same classes.</li>
+    <li><b>TIG dressing</b>, Yıldırım (2015): 311 results (f<sub>y</sub> 272 to 1100 MPa) for longitudinal attachments,
+      transverse non-load-carrying welds, butt joints and T-joints; a step-wise increase by detail and steel grade with
+      slope m = 4. The 2026 reassessment (504 constant amplitude results from 25 sources, toe failures only,
+      three-parameter Weibull fit for 95 % survival, bootstrap intervals and leave-one-source-out checks) found that all
+      seven combinations with at least eight confirmed toe failures reach their 2015 class, and keeps the 2015 table as
+      the design basis with a stated strength of evidence for each class. IIW (3rd ed.) uses a single factor of 1.3 on
+      FAT ≤ 80 for all grades, up to FAT 112, also with m = 4.</li>
+  </ul>
+  <p>Both sets of classes are for nominal stress, constant amplitude, 0 ≤ R ≤ 0.15 and toe failures; check the root,
+    the parent metal (FAT 160) and other sites separately. Because the improved curves are flatter than the as-welded
+    m = 3 curve, they can give lower stress ranges at short lives (below about 1.5·10⁵ to 4·10⁵ cycles); there the
+    as-welded curve applies.</p>
+
+  <div class="sketch-row" id="iiw-sketches"></div>
+  <p class="note">Details as used in the class tables (side views, not to scale). Red dots: weld toes where cracks start
+    and where the treatment is applied; blue arrows: nominal stress direction.</p>
+
+  <table>
+    <tr><th colspan="7">HFMI, m = 5 (Yıldırım and Marquis 2012; IIW 2024 Table 3.26)</th></tr>
+    <tr><th>Detail (as-welded FAT, m = 3)</th><th>f<sub>y</sub> ≤ 355</th><th>355–550</th><th>550–750</th><th>750–950</th><th>&gt; 950</th><th>IIW hammer/needle peening, m = 3 (f<sub>y</sub> &lt; 355 / ≥ 355)</th></tr>
+    <tr><td>Longitudinal attachment (71)</td><td>112</td><td>125</td><td>140</td><td>160</td><td>180</td><td>92 / 107</td></tr>
+    <tr><td>Transverse weld (80)</td><td>125</td><td>140</td><td>160</td><td>180</td><td>–</td><td>104 / 120</td></tr>
+    <tr><td>Butt weld (90)</td><td>140</td><td>160</td><td>180</td><td>–</td><td>–</td><td>112 / 125 (capped)</td></tr>
+  </table>
+  <p class="note">HFMI classes for R ≤ 0.15; for higher R reduce by one class (0.15 to 0.28), two (to 0.4) or three
+    (to 0.52), as in the IIW tables. FAT 180 is the highest class (Table 3.26).</p>
+
+  <table>
+    <tr><th colspan="6">TIG dressing, m = 4: IIW 2024 against Yıldırım (2015) and the 2026 reassessment</th></tr>
+    <tr><th>Detail (as-welded FAT)</th><th>f<sub>y</sub> (MPa)</th><th>IIW 2024 (× 1.3, FAT ≤ 80, max 112)</th><th>Yıldırım 2015 class</th><th>2026: FAT<sub>95</sub> [90 % interval]</th><th>2026 status</th></tr>
+    <tr><td rowspan="5">Longitudinal attachment (71)</td><td>≤ 355</td><td rowspan="5">92</td><td>90</td><td>– (1 toe failure)</td><td>insufficient</td></tr>
+    <tr><td>355–550</td><td>100</td><td>125 [121–141]</td><td>supported</td></tr>
+    <tr><td>550–750</td><td>112</td><td>116 [114–124]</td><td>validated</td></tr>
+    <tr><td>750–950</td><td>125</td><td>147 [143–156]</td><td>validated</td></tr>
+    <tr><td>&gt; 950</td><td>140</td><td>–</td><td>retained</td></tr>
+    <tr><td rowspan="5">Transverse non-load-carrying (80)</td><td>≤ 355</td><td rowspan="5">104</td><td>100</td><td>–</td><td>retained</td></tr>
+    <tr><td>355–550</td><td>112</td><td>165 [163–173]</td><td>supported</td></tr>
+    <tr><td>550–750</td><td>125</td><td>– (4 toe failures)</td><td>insufficient</td></tr>
+    <tr><td>750–950</td><td>140</td><td>– (4 toe failures)</td><td>insufficient</td></tr>
+    <tr><td>&gt; 950</td><td>–</td><td>161, tentative</td><td>no class</td></tr>
+    <tr><td rowspan="3">T-joint (transverse class)</td><td>≤ 355</td><td rowspan="3">104</td><td>100</td><td>154 [148–175]</td><td>qualified</td></tr>
+    <tr><td>355–550</td><td>112</td><td>175 [166–191]</td><td>validated</td></tr>
+    <tr><td>550–750</td><td>125</td><td>277 [263–307]</td><td>qualified</td></tr>
+    <tr><td rowspan="4">Butt weld (90)</td><td>≤ 355</td><td rowspan="4">90 (no benefit above FAT 80)</td><td>112</td><td>–</td><td>retained</td></tr>
+    <tr><td>355–550</td><td>125</td><td>– (5 toe failures)</td><td>insufficient</td></tr>
+    <tr><td>550–750</td><td>140</td><td>– (6 toe failures)</td><td>insufficient</td></tr>
+    <tr><td>&gt; 950</td><td>–</td><td>199, tentative</td><td>no class</td></tr>
+  </table>
+  <p class="note">IIW 2024 column: the as-welded FAT × 1.3, as given in Table 3.13 (not rounded to a class); limited to
+    f<sub>y</sub> ≤ 960 MPa and t ≥ 10 mm. Status (2026 reassessment): validated = at least three sources, class reached by the estimate and
+    by every leave-one-source-out estimate (within the present database, not an independent dataset); supported = class
+    reached, but fewer sources or a leave-one-source-out estimate below it; qualified = at least eight toe failures from a
+    single source; insufficient = fewer than eight toe failures; retained = no current records, 2015 class kept. Values above 950 MPa rely
+    on one source or on failures of unreported location and are not design classes. In the
+    <a href="explorer.html">data explorer</a>, the method "Grade-dependent FAT classes" draws these curves over the TIG
+    and HFMI data for each detail and yield strength band and counts the failures above them.</p>
+
+  <h2>Assessment (Sect. 4.2)</h2>
+  <ul>
+    <li><b>Constant amplitude</b>: N<sub>calc</sub> ≥ N<sub>spec</sub> on the design curve FAT<sub>d</sub> = FAT·f(R)·f(t)/γ<sub>M</sub>,
+      or Δσ<sub>S,d</sub> ≤ Δσ<sub>R,d</sub> at N<sub>spec</sub>, or the 2·10⁶ equivalent Δσ<sub>S,d,E2</sub> ≤ FAT/γ<sub>M</sub>.</li>
+    <li><b>Variable amplitude</b>: Palmgren-Miner with m<sub>3</sub> = 2m<sub>1</sub> − 1 below the knee and
+      D ≤ D<sub>spec</sub> = 0.5; D = 0.2 for spectra with fluctuating mean stress. D = 1 can be non-conservative.</li>
+    <li><b>Multiaxial</b> (Eq. 4.13): (Δσ<sub>⊥</sub>/Δσ<sub>R</sub>)² + (Δσ<sub>∥</sub>/Δσ<sub>∥,R</sub>)² + (Δτ/Δτ<sub>R</sub>)² ≤ CV,
+      resistances at the same number of cycles; CV = 1.0 for proportional and 0.5 for un-correlated stresses (1.0 for
+      semi-ductile aluminium alloys). The maximum principal stress may be used instead when its direction is within ±60°
+      of the normal to the weld. See the <a href="methods-multiaxial.html">multiaxial page</a>.</li>
+  </ul>
+  <h3>Partial safety factor γ<sub>M</sub> (Table 5.1, examples)</h3>
+  <table>
+    <tr><th>Consequence of failure</th><th>Fail-safe and damage tolerant</th><th>Safe life and infinite life</th></tr>
+    <tr><td>Loss of secondary structural parts</td><td>1.00</td><td>1.15</td></tr>
+    <tr><td>Loss of the entire structure</td><td>1.15</td><td>1.30</td></tr>
+    <tr><td>Loss of human life</td><td>1.30</td><td>1.40</td></tr>
+  </table>
+  <p class="note">IIW gives no general recommendation; with its conservative resistance data γ<sub>M</sub> = 1 is
+    usually adequate for normal fabrication quality and regular inspection.</p>
+
+  <h2 id="check">Design check</h2>
+  <p>One detail, nominal stress, n cycles of range Δσ (and optionally Δτ).</p>
+  <form class="calc" id="iiw-form" onsubmit="return false">
+    <label><span>As-welded FAT class (MPa)</span><select name="fat"><option value="36">36</option><option value="40">40</option><option value="45">45</option><option value="50">50</option><option value="56">56</option><option value="63">63</option><option value="71">71</option><option value="80" selected>80</option><option value="90">90</option><option value="100">100</option><option value="112">112</option><option value="125">125</option><option value="140">140</option><option value="160">160</option><option value="180">180</option><option value="200">200</option><option value="225">225</option><option value="250">250</option></select></label>
+    <label><span>Stress range Δσ (MPa)</span><input name="ds" type="number" value="100"></label>
+    <label><span>Applied cycles n</span><input name="n" type="number" value="1000000"></label>
+    <label><span>Stress ratio R</span><input name="R" type="number" step="0.05" value="0.1"></label>
+    <label><span>Residual stress case (as-welded only)</span><select name="rcase"><option value="1">I: negligible</option><option value="2">II: moderate</option><option value="3" selected>III: high (normal)</option></select></label>
+    <label><span>Thickness t (mm)</span><input name="t" type="number" value="20"></label>
+    <label><span>Toe distance L (mm, 0 = unknown)</span><input name="L" type="number" value="0"></label>
+    <label><span>Thickness category</span><select name="thk"><option value="0.3|8">cruciform, T, transverse attachment, as-welded (0.30)</option><option value="0.25|7">end of longitudinal stiffener, as-welded (0.25)</option><option value="0.2|8">cruciform etc., peened or HFMI (0.20)</option><option value="0.1|8">cruciform etc., geometric improvement (0.10)</option><option value="0.2|8">transverse butt weld, as-welded (0.20)</option><option value="0.1|8">transverse butt weld, improved (0.10)</option><option value="0.1|7">longitudinal welds (0.10)</option><option value="0.05|7">cut edges (0.05)</option><option value="0|7">ground flush, base material (0)</option><option value="0.25|7">tubular joint, as-welded (0.25)</option></select></label>
+    <label><span>Improvement</span><select name="imp"><option value="none">as-welded</option><option value="grind">weld toe grinding</option><option value="profile">weld profiling</option><option value="tig">TIG dressing (IIW)</option><option value="tigy">TIG dressing, grade-dependent (Yıldırım 2015)</option><option value="peen">hammer / needle peening</option><option value="hfmi">HFMI (IIW = Yıldırım and Marquis 2012)</option></select></label>
+    <label><span>Detail (grade-dependent TIG)</span><select name="detail"><option value="long">longitudinal attachment (FAT 71)</option><option value="trans" selected>transverse non-load-carrying (FAT 80)</option><option value="tjoint">T-joint (FAT 80)</option><option value="butt">butt weld (FAT 90)</option></select></label>
+    <label><span>Yield strength f<sub>y</sub> (MPa)</span><input name="fy" type="number" value="355"></label>
+    <label><span>γ<sub>M</sub></span><select name="gM"><option value="1">1.00</option><option value="1.15">1.15</option><option value="1.3">1.30</option><option value="1.4">1.40</option></select></label>
+    <label><span>Application</span><select name="app"><option value="standard">standard, constant amplitude</option><option value="high">high cycle, constant amplitude (m₂ = 22)</option><option value="va">variable amplitude (m₃, D = 0.5)</option></select></label>
+    <label><span>Shear range Δτ (MPa, 0 = none)</span><input name="dtau" type="number" value="0"></label>
+    <label><span>Shear FAT (MPa)</span><select name="fatTau"><option value="80" selected>80</option><option value="100">100</option><option value="160">160</option></select></label>
+    <label class="chk"><input name="prop" type="checkbox" checked><span> proportional normal and shear</span></label>
+  </form>
+  <div class="calc-out" id="iiw-out"></div>
+
+  <h2>Evaluating test data to IIW (Sect. 3.7)</h2>
+  <ul>
+    <li>Only failures are used by default; run-outs are excluded, as in IIW. With the tick "include run-outs (censored)"
+      the explorer adds run-outs below yield as right-censored values and fits log C and the standard deviation by
+      maximum likelihood; k is still taken from the number of failures. IIW treats lives of 5·10⁴ to 2·10⁶ cycles (finite life) and above
+      10⁷ cycles separately; select the finite-life region in the explorer when the data reach the knee.</li>
+    <li>Slope fixed at m = 3 (default), or free. IIW recommends the free slope first and then the standard slope if it lies
+      within m ± one standard deviation.</li>
+    <li>The characteristic curve is log C<sub>k</sub> = log C − k·Stdv(log C) with k from Table 3.35 (95 % survival,
+      two-sided 75 % confidence of the mean): k = 2.32, 2.23, 2.17, 2.07, 2.01, 1.95, 1.88, 1.81 for n = 6, 8, 10, 15, 20,
+      30, 50, 100. These values equal k = 1.645 (1 + 1/√n), which the explorer uses for any n.</li>
+    <li>The FAT class is the highest class at or below the characteristic Δσ at 2·10⁶ cycles, evaluated with m = 3.</li>
+    <li>Small specimens have low residual stresses; IIW suggests testing at R = 0.5, or lowering FAT from R = 0 tests by 20 %.
+      The tick "mean stress correction (R)" divides the stress range of each as-welded test by f(R) of case I (Eq. 3.4:
+      1.2 − 0.4R between R = −1 and 0.5, 1.6 below −1, 1 above 0.5), which is 0.83 at R = 0. Treated joints are left
+      unchanged, since their own classes already depend on R.</li>
+    <li>The tick "thickness correction" brings tests on plates thicker than 25 mm to the reference thickness by dividing
+      the stress range by f(t) = (25/t)<sup>n</sup> (Eq. 3.7) with n from Table 3.6 for the detail and condition
+      (cruciform, T-joints and transverse attachments 0.3 as-welded, 0.2 HFMI or peened, 0.1 TIG or ground; ends of
+      longitudinal attachments 0.25 as-welded, 0.2 improved; butt welds 0.2 as-welded, 0.1 improved). The toe distance
+      term of Eq. 3.8/3.9 is not used, as it is not recorded. Thinner specimens are not corrected (f(t) ≤ 1).</li>
+    <li>The overlay curve for a FAT class has slope 3 up to 10⁷ cycles and slope 22 beyond.</li>
+  </ul>
+
+  <h2>References</h2>
+  <ul class="refs">
+    <li>Hobbacher, A.F. and Baumgartner, J. (2024). <i>Recommendations for Fatigue Design of Welded Joints and Components</i>, 3rd ed. IIW Collection, Springer Cham. <a href="https://doi.org/10.1007/978-3-031-57667-6">doi:10.1007/978-3-031-57667-6</a></li>
+    <li>Yıldırım, H.C. and Marquis, G.B. (2012). Fatigue strength improvement factors for high strength steel welded joints treated by high frequency mechanical impact. International Journal of Fatigue 44, 168-176. <a href="https://doi.org/10.1016/j.ijfatigue.2012.05.002">doi:10.1016/j.ijfatigue.2012.05.002</a></li>
+    <li>Yıldırım, H.C. (2015). Review of fatigue data for welds improved by tungsten inert gas dressing. International Journal of Fatigue 79, 36-45. <a href="https://doi.org/10.1016/j.ijfatigue.2015.04.017">doi:10.1016/j.ijfatigue.2015.04.017</a></li>
+    <li>Yıldırım, H.C. (2026). Fatigue design of TIG-dressed welded steel joints: reassessment of nominal-stress classes and evaluation of local-stress approaches. Manuscript submitted for publication.</li>
+    <li>Marquis, G.B. and Barsoum, Z. (2016). IIW Recommendations on High Frequency Mechanical Impact (HFMI) Treatment for Improving the Fatigue Strength of Welded Joints. Springer Singapore. <a href="https://doi.org/10.1007/978-981-10-2504-4_1">doi:10.1007/978-981-10-2504-4_1</a></li>
+    <li>Marquis, G.B., Barsoum, Z. and Leitner, M. (2025). New developments and guideline updates for HFMI treatment for improving the fatigue strength of welded joints. Welding in the World 69(8), 2195-2211. <a href="https://doi.org/10.1007/s40194-024-01882-7">doi:10.1007/s40194-024-01882-7</a></li>
+  </ul>
+
+  <footer>FATLAS · Halid Can Yıldırım</footer>
+</main>
+</div>
+<script src="assets/codes.js?v=e23"></script>
+<script src="assets/schematics.js?v=e23"></script>
+<script>document.getElementById("iiw-sketches").innerHTML = ["long", "trans", "tjoint", "butt"].map((t) => FatSketch.figure(t)).join("");</script>
+<script>FatCodes.wireIIW(document.getElementById("iiw-form"), document.getElementById("iiw-out"));</script>
+<script src="assets/site.js?v=e23"></script>
+</body>
+</html>

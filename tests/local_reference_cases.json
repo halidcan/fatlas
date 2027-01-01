@@ -1,0 +1,212 @@
+[
+ {
+  "name": "transverse_t12",
+  "module": "weldfe.assess",
+  "input": {
+   "joint": "fillet",
+   "t": 12,
+   "s": 12,
+   "H": 50,
+   "lh": 5.657,
+   "theta": 45,
+   "sides": 2,
+   "load": "axial"
+  },
+  "Khs": 1.0074,
+  "Kn": 2.5415,
+  "tolerance": 0.005
+ },
+ {
+  "name": "transverse_t25",
+  "module": "weldfe.assess",
+  "input": {
+   "joint": "fillet",
+   "t": 25,
+   "s": 12,
+   "H": 80,
+   "lh": 8,
+   "theta": 45,
+   "sides": 2,
+   "load": "axial"
+  },
+  "Khs": 1.0232,
+  "Kn": 2.8975,
+  "tolerance": 0.005
+ },
+ {
+  "name": "tjoint_axial_t10",
+  "module": "weldfe.assess",
+  "input": {
+   "joint": "fillet",
+   "t": 10,
+   "s": 10,
+   "H": 60,
+   "lh": 6,
+   "theta": 45,
+   "sides": 1,
+   "load": "axial"
+  },
+  "Khs": 1.0079,
+  "Kn": 1.9662,
+  "tolerance": 0.005
+ },
+ {
+  "name": "tjoint_bending_t10",
+  "module": "weldfe.assess",
+  "input": {
+   "joint": "fillet",
+   "t": 10,
+   "s": 10,
+   "H": 60,
+   "lh": 6,
+   "theta": 45,
+   "sides": 1,
+   "load": "bending"
+  },
+  "Khs": 0.9978,
+  "Kn": 2.1938,
+  "tolerance": 0.005
+ },
+ {
+  "name": "butt_t10",
+  "module": "weldfe.assess",
+  "input": {
+   "joint": "butt",
+   "t": 10,
+   "s": 12,
+   "h": 1.5,
+   "theta": 30,
+   "sides": 2,
+   "load": "axial"
+  },
+  "Khs": 1.0224,
+  "Kn": 2.0214,
+  "tolerance": 0.005
+ },
+ {
+  "name": "butt_t25",
+  "module": "weldfe.assess",
+  "input": {
+   "joint": "butt",
+   "t": 25,
+   "s": 25,
+   "h": 3,
+   "theta": 30,
+   "sides": 2,
+   "load": "axial"
+  },
+  "Khs": 1.0242,
+  "Kn": 2.4356,
+  "tolerance": 0.005
+ },
+ {
+  "name": "longitudinal_t12_La140",
+  "module": "weldfe3d.assess3d",
+  "input": {
+   "t": 12,
+   "W": 80,
+   "La": 140,
+   "s": 12,
+   "H": 40,
+   "lh": 7.07,
+   "theta": 45
+  },
+  "Khs": 1.2823,
+  "Kn": 3.6023,
+  "tolerance": 0.015
+ },
+ {
+  "name": "longitudinal_t8_La50",
+  "module": "weldfe3d.assess3d",
+  "input": {
+   "t": 8,
+   "W": 40,
+   "La": 50,
+   "s": 8,
+   "H": 40,
+   "lh": 5.66,
+   "theta": 45
+  },
+  "Khs": 1.1985,
+  "Kn": 2.8686,
+  "tolerance": 0.015
+ },
+ {
+  "name": "cruciform_root_t12",
+  "module": "weldroot.assess",
+  "input": {
+   "joint": "fillet",
+   "t": 12,
+   "s": 12,
+   "H": 50,
+   "lh": 8.49,
+   "theta": 45,
+   "sides": 2,
+   "load": "axial",
+   "kind": "across",
+   "gap": 12
+  },
+  "Khs": 0.9758,
+  "Kn": 3.977,
+  "Kroot": 4.917,
+  "tolerance": 0.005
+ },
+ {
+  "name": "cruciform_partial_t20",
+  "module": "weldroot.assess",
+  "input": {
+   "joint": "fillet",
+   "t": 20,
+   "s": 15,
+   "H": 60,
+   "lh": 9,
+   "theta": 45,
+   "sides": 2,
+   "load": "axial",
+   "kind": "across",
+   "gap": 10
+  },
+  "Khs": 1.0645,
+  "Kn": 3.8491,
+  "Kroot": 4.849,
+  "tolerance": 0.005
+ },
+ {
+  "name": "butt_partial_t12",
+  "module": "weldroot.assess",
+  "input": {
+   "joint": "butt",
+   "t": 12,
+   "s": 14,
+   "h": 1.5,
+   "theta": 30,
+   "sides": 2,
+   "load": "axial",
+   "kind": "butt",
+   "gap": 6
+  },
+  "Khs": 1.066,
+  "Kn": 2.7306,
+  "Kroot": 4.8775,
+  "tolerance": 0.005
+ },
+ {
+  "name": "butt_partial_t25",
+  "module": "weldroot.assess",
+  "input": {
+   "joint": "butt",
+   "t": 25,
+   "s": 26,
+   "h": 3,
+   "theta": 30,
+   "sides": 2,
+   "load": "axial",
+   "kind": "butt",
+   "gap": 10
+  },
+  "Khs": 1.0568,
+  "Kn": 2.9479,
+  "Kroot": 5.8212,
+  "tolerance": 0.005
+ }
+]

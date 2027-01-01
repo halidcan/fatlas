@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crack growth · Methods · FATLAS</title>
+  <meta name="description" content="Fatigue crack growth in FATLAS: Paris law fits, IIW reference laws and life by integration.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/methods-crack.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="Crack growth · Methods · FATLAS">
+  <meta property="og:description" content="Fatigue crack growth in FATLAS: Paris law fits, IIW reference laws and life by integration.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/methods-crack.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e23">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a href="multiaxial.html">Multiaxial</a>
+    <a href="variable-amplitude.html">Variable amplitude</a>
+    <a href="local-stress.html">Local stress</a>
+    <a href="ml.html">Machine learning</a>
+    <a class="active" href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+<main id="content">
+
+<div class="wrap doc" style="padding-top:24px">
+  <div class="subnav"><a href="methods.html">Overview</a><a href="methods-ec3.html">Eurocode 3</a><a href="methods-iiw.html">IIW</a><a href="methods-astm.html">ASTM E739</a><a href="methods-bayes.html">Bayesian, censored</a><a href="methods-am.html">Yıldırım AM framework</a><a href="methods-crack.html" class="on">Crack growth</a><a href="methods-local.html">Local stress (FE)</a><a href="methods-multiaxial.html">Multiaxial</a></div>
+  <h1>Crack growth</h1>
+  <p>Fatigue crack growth rates da/dN against the stress intensity factor range ΔK. In the explorer a Paris law is
+    fitted to the selected points and compared with the IIW reference laws.</p>
+
+  <h2>Paris law fit</h2>
+  <div class="eq">da/dN = C · ΔK<sup>m</sup> &nbsp;&nbsp;→&nbsp;&nbsp; log da/dN = log C + m · log ΔK</div>
+  <p>Least squares in log space over all selected points (da/dN in m/cycle, ΔK in MPa·m<sup>0.5</sup>). Fit only the
+    stable growth region (region II): points near the threshold or close to final fracture flatten the slope.</p>
+
+  <h2>IIW reference laws</h2>
+  <p>IIW gives characteristic (upper bound) crack growth laws for fracture mechanics assessment of welded joints,
+    with m = 3:</p>
+  <table>
+    <tr><th>Material</th><th>C<sub>0</sub> (mm/cycle, N·mm<sup>−3/2</sup>)</th><th>C<sub>0</sub> (m/cycle, MPa·m<sup>0.5</sup>)</th><th>ΔK<sub>th</sub>, R ≥ 0.5</th><th>0 ≤ R ≤ 0.5</th><th>R &lt; 0</th><th>surface crack &lt; 1 mm</th></tr>
+    <tr><td>Steel (Table 3.32)</td><td>5.21·10⁻¹³</td><td>1.65·10⁻¹¹</td><td>2.0</td><td>5.4 − 6.8R</td><td>5.4</td><td>≤ 2.0</td></tr>
+    <tr><td>Aluminium (Table 3.33)</td><td>1.41·10⁻¹¹</td><td>4.46·10⁻¹⁰</td><td>0.7</td><td>1.8 − 2.3R</td><td>1.8</td><td>≤ 0.7</td></tr>
+  </table>
+  <p>Thresholds in MPa·m<sup>0.5</sup>. These are characteristic values, to be used when no measured data exist. For
+    other metals or temperatures C<sub>0</sub> and ΔK<sub>th</sub> scale with the elastic modulus:
+    C<sub>0</sub> = C<sub>0,steel</sub> (E<sub>steel</sub>/E)<sup>m</sup>, ΔK<sub>th</sub> = ΔK<sub>th,steel</sub> E/E<sub>steel</sub>
+    (Eqs. 3.16, 3.17). With mean stress and fracture toughness the law becomes
+    da/dN = C<sub>0</sub> ΔK<sup>m</sup> / [(1 − R)(1 − K<sub>max</sub>/K<sub>mat</sub>)] (Eq. 3.15).</p>
+
+  <h2>Life by integration</h2>
+  <p>For a crack of depth a with ΔK = Y(a) Δσ √(πa), the life from a<sub>i</sub> to a<sub>f</sub> is</p>
+  <div class="eq">N = ∫<sub>a<sub>i</sub></sub><sup>a<sub>f</sub></sup> da / [C (Y(a) Δσ √(πa))<sup>m</sup>]</div>
+  <p>The initial crack depth at the weld toe and the geometry function Y follow IIW (fracture mechanics chapter) or
+    BS 7910, which also gives the acceptance of known flaws.</p>
+
+    <p class="note">Virkler data: the ΔK values of the source file run from 11.7 to 66 MPa√m, while the published test
+    (centre-cracked 2024-T3 panels, W = 152 mm, B = 2.54 mm, P<sub>max</sub> = 23.35 kN, R = 0.2, half crack length 9 to
+    50 mm) gives about 8 to 28 MPa√m with the secant width correction. The difference is not a constant factor, so the
+    ΔK column is under verification; the da/dN values and the scatter between the 68 replicates are not affected.</p>
+
+<h2>References</h2>
+  <ul class="refs">
+    <li>Hobbacher, A.F. and Baumgartner, J. (2024). <i>Recommendations for Fatigue Design of Welded Joints and Components</i>, 3rd ed. IIW Collection, Springer Cham. <a href="https://doi.org/10.1007/978-3-031-57667-6">doi:10.1007/978-3-031-57667-6</a></li>
+    <li>BSI (2019). BS 7910:2019 Guide to methods for assessing the acceptability of flaws in metallic structures.</li>
+    <li>Paris, P. and Erdogan, F. (1963). A critical analysis of crack propagation laws. Journal of Basic Engineering 85(4), 528-533.</li>
+    <li>Virkler, D.A., Hillberry, B.M. and Goel, P.K. (1979). The statistical nature of fatigue crack propagation. Journal of Engineering Materials and Technology 101(2), 148-153.</li>
+  </ul>
+
+  <footer>FATLAS · Halid Can Yıldırım</footer>
+</main>
+</div>
+<script src="assets/site.js?v=e23"></script>
+</body>
+</html>

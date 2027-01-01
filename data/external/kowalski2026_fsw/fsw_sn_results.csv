@@ -1,0 +1,919 @@
+result_id,series_id,study_id,dsig_MPa,R,N_cycles,runout,loading,surface,variant,alloy_series,alloy_group,thickness_mm,own_study,secondary
+barsoum2012fatigue_FP001,barsoum2012fatigue_F1,barsoum2012fatigue,82.32,0.5,143500,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP002,barsoum2012fatigue_F1,barsoum2012fatigue,80.48,0.5,296600,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP003,barsoum2012fatigue_F1,barsoum2012fatigue,80.08,0.5,432500,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP005,barsoum2012fatigue_F1,barsoum2012fatigue,75.86,0.5,616000,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP004,barsoum2012fatigue_F1,barsoum2012fatigue,68.54,0.5,557800,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP008,barsoum2012fatigue_F1,barsoum2012fatigue,62.65,0.5,1481000,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP006,barsoum2012fatigue_F1,barsoum2012fatigue,51.47,0.5,1390000,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP009,barsoum2012fatigue_F1,barsoum2012fatigue,49.76,0.5,1834000,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP011,barsoum2012fatigue_F1,barsoum2012fatigue,48.92,0.5,10000000,True,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP007,barsoum2012fatigue_F1,barsoum2012fatigue,48.86,0.5,2278000,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP010,barsoum2012fatigue_F1,barsoum2012fatigue,45.8,0.5,10000000,True,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP012,barsoum2012fatigue_F1,barsoum2012fatigue,25.64,0.5,10010000,True,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP013,barsoum2012fatigue_F2,barsoum2012fatigue,80.1,0.5,80880,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP014,barsoum2012fatigue_F2,barsoum2012fatigue,76.22,0.5,158300,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP015,barsoum2012fatigue_F2,barsoum2012fatigue,71.84,0.5,260500,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP017,barsoum2012fatigue_F2,barsoum2012fatigue,65.75,0.5,372700,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP016,barsoum2012fatigue_F2,barsoum2012fatigue,62.05,0.5,302500,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP018,barsoum2012fatigue_F2,barsoum2012fatigue,61.56,0.5,430900,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP026,barsoum2012fatigue_F2,barsoum2012fatigue,59.61,0.5,2902000,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP021,barsoum2012fatigue_F2,barsoum2012fatigue,57.85,0.5,1692000,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP020,barsoum2012fatigue_F2,barsoum2012fatigue,55.7,0.5,1204000,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP019,barsoum2012fatigue_F2,barsoum2012fatigue,53.44,0.5,696900,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP022,barsoum2012fatigue_F2,barsoum2012fatigue,52.85,0.5,1836000,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP028,barsoum2012fatigue_F2,barsoum2012fatigue,50.64,0.5,358000,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP024,barsoum2012fatigue_F2,barsoum2012fatigue,45.76,0.5,2192000,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP027,barsoum2012fatigue_F2,barsoum2012fatigue,43.76,0.5,7390000,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP025,barsoum2012fatigue_F2,barsoum2012fatigue,40.79,0.5,2300000,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP023,barsoum2012fatigue_F2,barsoum2012fatigue,40.44,0.5,1852000,False,axial,NS,SS,5xxx,5xxx,3.0,False,False
+barsoum2012fatigue_FP029,barsoum2012fatigue_F2,barsoum2012fatigue,38.23,0.5,10020000,True,axial,NS,SS,5xxx,5xxx,3.0,False,False
+cavaliere2008effect_FP001,cavaliere2008effect_F1,cavaliere2008effect,220.0,0.1,67970,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP002,cavaliere2008effect_F1,cavaliere2008effect,210.0,0.1,100600,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP003,cavaliere2008effect_F1,cavaliere2008effect,200.0,0.1,120800,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP005,cavaliere2008effect_F1,cavaliere2008effect,190.0,0.1,151200,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP004,cavaliere2008effect_F1,cavaliere2008effect,180.0,0.1,144500,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP006,cavaliere2008effect_F1,cavaliere2008effect,170.0,0.1,205800,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP007,cavaliere2008effect_F1,cavaliere2008effect,160.0,0.1,233400,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP008,cavaliere2008effect_F1,cavaliere2008effect,140.0,0.1,623400,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP009,cavaliere2008effect_F1,cavaliere2008effect,120.0,0.1,2176000,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP016,cavaliere2008effect_F2,cavaliere2008effect,200.0,0.1,66190,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP017,cavaliere2008effect_F2,cavaliere2008effect,190.0,0.1,133800,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP018,cavaliere2008effect_F2,cavaliere2008effect,180.0,0.1,205200,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP019,cavaliere2008effect_F2,cavaliere2008effect,170.0,0.1,381100,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP020,cavaliere2008effect_F2,cavaliere2008effect,160.0,0.1,798600,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP021,cavaliere2008effect_F2,cavaliere2008effect,150.0,0.1,876500,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP022,cavaliere2008effect_F2,cavaliere2008effect,140.0,0.1,3569000,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP023,cavaliere2008effect_F3,cavaliere2008effect,200.0,0.1,40050,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP024,cavaliere2008effect_F3,cavaliere2008effect,190.0,0.1,80100,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP025,cavaliere2008effect_F3,cavaliere2008effect,180.0,0.1,95480,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP026,cavaliere2008effect_F3,cavaliere2008effect,170.0,0.1,310800,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP027,cavaliere2008effect_F3,cavaliere2008effect,160.0,0.1,319100,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP028,cavaliere2008effect_F3,cavaliere2008effect,150.0,0.1,728200,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP029,cavaliere2008effect_F3,cavaliere2008effect,140.0,0.1,915800,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP030,cavaliere2008effect_F3,cavaliere2008effect,130.0,0.1,2598000,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP010,cavaliere2008effect_F4,cavaliere2008effect,210.0,0.1,75070,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP011,cavaliere2008effect_F4,cavaliere2008effect,200.0,0.1,150300,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP012,cavaliere2008effect_F4,cavaliere2008effect,190.0,0.1,249100,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP013,cavaliere2008effect_F4,cavaliere2008effect,180.0,0.1,298100,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP014,cavaliere2008effect_F4,cavaliere2008effect,170.0,0.1,420600,False,axial,MP,SS,6xxx,6082,4.0,False,False
+cavaliere2008effect_FP015,cavaliere2008effect_F4,cavaliere2008effect,160.0,0.1,1887000,False,axial,MP,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP055,costa2012fatigue_F1,costa2012fatigue,169.7,0.0,21920,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP056,costa2012fatigue_F1,costa2012fatigue,149.6,0.0,29220,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP057,costa2012fatigue_F1,costa2012fatigue,149.6,0.0,30810,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP058,costa2012fatigue_F1,costa2012fatigue,149.6,0.0,37000,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP059,costa2012fatigue_F1,costa2012fatigue,149.6,0.0,38980,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP060,costa2012fatigue_F1,costa2012fatigue,149.6,0.0,54780,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP061,costa2012fatigue_F1,costa2012fatigue,120.4,0.0,90080,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP063,costa2012fatigue_F1,costa2012fatigue,120.4,0.0,120100,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP062,costa2012fatigue_F1,costa2012fatigue,100.4,0.0,111000,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP064,costa2012fatigue_F1,costa2012fatigue,100.4,0.0,182500,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP065,costa2012fatigue_F1,costa2012fatigue,100.4,0.0,263400,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP066,costa2012fatigue_F1,costa2012fatigue,76.39,0.0,351100,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP067,costa2012fatigue_F2,costa2012fatigue,180.7,0.0,30010,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP068,costa2012fatigue_F2,costa2012fatigue,170.9,0.0,37960,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP069,costa2012fatigue_F2,costa2012fatigue,170.9,0.0,50640,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP071,costa2012fatigue_F2,costa2012fatigue,170.9,0.0,67540,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP070,costa2012fatigue_F2,costa2012fatigue,150.6,0.0,59260,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP072,costa2012fatigue_F2,costa2012fatigue,150.6,0.0,74980,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP073,costa2012fatigue_F2,costa2012fatigue,150.6,0.0,87730,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP074,costa2012fatigue_F2,costa2012fatigue,150.6,0.0,97390,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP075,costa2012fatigue_F2,costa2012fatigue,150.6,0.0,100000,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP076,costa2012fatigue_F2,costa2012fatigue,150.6,0.0,102700,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP078,costa2012fatigue_F2,costa2012fatigue,150.6,0.0,164400,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP079,costa2012fatigue_F2,costa2012fatigue,150.6,0.0,187300,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP080,costa2012fatigue_F2,costa2012fatigue,140.4,0.0,202800,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP087,costa2012fatigue_F2,costa2012fatigue,140.4,0.0,308100,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP077,costa2012fatigue_F2,costa2012fatigue,135.6,0.0,114000,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP085,costa2012fatigue_F2,costa2012fatigue,129.1,0.0,277400,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP083,costa2012fatigue_F2,costa2012fatigue,127.3,0.0,231100,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP081,costa2012fatigue_F2,costa2012fatigue,120.4,0.0,225100,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP082,costa2012fatigue_F2,costa2012fatigue,120.4,0.0,231100,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP084,costa2012fatigue_F2,costa2012fatigue,120.4,0.0,270300,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP086,costa2012fatigue_F2,costa2012fatigue,120.4,0.0,284800,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP089,costa2012fatigue_F2,costa2012fatigue,120.4,0.0,369900,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP090,costa2012fatigue_F2,costa2012fatigue,120.4,0.0,390000,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP091,costa2012fatigue_F2,costa2012fatigue,120.4,0.0,400200,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP093,costa2012fatigue_F2,costa2012fatigue,120.4,0.0,468100,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP088,costa2012fatigue_F2,costa2012fatigue,100.4,0.0,369900,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP092,costa2012fatigue_F2,costa2012fatigue,100.4,0.0,456100,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP094,costa2012fatigue_F2,costa2012fatigue,100.4,0.0,480600,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP095,costa2012fatigue_F2,costa2012fatigue,100.4,0.0,493400,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP096,costa2012fatigue_F2,costa2012fatigue,100.4,0.0,658100,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP097,costa2012fatigue_F2,costa2012fatigue,100.4,0.0,675300,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP098,costa2012fatigue_F2,costa2012fatigue,100.4,0.0,721000,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP099,costa2012fatigue_F2,costa2012fatigue,100.4,0.0,1443000,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP103,costa2012fatigue_F3,costa2012fatigue,249.9,-1.0,25290,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP102,costa2012fatigue_F3,costa2012fatigue,236.0,-1.0,23760,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP100,costa2012fatigue_F3,costa2012fatigue,220.0,-1.0,19070,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP104,costa2012fatigue_F3,costa2012fatigue,200.0,-1.0,51520,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP101,costa2012fatigue_F3,costa2012fatigue,190.0,-1.0,21070,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP105,costa2012fatigue_F3,costa2012fatigue,190.0,-1.0,64000,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP106,costa2012fatigue_F3,costa2012fatigue,160.1,-1.0,114000,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP107,costa2012fatigue_F3,costa2012fatigue,160.1,-1.0,186800,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP109,costa2012fatigue_F3,costa2012fatigue,140.4,-1.0,577400,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP108,costa2012fatigue_F3,costa2012fatigue,140.1,-1.0,348800,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP111,costa2012fatigue_F4,costa2012fatigue,280.0,-1.0,30670,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP112,costa2012fatigue_F4,costa2012fatigue,280.0,-1.0,35500,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP110,costa2012fatigue_F4,costa2012fatigue,249.7,-1.0,24940,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP113,costa2012fatigue_F4,costa2012fatigue,249.7,-1.0,145900,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP115,costa2012fatigue_F4,costa2012fatigue,230.4,-1.0,372800,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP114,costa2012fatigue_F4,costa2012fatigue,200.0,-1.0,231800,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP116,costa2012fatigue_F4,costa2012fatigue,175.4,-1.0,543900,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP117,costa2012fatigue_F4,costa2012fatigue,170.2,-1.0,964100,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP120,costa2012fatigue_F4,costa2012fatigue,170.2,-1.0,4314000,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP118,costa2012fatigue_F4,costa2012fatigue,150.2,-1.0,2993000,False,axial,NS,SS,6xxx,6082,4.0,False,False
+costa2012fatigue_FP119,costa2012fatigue_F4,costa2012fatigue,150.2,-1.0,3637000,False,axial,NS,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP043,ericsson2003influence_F1,ericsson2003influence,110.0,0.5,174200,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP044,ericsson2003influence_F1,ericsson2003influence,110.0,0.5,227200,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP045,ericsson2003influence_F1,ericsson2003influence,110.0,0.5,275300,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP046,ericsson2003influence_F1,ericsson2003influence,100.0,0.5,288000,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP047,ericsson2003influence_F1,ericsson2003influence,100.0,0.5,316700,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP050,ericsson2003influence_F1,ericsson2003influence,100.0,0.5,494000,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP048,ericsson2003influence_F1,ericsson2003influence,90.0,0.5,395500,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP049,ericsson2003influence_F1,ericsson2003influence,90.0,0.5,430800,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP051,ericsson2003influence_F1,ericsson2003influence,90.0,0.5,505600,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP053,ericsson2003influence_F1,ericsson2003influence,80.0,0.5,731500,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP054,ericsson2003influence_F1,ericsson2003influence,80.0,0.5,756900,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP055,ericsson2003influence_F1,ericsson2003influence,80.0,0.5,799800,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP052,ericsson2003influence_F1,ericsson2003influence,70.0,0.5,707900,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP056,ericsson2003influence_F1,ericsson2003influence,70.0,0.5,1460000,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP029,ericsson2003influence_F2,ericsson2003influence,110.0,0.5,175900,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP030,ericsson2003influence_F2,ericsson2003influence,110.0,0.5,199400,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP031,ericsson2003influence_F2,ericsson2003influence,110.0,0.5,213500,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP032,ericsson2003influence_F2,ericsson2003influence,100.0,0.5,232100,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP034,ericsson2003influence_F2,ericsson2003influence,100.0,0.5,300200,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP035,ericsson2003influence_F2,ericsson2003influence,100.0,0.5,326300,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP033,ericsson2003influence_F2,ericsson2003influence,90.0,0.5,255600,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP036,ericsson2003influence_F2,ericsson2003influence,90.0,0.5,553000,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP037,ericsson2003influence_F2,ericsson2003influence,80.0,0.5,587600,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP041,ericsson2003influence_F2,ericsson2003influence,80.0,0.5,663500,True,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP038,ericsson2003influence_F2,ericsson2003influence,80.0,0.5,852300,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP042,ericsson2003influence_F2,ericsson2003influence,80.0,0.5,1815000,True,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP039,ericsson2003influence_F2,ericsson2003influence,70.0,0.5,1736000,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP040,ericsson2003influence_F2,ericsson2003influence,70.0,0.5,2751000,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP087,ericsson2003influence_F3,ericsson2003influence,110.0,0.5,202800,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP091,ericsson2003influence_F3,ericsson2003influence,110.0,0.5,397500,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP088,ericsson2003influence_F3,ericsson2003influence,100.0,0.5,295300,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP089,ericsson2003influence_F3,ericsson2003influence,100.0,0.5,321500,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP090,ericsson2003influence_F3,ericsson2003influence,100.0,0.5,346500,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP092,ericsson2003influence_F3,ericsson2003influence,90.0,0.5,418200,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP093,ericsson2003influence_F3,ericsson2003influence,90.0,0.5,481400,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP094,ericsson2003influence_F3,ericsson2003influence,90.0,0.5,514200,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP099,ericsson2003influence_F3,ericsson2003influence,90.0,0.5,867100,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP095,ericsson2003influence_F3,ericsson2003influence,80.0,0.5,554600,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP097,ericsson2003influence_F3,ericsson2003influence,80.0,0.5,803200,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP100,ericsson2003influence_F3,ericsson2003influence,80.0,0.5,893900,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP096,ericsson2003influence_F3,ericsson2003influence,70.0,0.5,739400,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP098,ericsson2003influence_F3,ericsson2003influence,70.0,0.5,857400,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP101,ericsson2003influence_F4,ericsson2003influence,110.0,0.5,241200,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP102,ericsson2003influence_F4,ericsson2003influence,110.0,0.5,267000,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP104,ericsson2003influence_F4,ericsson2003influence,100.0,0.5,364300,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP107,ericsson2003influence_F4,ericsson2003influence,100.0,0.5,414300,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP108,ericsson2003influence_F4,ericsson2003influence,100.0,0.5,432200,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP103,ericsson2003influence_F4,ericsson2003influence,90.0,0.5,350400,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP106,ericsson2003influence_F4,ericsson2003influence,90.0,0.5,402400,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP109,ericsson2003influence_F4,ericsson2003influence,90.0,0.5,615900,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP112,ericsson2003influence_F4,ericsson2003influence,90.0,0.5,717800,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP105,ericsson2003influence_F4,ericsson2003influence,80.0,0.5,386900,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP110,ericsson2003influence_F4,ericsson2003influence,80.0,0.5,635000,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP111,ericsson2003influence_F4,ericsson2003influence,80.0,0.5,676200,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP113,ericsson2003influence_F4,ericsson2003influence,80.0,0.5,826500,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP114,ericsson2003influence_F4,ericsson2003influence,70.0,0.5,968000,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP115,ericsson2003influence_F4,ericsson2003influence,70.0,0.5,1407000,False,axial,AW,SS,6xxx,6082,4.0,False,False
+ericsson2003influence_FP057,ericsson2003influence_F7,ericsson2003influence,110.0,0.5,300400,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP058,ericsson2003influence_F7,ericsson2003influence,110.0,0.5,311200,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP059,ericsson2003influence_F7,ericsson2003influence,110.0,0.5,344400,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP060,ericsson2003influence_F7,ericsson2003influence,100.0,0.5,458600,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP061,ericsson2003influence_F7,ericsson2003influence,100.0,0.5,562500,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP063,ericsson2003influence_F7,ericsson2003influence,90.0,0.5,782000,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP064,ericsson2003influence_F7,ericsson2003influence,90.0,0.5,800000,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP065,ericsson2003influence_F7,ericsson2003influence,90.0,0.5,833600,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP066,ericsson2003influence_F7,ericsson2003influence,90.0,0.5,854400,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP067,ericsson2003influence_F7,ericsson2003influence,80.0,0.5,1308000,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP068,ericsson2003influence_F7,ericsson2003influence,80.0,0.5,1699000,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP062,ericsson2003influence_F7,ericsson2003influence,70.0,0.5,655000,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP069,ericsson2003influence_F7,ericsson2003influence,70.0,0.5,2501000,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP070,ericsson2003influence_F7,ericsson2003influence,70.0,0.5,2751000,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP071,ericsson2003influence_F8,ericsson2003influence,110.0,0.5,126600,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP073,ericsson2003influence_F8,ericsson2003influence,110.0,0.5,294100,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP075,ericsson2003influence_F8,ericsson2003influence,110.0,0.5,312700,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP072,ericsson2003influence_F8,ericsson2003influence,100.0,0.5,271200,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP074,ericsson2003influence_F8,ericsson2003influence,100.0,0.5,312700,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP076,ericsson2003influence_F8,ericsson2003influence,100.0,0.5,495200,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP077,ericsson2003influence_F8,ericsson2003influence,90.0,0.5,515900,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP078,ericsson2003influence_F8,ericsson2003influence,90.0,0.5,582600,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP079,ericsson2003influence_F8,ericsson2003influence,90.0,0.5,619200,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP080,ericsson2003influence_F8,ericsson2003influence,80.0,0.5,736200,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP081,ericsson2003influence_F8,ericsson2003influence,80.0,0.5,890400,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP082,ericsson2003influence_F8,ericsson2003influence,80.0,0.5,920700,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP085,ericsson2003influence_F8,ericsson2003influence,80.0,0.5,1648000,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP083,ericsson2003influence_F8,ericsson2003influence,70.0,0.5,1266000,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP084,ericsson2003influence_F8,ericsson2003influence,70.0,0.5,1345000,False,axial,NS,SS,6xxx,6082,6.0,False,True
+ericsson2003influence_FP086,ericsson2003influence_F8,ericsson2003influence,70.0,0.5,2423000,False,axial,NS,SS,6xxx,6082,6.0,False,True
+jaisawal2023improved_FP003,jaisawal2023improved_F1,jaisawal2023improved,260.0,-1.0,81747,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP002,jaisawal2023improved_F1,jaisawal2023improved,260.0,-1.0,84737,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP001,jaisawal2023improved_F1,jaisawal2023improved,260.0,-1.0,100205,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP006,jaisawal2023improved_F1,jaisawal2023improved,240.0,-1.0,214179,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP004,jaisawal2023improved_F1,jaisawal2023improved,240.0,-1.0,215424,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP005,jaisawal2023improved_F1,jaisawal2023improved,240.0,-1.0,262108,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP007,jaisawal2023improved_F1,jaisawal2023improved,220.0,-1.0,209118,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP009,jaisawal2023improved_F1,jaisawal2023improved,220.0,-1.0,430492,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP008,jaisawal2023improved_F1,jaisawal2023improved,220.0,-1.0,588103,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP010,jaisawal2023improved_F1,jaisawal2023improved,200.0,-1.0,263052,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP012,jaisawal2023improved_F1,jaisawal2023improved,200.0,-1.0,315899,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP011,jaisawal2023improved_F1,jaisawal2023improved,200.0,-1.0,556350,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP013,jaisawal2023improved_F1,jaisawal2023improved,180.0,-1.0,1001888,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP014,jaisawal2023improved_F1,jaisawal2023improved,180.0,-1.0,10000000,True,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP015,jaisawal2023improved_F1,jaisawal2023improved,180.0,-1.0,10000000,True,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP018,jaisawal2023improved_F2,jaisawal2023improved,180.0,0.1,38599,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP017,jaisawal2023improved_F2,jaisawal2023improved,180.0,0.1,39507,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP016,jaisawal2023improved_F2,jaisawal2023improved,180.0,0.1,53722,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP021,jaisawal2023improved_F2,jaisawal2023improved,150.0,0.1,113377,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP020,jaisawal2023improved_F2,jaisawal2023improved,150.0,0.1,146045,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP019,jaisawal2023improved_F2,jaisawal2023improved,150.0,0.1,195015,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP023,jaisawal2023improved_F2,jaisawal2023improved,120.0,0.1,712272,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP022,jaisawal2023improved_F2,jaisawal2023improved,120.0,0.1,945164,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP024,jaisawal2023improved_F2,jaisawal2023improved,120.0,0.1,958754,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP025,jaisawal2023improved_F2,jaisawal2023improved,100.0,0.1,2760299,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP026,jaisawal2023improved_F2,jaisawal2023improved,100.0,0.1,10000000,True,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP027,jaisawal2023improved_F2,jaisawal2023improved,100.0,0.1,10000000,True,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP028,jaisawal2023improved_F3,jaisawal2023improved,136.0,0.5,52720,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP029,jaisawal2023improved_F3,jaisawal2023improved,136.0,0.5,74347,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP030,jaisawal2023improved_F3,jaisawal2023improved,136.0,0.5,93335,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP031,jaisawal2023improved_F3,jaisawal2023improved,120.0,0.5,110401,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP033,jaisawal2023improved_F3,jaisawal2023improved,120.0,0.5,144934,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP032,jaisawal2023improved_F3,jaisawal2023improved,120.0,0.5,291140,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP035,jaisawal2023improved_F3,jaisawal2023improved,104.0,0.5,305992,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP036,jaisawal2023improved_F3,jaisawal2023improved,104.0,0.5,335494,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP034,jaisawal2023improved_F3,jaisawal2023improved,104.0,0.5,581805,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP038,jaisawal2023improved_F3,jaisawal2023improved,90.0,0.5,573266,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP039,jaisawal2023improved_F3,jaisawal2023improved,90.0,0.5,855777,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP037,jaisawal2023improved_F3,jaisawal2023improved,90.0,0.5,1109284,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP040,jaisawal2023improved_F3,jaisawal2023improved,70.0,0.5,4607255,False,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP041,jaisawal2023improved_F3,jaisawal2023improved,70.0,0.5,10000000,True,axial,FR,SS,5xxx,5xxx,5.0,False,False
+jaisawal2023improved_FP042,jaisawal2023improved_F3,jaisawal2023improved,70.0,0.5,10000000,True,axial,FR,SS,5xxx,5xxx,5.0,False,False
+james2003weld_FP007,james2003weld_F1,james2003weld,260.4,-1.0,130300,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP015,james2003weld_F1,james2003weld,240.2,-1.0,183400,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP008,james2003weld_F1,james2003weld,221.2,-1.0,240200,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP009,james2003weld_F1,james2003weld,199.92,-1.0,246000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP011,james2003weld_F1,james2003weld,197.76,-1.0,1278000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP013,james2003weld_F1,james2003weld,195.4,-1.0,2858000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP012,james2003weld_F1,james2003weld,192.5,-1.0,1528000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP010,james2003weld_F1,james2003weld,190.86,-1.0,953900,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP014,james2003weld_F1,james2003weld,190.34,-1.0,4013000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP018,james2003weld_F2,james2003weld,300.6,-1.0,135600,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP017,james2003weld_F2,james2003weld,280.8,-1.0,84610,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP019,james2003weld_F2,james2003weld,270.4,-1.0,245500,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP016,james2003weld_F2,james2003weld,260.2,-1.0,81670,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP022,james2003weld_F2,james2003weld,250.0,-1.0,1571000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP021,james2003weld_F2,james2003weld,245.4,-1.0,930100,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP020,james2003weld_F2,james2003weld,240.8,-1.0,688000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP023,james2003weld_F2,james2003weld,236.8,-1.0,2555000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP024,james2003weld_F2,james2003weld,234.0,-1.0,12320000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP025,james2003weld_F3,james2003weld,260.8,-1.0,49330,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP026,james2003weld_F3,james2003weld,240.8,-1.0,117600,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP029,james2003weld_F3,james2003weld,221.0,-1.0,670100,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP027,james2003weld_F3,james2003weld,210.0,-1.0,428100,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP031,james2003weld_F3,james2003weld,200.0,-1.0,730400,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP028,james2003weld_F3,james2003weld,191.28,-1.0,462800,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP032,james2003weld_F3,james2003weld,180.44,-1.0,956600,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP030,james2003weld_F3,james2003weld,170.36,-1.0,680100,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP033,james2003weld_F3,james2003weld,161.2,-1.0,1660000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP034,james2003weld_F3,james2003weld,159.38,-1.0,10020000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP035,james2003weld_F3,james2003weld,157.18,-1.0,9641000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP038,james2003weld_F4,james2003weld,300.4,-1.0,210300,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP004,james2003weld_F4,james2003weld,280.0,-1.0,701500,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP037,james2003weld_F4,james2003weld,260.0,-1.0,201300,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP039,james2003weld_F4,james2003weld,241.4,-1.0,276600,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP042,james2003weld_F4,james2003weld,237.0,-1.0,195900,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP003,james2003weld_F4,james2003weld,235.8,-1.0,565000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP043,james2003weld_F4,james2003weld,234.4,-1.0,608800,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP040,james2003weld_F4,james2003weld,232.4,-1.0,1612000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP036,james2003weld_F4,james2003weld,231.0,-1.0,107000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP041,james2003weld_F4,james2003weld,230.6,-1.0,10080000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP051,james2003weld_F5,james2003weld,260.0,-1.0,79000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP044,james2003weld_F5,james2003weld,240.0,-1.0,114700,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP045,james2003weld_F5,james2003weld,220.0,-1.0,193800,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP052,james2003weld_F5,james2003weld,199.94,-1.0,261400,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP046,james2003weld_F5,james2003weld,199.78,-1.0,302900,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP047,james2003weld_F5,james2003weld,180.06,-1.0,512100,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP048,james2003weld_F5,james2003weld,165.98,-1.0,905300,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP049,james2003weld_F5,james2003weld,163.24,-1.0,2895000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP050,james2003weld_F5,james2003weld,160.0,-1.0,8480000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP006,james2003weld_F6,james2003weld,280.4,-1.0,246700,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP054,james2003weld_F6,james2003weld,260.0,-1.0,293400,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP005,james2003weld_F6,james2003weld,250.0,-1.0,289000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP053,james2003weld_F6,james2003weld,240.0,-1.0,192300,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP056,james2003weld_F6,james2003weld,232.0,-1.0,648500,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP055,james2003weld_F6,james2003weld,225.0,-1.0,413300,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP057,james2003weld_F6,james2003weld,219.4,-1.0,1296000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP058,james2003weld_F6,james2003weld,218.0,-1.0,7185000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP059,james2003weld_F6,james2003weld,215.4,-1.0,7338000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP060,james2003weld_F6,james2003weld,210.0,-1.0,40610000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP061,james2003weld_F7,james2003weld,260.2,-1.0,107800,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP070,james2003weld_F7,james2003weld,239.0,-1.0,170400,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP062,james2003weld_F7,james2003weld,219.6,-1.0,248000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP063,james2003weld_F7,james2003weld,199.72,-1.0,374600,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP064,james2003weld_F7,james2003weld,185.56,-1.0,515900,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP002,james2003weld_F7,james2003weld,180.2,-1.0,1551600,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP065,james2003weld_F7,james2003weld,176.42,-1.0,973500,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP066,james2003weld_F7,james2003weld,166.02,-1.0,2104000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP068,james2003weld_F7,james2003weld,163.16,-1.0,2439000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP001,james2003weld_F7,james2003weld,160.8,-1.0,1533900,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP067,james2003weld_F7,james2003weld,160.06,-1.0,2158000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP069,james2003weld_F7,james2003weld,155.66,-1.0,10790000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP071,james2003weld_F8,james2003weld,300.2,-1.0,80550,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP072,james2003weld_F8,james2003weld,280.6,-1.0,142100,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP074,james2003weld_F8,james2003weld,260.4,-1.0,912200,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP075,james2003weld_F8,james2003weld,260.0,-1.0,1206000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP073,james2003weld_F8,james2003weld,251.2,-1.0,602500,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP079,james2003weld_F8,james2003weld,241.0,-1.0,531100,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP077,james2003weld_F8,james2003weld,232.4,-1.0,2274000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP080,james2003weld_F8,james2003weld,224.0,-1.0,2182000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP078,james2003weld_F8,james2003weld,222.4,-1.0,9994000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+james2003weld_FP076,james2003weld_F8,james2003weld,220.6,-1.0,2050000,False,axial,MP,SS,5xxx,5xxx,8.0,False,False
+kainuma2008evaluation_FP001,kainuma2008evaluation_F1,kainuma2008evaluation,170.0,0.1,90000,False,axial,AW,SS,6xxx,other 6xxx,10.0,False,False
+kainuma2008evaluation_FP002,kainuma2008evaluation_F1,kainuma2008evaluation,160.0,0.1,141000,False,axial,AW,SS,6xxx,other 6xxx,10.0,False,False
+kainuma2008evaluation_FP003,kainuma2008evaluation_F1,kainuma2008evaluation,160.0,0.1,152000,False,axial,AW,SS,6xxx,other 6xxx,10.0,False,False
+kainuma2008evaluation_FP004,kainuma2008evaluation_F1,kainuma2008evaluation,140.0,0.1,201000,False,axial,AW,SS,6xxx,other 6xxx,10.0,False,False
+kainuma2008evaluation_FP005,kainuma2008evaluation_F1,kainuma2008evaluation,130.0,0.1,371000,False,axial,AW,SS,6xxx,other 6xxx,10.0,False,False
+kainuma2008evaluation_FP006,kainuma2008evaluation_F1,kainuma2008evaluation,120.0,0.1,783000,False,axial,AW,SS,6xxx,other 6xxx,10.0,False,False
+kainuma2008evaluation_FP007,kainuma2008evaluation_F1,kainuma2008evaluation,100.0,0.1,2940000,False,axial,AW,SS,6xxx,other 6xxx,10.0,False,False
+kainuma2008evaluation_FP008,kainuma2008evaluation_F1,kainuma2008evaluation,100.0,0.1,5000000,True,axial,AW,SS,6xxx,other 6xxx,10.0,False,False
+kainuma2008evaluation_FP022,kainuma2008evaluation_F5,kainuma2008evaluation,170.0,0.1,117000,False,axial,FR,SS,6xxx,other 6xxx,10.0,False,False
+kainuma2008evaluation_FP024,kainuma2008evaluation_F5,kainuma2008evaluation,160.0,0.1,156000,False,axial,FR,SS,6xxx,other 6xxx,10.0,False,False
+kainuma2008evaluation_FP023,kainuma2008evaluation_F5,kainuma2008evaluation,160.0,0.1,237000,False,axial,FR,SS,6xxx,other 6xxx,10.0,False,False
+kainuma2008evaluation_FP025,kainuma2008evaluation_F5,kainuma2008evaluation,140.0,0.1,404000,False,axial,FR,SS,6xxx,other 6xxx,10.0,False,False
+kainuma2008evaluation_FP026,kainuma2008evaluation_F5,kainuma2008evaluation,130.0,0.1,564000,False,axial,FR,SS,6xxx,other 6xxx,10.0,False,False
+kainuma2008evaluation_FP027,kainuma2008evaluation_F5,kainuma2008evaluation,120.0,0.1,1592000,False,axial,FR,SS,6xxx,other 6xxx,10.0,False,False
+kainuma2008evaluation_FP028,kainuma2008evaluation_F5,kainuma2008evaluation,100.0,0.1,5000000,True,axial,FR,SS,6xxx,other 6xxx,10.0,False,False
+kainuma2008evaluation_FP029,kainuma2008evaluation_F5,kainuma2008evaluation,100.0,0.1,10000000,True,axial,FR,SS,6xxx,other 6xxx,10.0,False,False
+kowalski2025welding_FP005,kowalski2025welding_F1,kowalski2025welding,244.918,-1.0,186506,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP004,kowalski2025welding_F1,kowalski2025welding,211.516,-1.0,456121,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP001,kowalski2025welding_F1,kowalski2025welding,193.376,-1.0,1138418,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP003,kowalski2025welding_F1,kowalski2025welding,180.058,-1.0,3480714,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP002,kowalski2025welding_F1,kowalski2025welding,162.774,-1.0,2515512,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP006,kowalski2025welding_F2,kowalski2025welding,208.72,-1.0,16125,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP007,kowalski2025welding_F2,kowalski2025welding,174.362,-1.0,388837,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP008,kowalski2025welding_F2,kowalski2025welding,153.972,-1.0,41804,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP009,kowalski2025welding_F2,kowalski2025welding,136.318,-1.0,2888512,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP013,kowalski2025welding_F3,kowalski2025welding,148.452,-1.0,98501,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP012,kowalski2025welding_F3,kowalski2025welding,128.146,-1.0,295609,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP014,kowalski2025welding_F3,kowalski2025welding,106.328,-1.0,4173902,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP010,kowalski2025welding_F3,kowalski2025welding,92.448,-1.0,8808,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP011,kowalski2025welding_F3,kowalski2025welding,85.314,-1.0,302201,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP016,kowalski2025welding_F4,kowalski2025welding,160.266,-1.0,102103,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP015,kowalski2025welding_F4,kowalski2025welding,137.912,-1.0,305413,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP018,kowalski2025welding_F4,kowalski2025welding,127.18,-1.0,410821,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP017,kowalski2025welding_F4,kowalski2025welding,118.238,-1.0,1227011,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP020,kowalski2025welding_F5,kowalski2025welding,158.31,-1.0,76007,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP019,kowalski2025welding_F5,kowalski2025welding,132.458,-1.0,339610,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP022,kowalski2025welding_F5,kowalski2025welding,117.842,-1.0,2182309,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP021,kowalski2025welding_F5,kowalski2025welding,110.946,-1.0,4117602,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP024,kowalski2025welding_F6,kowalski2025welding,135.708,-1.0,53722,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP023,kowalski2025welding_F6,kowalski2025welding,118.144,-1.0,104220,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP026,kowalski2025welding_F6,kowalski2025welding,106.602,-1.0,278617,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP025,kowalski2025welding_F6,kowalski2025welding,96.602,-1.0,948404,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP027,kowalski2025welding_F7,kowalski2025welding,150.788,-1.0,102125,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP030,kowalski2025welding_F7,kowalski2025welding,135.0,-1.0,226200,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP028,kowalski2025welding_F7,kowalski2025welding,126.182,-1.0,334001,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP029,kowalski2025welding_F7,kowalski2025welding,115.54,-1.0,1936903,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP031,kowalski2025welding_F8,kowalski2025welding,118.828,-1.0,61222,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP032,kowalski2025welding_F8,kowalski2025welding,99.112,-1.0,171401,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP034,kowalski2025welding_F8,kowalski2025welding,88.93,-1.0,238916,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP033,kowalski2025welding_F8,kowalski2025welding,78.542,-1.0,903910,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP035,kowalski2025welding_F9,kowalski2025welding,140.02,-1.0,20018,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP036,kowalski2025welding_F9,kowalski2025welding,120.508,-1.0,67004,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP037,kowalski2025welding_F9,kowalski2025welding,100.596,-1.0,182219,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP038,kowalski2025welding_F9,kowalski2025welding,79.328,-1.0,591104,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP039,kowalski2025welding_F9,kowalski2025welding,70.264,-1.0,1479717,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP041,kowalski2025welding_F10,kowalski2025welding,147.46,-1.0,70914,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP040,kowalski2025welding_F10,kowalski2025welding,125.946,-1.0,233106,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP043,kowalski2025welding_F10,kowalski2025welding,106.376,-1.0,1080702,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP042,kowalski2025welding_F10,kowalski2025welding,90.144,-1.0,6009506,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP046,kowalski2025welding_F11,kowalski2025welding,140.29,-1.0,78315,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP048,kowalski2025welding_F11,kowalski2025welding,120.54,-1.0,222605,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP045,kowalski2025welding_F11,kowalski2025welding,103.674,-1.0,263507,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP044,kowalski2025welding_F11,kowalski2025welding,92.282,-1.0,469004,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP047,kowalski2025welding_F11,kowalski2025welding,81.334,-1.0,262411,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP049,kowalski2025welding_F12,kowalski2025welding,142.974,-1.0,8001,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP050,kowalski2025welding_F12,kowalski2025welding,122.44,-1.0,30813,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP051,kowalski2025welding_F12,kowalski2025welding,107.564,-1.0,69117,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP052,kowalski2025welding_F12,kowalski2025welding,83.158,-1.0,394613,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP053,kowalski2025welding_F12,kowalski2025welding,73.466,-1.0,485905,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP054,kowalski2025welding_F13,kowalski2025welding,128.682,-1.0,79308,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP056,kowalski2025welding_F13,kowalski2025welding,119.94,-1.0,100403,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP057,kowalski2025welding_F13,kowalski2025welding,108.568,-1.0,409606,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP055,kowalski2025welding_F13,kowalski2025welding,99.45,-1.0,869508,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP059,kowalski2025welding_F14,kowalski2025welding,144.288,-1.0,66116,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP058,kowalski2025welding_F14,kowalski2025welding,122.912,-1.0,338604,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP061,kowalski2025welding_F14,kowalski2025welding,112.37,-1.0,695224,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP060,kowalski2025welding_F14,kowalski2025welding,102.596,-1.0,1116811,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP062,kowalski2025welding_F15,kowalski2025welding,129.42,-1.0,65001,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP064,kowalski2025welding_F15,kowalski2025welding,128.028,-1.0,471603,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP063,kowalski2025welding_F15,kowalski2025welding,118.73,-1.0,763808,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP065,kowalski2025welding_F15,kowalski2025welding,103.138,-1.0,20505,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP066,kowalski2025welding_F15,kowalski2025welding,103.048,-1.0,76902,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP067,kowalski2025welding_F16,kowalski2025welding,247.36,-1.0,5906,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP070,kowalski2025welding_F16,kowalski2025welding,228.782,-1.0,9016,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP069,kowalski2025welding_F16,kowalski2025welding,228.676,-1.0,1206,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP068,kowalski2025welding_F16,kowalski2025welding,210.362,-1.0,117601,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP071,kowalski2025welding_F16,kowalski2025welding,196.026,-1.0,360406,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP072,kowalski2025welding_F17,kowalski2025welding,209.618,-1.0,42206,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP075,kowalski2025welding_F17,kowalski2025welding,189.12,-1.0,6311,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP074,kowalski2025welding_F17,kowalski2025welding,188.152,-1.0,5315,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP073,kowalski2025welding_F17,kowalski2025welding,186.778,-1.0,3708,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP076,kowalski2025welding_F17,kowalski2025welding,174.2,-1.0,10706,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP077,kowalski2025welding_F18,kowalski2025welding,174.94,-1.0,100000,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP078,kowalski2025welding_F18,kowalski2025welding,161.132,-1.0,115000,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP080,kowalski2025welding_F19,kowalski2025welding,317.508,-1.0,44005,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP081,kowalski2025welding_F19,kowalski2025welding,281.91,-1.0,117614,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP083,kowalski2025welding_F19,kowalski2025welding,248.45,-1.0,399708,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP082,kowalski2025welding_F19,kowalski2025welding,248.016,-1.0,168110,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP084,kowalski2025welding_F19,kowalski2025welding,228.96,-1.0,874200,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP079,kowalski2025welding_F19,kowalski2025welding,211.778,-1.0,1888411,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP090,kowalski2025welding_F20,kowalski2025welding,240.89,-1.0,9201,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP085,kowalski2025welding_F20,kowalski2025welding,209.034,-1.0,58306,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP089,kowalski2025welding_F20,kowalski2025welding,189.358,-1.0,222704,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP086,kowalski2025welding_F20,kowalski2025welding,168.794,-1.0,455709,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP087,kowalski2025welding_F20,kowalski2025welding,154.694,-1.0,891912,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP088,kowalski2025welding_F20,kowalski2025welding,137.718,-1.0,2114307,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP091,kowalski2025welding_F21,kowalski2025welding,266.72,-1.0,24105,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP092,kowalski2025welding_F21,kowalski2025welding,233.968,-1.0,11603,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP094,kowalski2025welding_F21,kowalski2025welding,199.276,-1.0,360503,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP093,kowalski2025welding_F21,kowalski2025welding,165.282,-1.0,21306,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP095,kowalski2025welding_F21,kowalski2025welding,164.028,-1.0,14601,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP096,kowalski2025welding_F21,kowalski2025welding,161.648,-1.0,63107,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP103,kowalski2025welding_F22,kowalski2025welding,208.02,-1.0,255920,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP099,kowalski2025welding_F22,kowalski2025welding,207.278,-1.0,186208,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP102,kowalski2025welding_F22,kowalski2025welding,191.86,-1.0,408345,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP097,kowalski2025welding_F22,kowalski2025welding,180.154,-1.0,625908,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP098,kowalski2025welding_F22,kowalski2025welding,170.57,-1.0,826904,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP101,kowalski2025welding_F22,kowalski2025welding,156.978,-1.0,1947910,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP100,kowalski2025welding_F22,kowalski2025welding,139.066,-1.0,8908312,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP104,kowalski2025welding_F23,kowalski2025welding,243.92,-1.0,16007,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP110,kowalski2025welding_F23,kowalski2025welding,198.86,-1.0,32706,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP107,kowalski2025welding_F23,kowalski2025welding,193.732,-1.0,36314,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP109,kowalski2025welding_F23,kowalski2025welding,165.366,-1.0,217208,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP105,kowalski2025welding_F23,kowalski2025welding,163.192,-1.0,153112,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP106,kowalski2025welding_F23,kowalski2025welding,153.834,-1.0,934613,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP108,kowalski2025welding_F23,kowalski2025welding,147.136,-1.0,829013,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP113,kowalski2025welding_F24,kowalski2025welding,121.674,-1.0,47201,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP112,kowalski2025welding_F24,kowalski2025welding,101.882,-1.0,177912,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP111,kowalski2025welding_F24,kowalski2025welding,101.036,-1.0,213907,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP114,kowalski2025welding_F24,kowalski2025welding,80.76,-1.0,688708,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP117,kowalski2025welding_F25,kowalski2025welding,137.948,-1.0,147609,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP115,kowalski2025welding_F25,kowalski2025welding,126.43,-1.0,219901,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP116,kowalski2025welding_F25,kowalski2025welding,106.202,-1.0,733513,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP118,kowalski2025welding_F25,kowalski2025welding,95.934,-1.0,8075002,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP120,kowalski2025welding_F26,kowalski2025welding,141.662,-1.0,196906,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP119,kowalski2025welding_F26,kowalski2025welding,119.7,-1.0,624111,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP122,kowalski2025welding_F26,kowalski2025welding,111.03,-1.0,604200,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP121,kowalski2025welding_F26,kowalski2025welding,110.862,-1.0,661124,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP123,kowalski2025welding_F26,kowalski2025welding,101.804,-1.0,8481222,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP124,kowalski2025welding_F27,kowalski2025welding,103.062,-1.0,146500,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP125,kowalski2025welding_F27,kowalski2025welding,101.898,-1.0,131300,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP126,kowalski2025welding_F27,kowalski2025welding,92.078,-1.0,222400,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP127,kowalski2025welding_F27,kowalski2025welding,82.104,-1.0,405912,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP128,kowalski2025welding_F27,kowalski2025welding,76.04,-1.0,745205,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP132,kowalski2025welding_F28,kowalski2025welding,146.53,-1.0,102804,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP131,kowalski2025welding_F28,kowalski2025welding,126.326,-1.0,357910,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP129,kowalski2025welding_F28,kowalski2025welding,125.968,-1.0,79314,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP130,kowalski2025welding_F28,kowalski2025welding,105.412,-1.0,774011,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP133,kowalski2025welding_F28,kowalski2025welding,95.802,-1.0,4024005,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP134,kowalski2025welding_F29,kowalski2025welding,126.748,-1.0,70407,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP136,kowalski2025welding_F29,kowalski2025welding,109.058,-1.0,157405,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP137,kowalski2025welding_F29,kowalski2025welding,99.2,-1.0,348205,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP135,kowalski2025welding_F29,kowalski2025welding,91.108,-1.0,1402509,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP141,kowalski2025welding_F30,kowalski2025welding,142.222,-1.0,116820,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP138,kowalski2025welding_F30,kowalski2025welding,130.418,-1.0,260001,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP140,kowalski2025welding_F30,kowalski2025welding,119.85,-1.0,495304,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+kowalski2025welding_FP139,kowalski2025welding_F30,kowalski2025welding,108.754,-1.0,1203424,False,bending,AW,SS,5xxx,5xxx,6.0,True,False
+krasnowski2013comparative_FP001,krasnowski2013comparative_F1,krasnowski2013comparative,139.7,0.2,152200,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP002,krasnowski2013comparative_F1,krasnowski2013comparative,139.7,0.2,160500,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP003,krasnowski2013comparative_F1,krasnowski2013comparative,139.7,0.2,205700,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP005,krasnowski2013comparative_F1,krasnowski2013comparative,139.7,0.2,278100,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP007,krasnowski2013comparative_F1,krasnowski2013comparative,120.2,0.2,494900,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP004,krasnowski2013comparative_F1,krasnowski2013comparative,119.7,0.2,268400,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP006,krasnowski2013comparative_F1,krasnowski2013comparative,119.7,0.2,298500,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP009,krasnowski2013comparative_F1,krasnowski2013comparative,100.2,0.2,1728000,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP010,krasnowski2013comparative_F1,krasnowski2013comparative,99.84,0.2,1922000,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP008,krasnowski2013comparative_F1,krasnowski2013comparative,99.68,0.2,813100,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP031,krasnowski2013comparative_F2,krasnowski2013comparative,120.0,0.2,26890,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP032,krasnowski2013comparative_F2,krasnowski2013comparative,120.0,0.2,40790,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP033,krasnowski2013comparative_F2,krasnowski2013comparative,110.0,0.2,124900,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP036,krasnowski2013comparative_F2,krasnowski2013comparative,110.0,0.2,243700,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP034,krasnowski2013comparative_F2,krasnowski2013comparative,100.0,0.2,153900,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP035,krasnowski2013comparative_F2,krasnowski2013comparative,100.0,0.2,235400,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP037,krasnowski2013comparative_F2,krasnowski2013comparative,99.91,0.2,382700,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP039,krasnowski2013comparative_F2,krasnowski2013comparative,80.0,0.2,800300,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP038,krasnowski2013comparative_F2,krasnowski2013comparative,79.86,0.2,616900,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP011,krasnowski2013comparative_F3,krasnowski2013comparative,140.1,0.2,15860,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP012,krasnowski2013comparative_F3,krasnowski2013comparative,140.1,0.2,20510,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP013,krasnowski2013comparative_F3,krasnowski2013comparative,120.2,0.2,50220,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP014,krasnowski2013comparative_F3,krasnowski2013comparative,120.2,0.2,67300,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP015,krasnowski2013comparative_F3,krasnowski2013comparative,120.2,0.2,69730,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP016,krasnowski2013comparative_F3,krasnowski2013comparative,120.2,0.2,92600,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP017,krasnowski2013comparative_F3,krasnowski2013comparative,100.3,0.2,173800,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP018,krasnowski2013comparative_F3,krasnowski2013comparative,100.3,0.2,213100,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP019,krasnowski2013comparative_F3,krasnowski2013comparative,79.97,0.2,469200,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP020,krasnowski2013comparative_F3,krasnowski2013comparative,79.81,0.2,681000,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP040,krasnowski2013comparative_F4,krasnowski2013comparative,100.2,0.2,121700,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP041,krasnowski2013comparative_F4,krasnowski2013comparative,100.2,0.2,148600,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP042,krasnowski2013comparative_F4,krasnowski2013comparative,100.2,0.2,173800,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP043,krasnowski2013comparative_F4,krasnowski2013comparative,80.14,0.2,212100,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP044,krasnowski2013comparative_F4,krasnowski2013comparative,80.14,0.2,268200,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP045,krasnowski2013comparative_F4,krasnowski2013comparative,80.14,0.2,341900,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP046,krasnowski2013comparative_F4,krasnowski2013comparative,60.37,0.2,733800,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP047,krasnowski2013comparative_F4,krasnowski2013comparative,60.23,0.2,850400,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP048,krasnowski2013comparative_F4,krasnowski2013comparative,60.23,0.2,911600,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP049,krasnowski2013comparative_F4,krasnowski2013comparative,60.23,0.2,1012000,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP021,krasnowski2013comparative_F5,krasnowski2013comparative,140.1,0.2,96800,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP022,krasnowski2013comparative_F5,krasnowski2013comparative,140.1,0.2,128600,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP023,krasnowski2013comparative_F5,krasnowski2013comparative,140.1,0.2,232900,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP025,krasnowski2013comparative_F5,krasnowski2013comparative,130.3,0.2,326200,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP026,krasnowski2013comparative_F5,krasnowski2013comparative,129.8,0.2,389500,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP027,krasnowski2013comparative_F5,krasnowski2013comparative,129.8,0.2,441000,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP024,krasnowski2013comparative_F5,krasnowski2013comparative,120.3,0.2,323300,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP028,krasnowski2013comparative_F5,krasnowski2013comparative,120.3,0.2,465100,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP029,krasnowski2013comparative_F5,krasnowski2013comparative,120.2,0.2,606800,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP030,krasnowski2013comparative_F5,krasnowski2013comparative,110.1,0.2,737500,False,axial,MP,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP050,krasnowski2013comparative_F6,krasnowski2013comparative,130.2,0.2,46870,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP051,krasnowski2013comparative_F6,krasnowski2013comparative,130.2,0.2,71080,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP052,krasnowski2013comparative_F6,krasnowski2013comparative,129.9,0.2,77530,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP057,krasnowski2013comparative_F6,krasnowski2013comparative,100.2,0.2,483800,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP053,krasnowski2013comparative_F6,krasnowski2013comparative,100.0,0.2,163500,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP054,krasnowski2013comparative_F6,krasnowski2013comparative,100.0,0.2,187900,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP055,krasnowski2013comparative_F6,krasnowski2013comparative,80.14,0.2,424800,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP056,krasnowski2013comparative_F6,krasnowski2013comparative,80.14,0.2,479600,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP058,krasnowski2013comparative_F6,krasnowski2013comparative,80.14,0.2,565600,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP059,krasnowski2013comparative_F6,krasnowski2013comparative,75.16,0.2,865300,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP060,krasnowski2013comparative_F6,krasnowski2013comparative,75.16,0.2,977100,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP061,krasnowski2013comparative_F6,krasnowski2013comparative,75.02,0.2,1312000,False,axial,AW,SS,6xxx,6082,8.0,False,False
+krasnowski2013comparative_FP092,krasnowski2013comparative_F8,krasnowski2013comparative,140.1,0.2,133200,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP093,krasnowski2013comparative_F8,krasnowski2013comparative,119.8,0.2,197700,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP094,krasnowski2013comparative_F8,krasnowski2013comparative,119.8,0.2,204800,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP095,krasnowski2013comparative_F8,krasnowski2013comparative,119.8,0.2,235700,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP096,krasnowski2013comparative_F8,krasnowski2013comparative,119.8,0.2,244100,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP097,krasnowski2013comparative_F8,krasnowski2013comparative,100.1,0.2,510200,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP098,krasnowski2013comparative_F8,krasnowski2013comparative,100.1,0.2,712200,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP099,krasnowski2013comparative_F8,krasnowski2013comparative,100.1,0.2,737700,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP100,krasnowski2013comparative_F8,krasnowski2013comparative,90.22,0.2,1744000,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP101,krasnowski2013comparative_F8,krasnowski2013comparative,90.22,0.2,1806000,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP072,krasnowski2013comparative_F9,krasnowski2013comparative,139.9,0.2,204600,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP073,krasnowski2013comparative_F9,krasnowski2013comparative,139.9,0.2,237600,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP074,krasnowski2013comparative_F9,krasnowski2013comparative,129.9,0.2,246100,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP076,krasnowski2013comparative_F9,krasnowski2013comparative,129.7,0.2,314800,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP077,krasnowski2013comparative_F9,krasnowski2013comparative,129.7,0.2,343800,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP075,krasnowski2013comparative_F9,krasnowski2013comparative,119.9,0.2,290900,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP078,krasnowski2013comparative_F9,krasnowski2013comparative,119.9,0.2,467800,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP079,krasnowski2013comparative_F9,krasnowski2013comparative,119.9,0.2,548100,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP080,krasnowski2013comparative_F9,krasnowski2013comparative,110.0,0.2,552900,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP081,krasnowski2013comparative_F9,krasnowski2013comparative,110.0,0.2,752400,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP082,krasnowski2013comparative_F9,krasnowski2013comparative,110.0,0.2,988300,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP103,krasnowski2013comparative_F10,krasnowski2013comparative,140.3,0.2,97970,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP102,krasnowski2013comparative_F10,krasnowski2013comparative,140.0,0.2,86640,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP104,krasnowski2013comparative_F10,krasnowski2013comparative,120.1,0.2,146700,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP106,krasnowski2013comparative_F10,krasnowski2013comparative,120.1,0.2,283400,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP108,krasnowski2013comparative_F10,krasnowski2013comparative,120.1,0.2,484000,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP107,krasnowski2013comparative_F10,krasnowski2013comparative,100.4,0.2,331900,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP105,krasnowski2013comparative_F10,krasnowski2013comparative,100.2,0.2,259600,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP109,krasnowski2013comparative_F10,krasnowski2013comparative,80.2,0.2,613500,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP110,krasnowski2013comparative_F10,krasnowski2013comparative,80.2,0.2,646700,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP084,krasnowski2013comparative_F11,krasnowski2013comparative,140.2,0.2,126100,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP086,krasnowski2013comparative_F11,krasnowski2013comparative,140.2,0.2,268700,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP087,krasnowski2013comparative_F11,krasnowski2013comparative,140.2,0.2,280800,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP083,krasnowski2013comparative_F11,krasnowski2013comparative,130.1,0.2,121700,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP085,krasnowski2013comparative_F11,krasnowski2013comparative,130.1,0.2,140100,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP088,krasnowski2013comparative_F11,krasnowski2013comparative,120.3,0.2,334800,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP089,krasnowski2013comparative_F11,krasnowski2013comparative,120.3,0.2,356100,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP090,krasnowski2013comparative_F11,krasnowski2013comparative,110.3,0.2,428400,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP091,krasnowski2013comparative_F11,krasnowski2013comparative,110.3,0.2,476100,False,axial,MP,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP111,krasnowski2013comparative_F12,krasnowski2013comparative,120.0,0.2,58370,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP112,krasnowski2013comparative_F12,krasnowski2013comparative,120.0,0.2,97120,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP113,krasnowski2013comparative_F12,krasnowski2013comparative,120.0,0.2,125300,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP114,krasnowski2013comparative_F12,krasnowski2013comparative,100.2,0.2,225500,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP115,krasnowski2013comparative_F12,krasnowski2013comparative,100.2,0.2,359100,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP116,krasnowski2013comparative_F12,krasnowski2013comparative,100.2,0.2,459200,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP117,krasnowski2013comparative_F12,krasnowski2013comparative,80.2,0.2,718500,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP118,krasnowski2013comparative_F12,krasnowski2013comparative,80.2,0.2,1066000,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP119,krasnowski2013comparative_F12,krasnowski2013comparative,80.2,0.2,1555000,False,axial,AW,DS,6xxx,6082,10.0,False,False
+krasnowski2013comparative_FP120,krasnowski2013comparative_F12,krasnowski2013comparative,70.03,0.2,1713000,False,axial,AW,DS,6xxx,6082,10.0,False,False
+li2021unified_FP027,li2021unified_F3,li2021unified,154.0,-1.0,139800,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP023,li2021unified_F3,li2021unified,154.0,-1.0,210400,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP021,li2021unified_F3,li2021unified,154.0,-1.0,247200,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP025,li2021unified_F3,li2021unified,154.0,-1.0,250700,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP024,li2021unified_F3,li2021unified,154.0,-1.0,298800,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP022,li2021unified_F3,li2021unified,154.0,-1.0,356000,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP026,li2021unified_F3,li2021unified,154.0,-1.0,356000,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP020,li2021unified_F3,li2021unified,134.0,-1.0,54850,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP019,li2021unified_F3,li2021unified,122.0,-1.0,961800,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP014,li2021unified_F3,li2021unified,122.0,-1.0,1289000,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP017,li2021unified_F3,li2021unified,122.0,-1.0,1366000,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP018,li2021unified_F3,li2021unified,122.0,-1.0,1366000,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP013,li2021unified_F3,li2021unified,122.0,-1.0,1535000,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP015,li2021unified_F3,li2021unified,122.0,-1.0,1535000,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP016,li2021unified_F3,li2021unified,122.0,-1.0,1830000,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP012,li2021unified_F3,li2021unified,120.0,-1.0,1366000,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP011,li2021unified_F3,li2021unified,120.0,-1.0,1535000,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP007,li2021unified_F3,li2021unified,114.0,-1.0,477000,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP010,li2021unified_F3,li2021unified,114.0,-1.0,807200,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP006,li2021unified_F3,li2021unified,114.0,-1.0,1366000,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP008,li2021unified_F3,li2021unified,114.0,-1.0,1830000,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP009,li2021unified_F3,li2021unified,114.0,-1.0,1830000,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP005,li2021unified_F3,li2021unified,108.0,-1.0,807200,False,axial,NS,SS,5xxx,5xxx,6.0,False,False
+li2021unified_FP052,li2021unified_F4,li2021unified,150.0,-1.0,251100,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP053,li2021unified_F4,li2021unified,150.0,-1.0,259800,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP055,li2021unified_F4,li2021unified,150.0,-1.0,304300,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP056,li2021unified_F4,li2021unified,150.0,-1.0,329300,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP054,li2021unified_F4,li2021unified,150.0,-1.0,483400,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP059,li2021unified_F4,li2021unified,150.0,-1.0,517400,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP058,li2021unified_F4,li2021unified,150.0,-1.0,869800,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP057,li2021unified_F4,li2021unified,150.0,-1.0,984700,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP051,li2021unified_F4,li2021unified,140.0,-1.0,869800,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP048,li2021unified_F4,li2021unified,132.0,-1.0,984700,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP050,li2021unified_F4,li2021unified,132.0,-1.0,1042000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP049,li2021unified_F4,li2021unified,132.0,-1.0,1207000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP047,li2021unified_F4,li2021unified,132.0,-1.0,1496000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP046,li2021unified_F4,li2021unified,132.0,-1.0,1530000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP045,li2021unified_F4,li2021unified,130.0,-1.0,794500,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP044,li2021unified_F4,li2021unified,122.0,-1.0,1103000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP041,li2021unified_F4,li2021unified,120.0,-1.0,304300,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP043,li2021unified_F4,li2021unified,120.0,-1.0,1141000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP040,li2021unified_F4,li2021unified,120.0,-1.0,1248000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP038,li2021unified_F4,li2021unified,120.0,-1.0,1366000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP039,li2021unified_F4,li2021unified,120.0,-1.0,1423000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP042,li2021unified_F4,li2021unified,120.0,-1.0,1462000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP037,li2021unified_F4,li2021unified,116.0,-1.0,1141000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP036,li2021unified_F4,li2021unified,116.0,-1.0,1153000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP035,li2021unified_F4,li2021unified,110.0,-1.0,822100,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP033,li2021unified_F4,li2021unified,110.0,-1.0,1600000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP034,li2021unified_F4,li2021unified,110.0,-1.0,1896000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP032,li2021unified_F4,li2021unified,104.0,-1.0,973600,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP031,li2021unified_F4,li2021unified,104.0,-1.0,1042000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP030,li2021unified_F4,li2021unified,104.0,-1.0,1351000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP029,li2021unified_F4,li2021unified,104.0,-1.0,1462000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP028,li2021unified_F4,li2021unified,98.0,-1.0,1833000,False,axial,NS,SS,6xxx,other 6xxx,6.0,False,False
+li2021unified_FP004,li2021unified_F8,li2021unified,99.0,0.01,239440,False,axial,NS,SS,6xxx,other 6xxx,5.0,False,False
+li2021unified_FP003,li2021unified_F8,li2021unified,99.0,0.01,349440,False,axial,NS,SS,6xxx,other 6xxx,5.0,False,False
+lukacs2018high_FP017,lukacs2018high_F2,lukacs2018high,142.9,0.1,1854,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP018,lukacs2018high_F2,lukacs2018high,104.5,0.1,25580,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP020,lukacs2018high_F2,lukacs2018high,104.5,0.1,67430,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP019,lukacs2018high_F2,lukacs2018high,104.1,0.1,38400,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP022,lukacs2018high_F2,lukacs2018high,95.1,0.1,144200,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP023,lukacs2018high_F2,lukacs2018high,87.45,0.1,178500,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP021,lukacs2018high_F2,lukacs2018high,84.27,0.1,94430,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP026,lukacs2018high_F2,lukacs2018high,76.46,0.1,797000,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP030,lukacs2018high_F2,lukacs2018high,75.01,0.1,1071000,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP025,lukacs2018high_F2,lukacs2018high,68.23,0.1,675000,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP027,lukacs2018high_F2,lukacs2018high,67.96,0.1,851200,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP028,lukacs2018high_F2,lukacs2018high,67.18,0.1,1019000,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP024,lukacs2018high_F2,lukacs2018high,66.21,0.1,237000,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP029,lukacs2018high_F2,lukacs2018high,65.63,0.1,1048000,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP031,lukacs2018high_F2,lukacs2018high,61.27,0.1,4988000,True,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP032,lukacs2018high_F2,lukacs2018high,56.62,0.1,4992000,True,axial,AW,SS,5xxx,5xxx,6.0,False,False
+lukacs2018high_FP045,lukacs2018high_F4,lukacs2018high,150.8,0.1,81280,False,axial,AW,SS,6xxx,6082,6.0,False,False
+lukacs2018high_FP044,lukacs2018high_F4,lukacs2018high,139.8,0.1,63430,False,axial,AW,SS,6xxx,6082,6.0,False,False
+lukacs2018high_FP046,lukacs2018high_F4,lukacs2018high,123.0,0.1,147700,False,axial,AW,SS,6xxx,6082,6.0,False,False
+lukacs2018high_FP047,lukacs2018high_F4,lukacs2018high,122.1,0.1,173000,False,axial,AW,SS,6xxx,6082,6.0,False,False
+lukacs2018high_FP051,lukacs2018high_F4,lukacs2018high,104.7,0.1,492300,False,axial,AW,SS,6xxx,6082,6.0,False,False
+lukacs2018high_FP049,lukacs2018high_F4,lukacs2018high,100.4,0.1,380900,False,axial,AW,SS,6xxx,6082,6.0,False,False
+lukacs2018high_FP048,lukacs2018high_F4,lukacs2018high,83.69,0.1,275100,False,axial,AW,SS,6xxx,6082,6.0,False,False
+lukacs2018high_FP050,lukacs2018high_F4,lukacs2018high,81.39,0.1,492000,False,axial,AW,SS,6xxx,6082,6.0,False,False
+lukacs2018high_FP057,lukacs2018high_F4,lukacs2018high,77.69,0.1,934800,False,axial,AW,SS,6xxx,6082,6.0,False,False
+lukacs2018high_FP056,lukacs2018high_F4,lukacs2018high,75.47,0.1,4972000,True,axial,AW,SS,6xxx,6082,6.0,False,False
+lukacs2018high_FP058,lukacs2018high_F4,lukacs2018high,75.12,0.1,1010000,False,axial,AW,SS,6xxx,6082,6.0,False,False
+lukacs2018high_FP053,lukacs2018high_F4,lukacs2018high,74.43,0.1,1761000,False,axial,AW,SS,6xxx,6082,6.0,False,False
+lukacs2018high_FP054,lukacs2018high_F4,lukacs2018high,69.87,0.1,1782000,False,axial,AW,SS,6xxx,6082,6.0,False,False
+lukacs2018high_FP052,lukacs2018high_F4,lukacs2018high,67.57,0.1,1728000,False,axial,AW,SS,6xxx,6082,6.0,False,False
+lukacs2018high_FP055,lukacs2018high_F4,lukacs2018high,62.29,0.1,4957000,True,axial,AW,SS,6xxx,6082,6.0,False,False
+malopheyev2020fatigue_FP075,malopheyev2020fatigue_F6,malopheyev2020fatigue,216.0,0.1,104777,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP074,malopheyev2020fatigue_F6,malopheyev2020fatigue,216.0,0.1,125552,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP076,malopheyev2020fatigue_F6,malopheyev2020fatigue,216.0,0.1,129689,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP071,malopheyev2020fatigue_F6,malopheyev2020fatigue,198.0,0.1,202805,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP073,malopheyev2020fatigue_F6,malopheyev2020fatigue,198.0,0.1,661812,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP072,malopheyev2020fatigue_F6,malopheyev2020fatigue,198.0,0.1,943967,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP070,malopheyev2020fatigue_F6,malopheyev2020fatigue,189.0,0.1,112994,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP068,malopheyev2020fatigue_F6,malopheyev2020fatigue,189.0,0.1,771268,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP069,malopheyev2020fatigue_F6,malopheyev2020fatigue,189.0,0.1,1145951,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP067,malopheyev2020fatigue_F6,malopheyev2020fatigue,180.0,0.1,248991,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP065,malopheyev2020fatigue_F6,malopheyev2020fatigue,180.0,0.1,619010,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP066,malopheyev2020fatigue_F6,malopheyev2020fatigue,180.0,0.1,6029954,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP062,malopheyev2020fatigue_F6,malopheyev2020fatigue,171.0,0.1,292961,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP064,malopheyev2020fatigue_F6,malopheyev2020fatigue,171.0,0.1,1829003,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP063,malopheyev2020fatigue_F6,malopheyev2020fatigue,171.0,0.1,5183806,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP061,malopheyev2020fatigue_F6,malopheyev2020fatigue,162.0,0.1,3360543,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+malopheyev2020fatigue_FP059,malopheyev2020fatigue_F6,malopheyev2020fatigue,153.0,0.1,6717387,False,axial,MP,DS,6xxx,other 6xxx,3.0,False,False
+moreira2007fatigue_FP009,moreira2007fatigue_F1,moreira2007fatigue,151.74,0.1,6829,False,axial,NS,SS,6xxx,6082,3.0,False,False
+moreira2007fatigue_FP010,moreira2007fatigue_F1,moreira2007fatigue,151.74,0.1,13000,False,axial,NS,SS,6xxx,6082,3.0,False,False
+moreira2007fatigue_FP011,moreira2007fatigue_F1,moreira2007fatigue,113.85000000000001,0.1,54530,False,axial,NS,SS,6xxx,6082,3.0,False,False
+moreira2007fatigue_FP012,moreira2007fatigue_F1,moreira2007fatigue,113.85000000000001,0.1,83860,False,axial,NS,SS,6xxx,6082,3.0,False,False
+moreira2007fatigue_FP015,moreira2007fatigue_F1,moreira2007fatigue,113.85000000000001,0.1,174200,False,axial,NS,SS,6xxx,6082,3.0,False,False
+moreira2007fatigue_FP014,moreira2007fatigue_F1,moreira2007fatigue,101.16000000000001,0.1,110700,False,axial,NS,SS,6xxx,6082,3.0,False,False
+moreira2007fatigue_FP017,moreira2007fatigue_F1,moreira2007fatigue,101.16000000000001,0.1,282200,False,axial,NS,SS,6xxx,6082,3.0,False,False
+moreira2007fatigue_FP018,moreira2007fatigue_F1,moreira2007fatigue,101.16000000000001,0.1,299000,False,axial,NS,SS,6xxx,6082,3.0,False,False
+moreira2007fatigue_FP020,moreira2007fatigue_F1,moreira2007fatigue,101.16000000000001,0.1,716200,False,axial,NS,SS,6xxx,6082,3.0,False,False
+moreira2007fatigue_FP013,moreira2007fatigue_F1,moreira2007fatigue,88.56,0.1,99680,False,axial,NS,SS,6xxx,6082,3.0,False,False
+moreira2007fatigue_FP016,moreira2007fatigue_F1,moreira2007fatigue,88.56,0.1,226800,False,axial,NS,SS,6xxx,6082,3.0,False,False
+moreira2007fatigue_FP003,moreira2007fatigue_F1,moreira2007fatigue,88.56,0.1,258827,False,axial,NS,SS,6xxx,6082,3.0,False,False
+moreira2007fatigue_FP019,moreira2007fatigue_F1,moreira2007fatigue,88.56,0.1,513700,False,axial,NS,SS,6xxx,6082,3.0,False,False
+moreira2007fatigue_FP001,moreira2007fatigue_F1,moreira2007fatigue,82.17,0.1,10000000,True,axial,NS,SS,6xxx,6082,3.0,False,False
+moreira2007fatigue_FP002,moreira2007fatigue_F1,moreira2007fatigue,75.87,0.1,10000000,True,axial,NS,SS,6xxx,6082,3.0,False,False
+moreira2007fatigue_FP021,moreira2007fatigue_F2,moreira2007fatigue,128.52,0.1,42720,False,axial,NS,SS,6xxx,other 6xxx,3.0,False,False
+moreira2007fatigue_FP023,moreira2007fatigue_F2,moreira2007fatigue,128.52,0.1,70910,False,axial,NS,SS,6xxx,other 6xxx,3.0,False,False
+moreira2007fatigue_FP022,moreira2007fatigue_F2,moreira2007fatigue,114.3,0.1,68040,False,axial,NS,SS,6xxx,other 6xxx,3.0,False,False
+moreira2007fatigue_FP024,moreira2007fatigue_F2,moreira2007fatigue,99.99,0.1,132400,False,axial,NS,SS,6xxx,other 6xxx,3.0,False,False
+moreira2007fatigue_FP004,moreira2007fatigue_F2,moreira2007fatigue,99.99,0.1,173499,False,axial,NS,SS,6xxx,other 6xxx,3.0,False,False
+moreira2007fatigue_FP025,moreira2007fatigue_F2,moreira2007fatigue,92.88000000000001,0.1,155000,False,axial,NS,SS,6xxx,other 6xxx,3.0,False,False
+moreira2007fatigue_FP026,moreira2007fatigue_F2,moreira2007fatigue,92.88000000000001,0.1,210800,False,axial,NS,SS,6xxx,other 6xxx,3.0,False,False
+ranjan2019fatigue_FP002,ranjan2019fatigue_F1,ranjan2019fatigue,240.0,0.1,69720,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP003,ranjan2019fatigue_F1,ranjan2019fatigue,220.1,0.1,78230,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP001,ranjan2019fatigue_F1,ranjan2019fatigue,219.7,0.1,60310,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP004,ranjan2019fatigue_F1,ranjan2019fatigue,200.1,0.1,167600,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP005,ranjan2019fatigue_F1,ranjan2019fatigue,180.2,0.1,264600,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP006,ranjan2019fatigue_F1,ranjan2019fatigue,171.0,0.1,334200,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP008,ranjan2019fatigue_F1,ranjan2019fatigue,160.2,0.1,371000,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP010,ranjan2019fatigue_F1,ranjan2019fatigue,152.0,0.1,666600,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP007,ranjan2019fatigue_F1,ranjan2019fatigue,150.0,0.1,363600,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP011,ranjan2019fatigue_F1,ranjan2019fatigue,140.1,0.1,1169000,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP012,ranjan2019fatigue_F1,ranjan2019fatigue,130.0,0.1,1181000,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP013,ranjan2019fatigue_F1,ranjan2019fatigue,120.1,0.1,12970000,True,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP009,ranjan2019fatigue_F1,ranjan2019fatigue,118.8,0.1,592100,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP018,ranjan2019fatigue_F2,ranjan2019fatigue,250.2,0.1,50070,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP015,ranjan2019fatigue_F2,ranjan2019fatigue,230.1,0.1,16110,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP014,ranjan2019fatigue_F2,ranjan2019fatigue,213.8,0.1,8610,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP019,ranjan2019fatigue_F2,ranjan2019fatigue,200.1,0.1,53900,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP020,ranjan2019fatigue_F2,ranjan2019fatigue,200.1,0.1,55050,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP017,ranjan2019fatigue_F2,ranjan2019fatigue,180.2,0.1,48210,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP022,ranjan2019fatigue_F2,ranjan2019fatigue,178.2,0.1,132300,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP021,ranjan2019fatigue_F2,ranjan2019fatigue,170.1,0.1,110500,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP027,ranjan2019fatigue_F2,ranjan2019fatigue,164.1,0.1,655600,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP016,ranjan2019fatigue_F2,ranjan2019fatigue,160.2,0.1,44160,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP028,ranjan2019fatigue_F2,ranjan2019fatigue,151.1,0.1,740000,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP024,ranjan2019fatigue_F2,ranjan2019fatigue,140.1,0.1,308300,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP023,ranjan2019fatigue_F2,ranjan2019fatigue,130.2,0.1,207400,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP026,ranjan2019fatigue_F2,ranjan2019fatigue,130.0,0.1,582300,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP025,ranjan2019fatigue_F2,ranjan2019fatigue,120.1,0.1,355100,False,bending,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP029,ranjan2019fatigue_F3,ranjan2019fatigue,150.0,0.1,19930,False,axial,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP030,ranjan2019fatigue_F3,ranjan2019fatigue,130.0,0.1,29110,False,axial,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP031,ranjan2019fatigue_F3,ranjan2019fatigue,117.1,0.1,74750,False,axial,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP032,ranjan2019fatigue_F3,ranjan2019fatigue,96.98,0.1,169800,False,axial,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP035,ranjan2019fatigue_F3,ranjan2019fatigue,73.98,0.1,9979000,True,axial,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP034,ranjan2019fatigue_F3,ranjan2019fatigue,57.99,0.1,9979000,True,axial,NS,SS,6xxx,other 6xxx,9.5,False,False
+ranjan2019fatigue_FP033,ranjan2019fatigue_F3,ranjan2019fatigue,56.04,0.1,18980000,True,axial,NS,SS,6xxx,other 6xxx,9.5,False,False
+salvati2019transverse_FP003,salvati2019transverse_F1,salvati2019transverse,126.0,0.1,25620,False,axial,NS,DS,6xxx,6082,4.0,False,False
+salvati2019transverse_FP002,salvati2019transverse_F1,salvati2019transverse,117.0,0.1,25620,False,axial,NS,DS,6xxx,6082,4.0,False,False
+salvati2019transverse_FP004,salvati2019transverse_F1,salvati2019transverse,117.0,0.1,35940,False,axial,NS,DS,6xxx,6082,4.0,False,False
+salvati2019transverse_FP001,salvati2019transverse_F1,salvati2019transverse,112.5,0.1,23880,False,axial,NS,DS,6xxx,6082,4.0,False,False
+salvati2019transverse_FP005,salvati2019transverse_F1,salvati2019transverse,108.0,0.1,95540,False,axial,NS,DS,6xxx,6082,4.0,False,False
+salvati2019transverse_FP006,salvati2019transverse_F1,salvati2019transverse,108.0,0.1,441300,False,axial,NS,DS,6xxx,6082,4.0,False,False
+salvati2019transverse_FP007,salvati2019transverse_F1,salvati2019transverse,72.0,0.1,2003000,True,axial,NS,DS,6xxx,6082,4.0,False,False
+sano2012improvement_FP015,sano2012improvement_F3,sano2012improvement,320.0,-1.0,16100,False,bending,AW,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP016,sano2012improvement_F3,sano2012improvement,300.0,-1.0,32920,False,bending,AW,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP026,sano2012improvement_F3,sano2012improvement,300.0,-1.0,42710,False,bending,AW,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP017,sano2012improvement_F3,sano2012improvement,280.0,-1.0,38770,False,bending,AW,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP018,sano2012improvement_F3,sano2012improvement,280.0,-1.0,126600,False,bending,AW,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP025,sano2012improvement_F3,sano2012improvement,260.0,-1.0,35400,False,bending,AW,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP027,sano2012improvement_F3,sano2012improvement,260.0,-1.0,139000,False,bending,AW,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP024,sano2012improvement_F3,sano2012improvement,240.0,-1.0,16720,False,bending,AW,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP019,sano2012improvement_F3,sano2012improvement,240.0,-1.0,203100,False,bending,AW,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP020,sano2012improvement_F3,sano2012improvement,240.0,-1.0,300200,False,bending,AW,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP021,sano2012improvement_F3,sano2012improvement,220.0,-1.0,719700,False,bending,AW,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP022,sano2012improvement_F3,sano2012improvement,200.0,-1.0,1498000,False,bending,AW,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP023,sano2012improvement_F3,sano2012improvement,180.0,-1.0,19670000,True,bending,AW,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP028,sano2012improvement_F4,sano2012improvement,320.0,-1.0,21060,False,bending,OT,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP029,sano2012improvement_F4,sano2012improvement,320.0,-1.0,25700,False,bending,OT,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP030,sano2012improvement_F4,sano2012improvement,300.0,-1.0,48290,False,bending,OT,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP031,sano2012improvement_F4,sano2012improvement,300.0,-1.0,50310,False,bending,OT,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP032,sano2012improvement_F4,sano2012improvement,280.0,-1.0,65770,False,bending,OT,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP033,sano2012improvement_F4,sano2012improvement,280.0,-1.0,85660,False,bending,OT,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP034,sano2012improvement_F4,sano2012improvement,260.0,-1.0,133400,False,bending,OT,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP035,sano2012improvement_F4,sano2012improvement,260.0,-1.0,566700,False,bending,OT,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP036,sano2012improvement_F4,sano2012improvement,240.0,-1.0,2247000,False,bending,OT,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP038,sano2012improvement_F4,sano2012improvement,240.0,-1.0,14710000,True,bending,OT,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP037,sano2012improvement_F4,sano2012improvement,220.0,-1.0,10840000,False,bending,OT,SS,6xxx,other 6xxx,3.0,False,False
+sano2012improvement_FP039,sano2012improvement_F4,sano2012improvement,200.0,-1.0,20110000,True,bending,OT,SS,6xxx,other 6xxx,3.0,False,False
+schubnell2023fatigue_FP007,schubnell2023fatigue_F1,schubnell2023fatigue,200.0,0.1,75900,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP001,schubnell2023fatigue_F1,schubnell2023fatigue,190.0,0.1,84800,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP002,schubnell2023fatigue_F1,schubnell2023fatigue,190.0,0.1,98300,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP005,schubnell2023fatigue_F1,schubnell2023fatigue,170.0,0.1,198200,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP003,schubnell2023fatigue_F1,schubnell2023fatigue,170.0,0.1,275100,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP009,schubnell2023fatigue_F1,schubnell2023fatigue,160.0,0.1,318300,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP004,schubnell2023fatigue_F1,schubnell2023fatigue,150.0,0.1,530100,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP008,schubnell2023fatigue_F1,schubnell2023fatigue,140.0,0.1,787900,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP006,schubnell2023fatigue_F1,schubnell2023fatigue,130.0,0.1,750500,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP012,schubnell2023fatigue_F2,schubnell2023fatigue,200.0,0.1,41600,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP010,schubnell2023fatigue_F2,schubnell2023fatigue,190.0,0.1,82800,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP015,schubnell2023fatigue_F2,schubnell2023fatigue,180.0,0.1,77500,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP013,schubnell2023fatigue_F2,schubnell2023fatigue,170.0,0.1,81000,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP016,schubnell2023fatigue_F2,schubnell2023fatigue,160.0,0.1,98000,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP017,schubnell2023fatigue_F2,schubnell2023fatigue,160.0,0.1,197000,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP011,schubnell2023fatigue_F2,schubnell2023fatigue,150.0,0.1,217800,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP018,schubnell2023fatigue_F2,schubnell2023fatigue,140.0,0.1,865000,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP014,schubnell2023fatigue_F2,schubnell2023fatigue,130.0,0.1,10000000,True,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP025,schubnell2023fatigue_F3,schubnell2023fatigue,200.0,0.1,84100,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP019,schubnell2023fatigue_F3,schubnell2023fatigue,190.0,0.1,118900,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP024,schubnell2023fatigue_F3,schubnell2023fatigue,180.0,0.1,128700,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP020,schubnell2023fatigue_F3,schubnell2023fatigue,170.0,0.1,242000,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP026,schubnell2023fatigue_F3,schubnell2023fatigue,160.0,0.1,339100,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP021,schubnell2023fatigue_F3,schubnell2023fatigue,150.0,0.1,754200,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP023,schubnell2023fatigue_F3,schubnell2023fatigue,140.0,0.1,873000,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP022,schubnell2023fatigue_F3,schubnell2023fatigue,130.0,0.1,1633700,False,axial,AW,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP035,schubnell2023fatigue_F4,schubnell2023fatigue,200.0,0.1,43300,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP027,schubnell2023fatigue_F4,schubnell2023fatigue,190.0,0.1,89600,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP031,schubnell2023fatigue_F4,schubnell2023fatigue,180.0,0.1,45500,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP028,schubnell2023fatigue_F4,schubnell2023fatigue,170.0,0.1,127300,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP032,schubnell2023fatigue_F4,schubnell2023fatigue,160.0,0.1,164000,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP029,schubnell2023fatigue_F4,schubnell2023fatigue,150.0,0.1,278100,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP033,schubnell2023fatigue_F4,schubnell2023fatigue,140.0,0.1,1952600,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP030,schubnell2023fatigue_F4,schubnell2023fatigue,130.0,0.1,1303700,False,axial,OT,SS,5xxx,5xxx,6.0,False,False
+schubnell2023fatigue_FP034,schubnell2023fatigue_F4,schubnell2023fatigue,110.0,0.1,10000000,True,axial,OT,SS,5xxx,5xxx,6.0,False,False
+su2022microstructural_FP024,su2022microstructural_F2,su2022microstructural,108.0,0.1,927864,False,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP023,su2022microstructural_F2,su2022microstructural,108.0,0.1,990713,False,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP025,su2022microstructural_F2,su2022microstructural,108.0,0.1,1113187,False,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP026,su2022microstructural_F2,su2022microstructural,99.9,0.1,2046294,False,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP027,su2022microstructural_F2,su2022microstructural,99.9,0.1,2093223,False,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP028,su2022microstructural_F2,su2022microstructural,99.9,0.1,2743537,False,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP029,su2022microstructural_F2,su2022microstructural,90.9,0.1,3092848,False,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP032,su2022microstructural_F2,su2022microstructural,90.9,0.1,3209371,False,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP030,su2022microstructural_F2,su2022microstructural,90.9,0.1,3728906,False,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP031,su2022microstructural_F2,su2022microstructural,90.9,0.1,3746294,False,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP034,su2022microstructural_F2,su2022microstructural,83.7,0.1,6403361,False,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP039,su2022microstructural_F2,su2022microstructural,83.7,0.1,6872931,False,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP040,su2022microstructural_F2,su2022microstructural,83.7,0.1,7100437,False,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP035,su2022microstructural_F2,su2022microstructural,83.7,0.1,7326918,False,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP033,su2022microstructural_F2,su2022microstructural,83.7,0.1,7423936,False,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP036,su2022microstructural_F2,su2022microstructural,83.7,0.1,10000000,True,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP037,su2022microstructural_F2,su2022microstructural,83.7,0.1,10000000,True,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP038,su2022microstructural_F2,su2022microstructural,83.7,0.1,10000000,True,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP041,su2022microstructural_F2,su2022microstructural,74.7,0.1,10000000,True,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP042,su2022microstructural_F2,su2022microstructural,74.7,0.1,10000000,True,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP043,su2022microstructural_F2,su2022microstructural,74.7,0.1,10000000,True,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP044,su2022microstructural_F2,su2022microstructural,74.7,0.1,10000000,True,axial,NS,DS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP046,su2022microstructural_F3,su2022microstructural,101.7,0.1,298603,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP047,su2022microstructural_F3,su2022microstructural,101.7,0.1,337591,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP045,su2022microstructural_F3,su2022microstructural,101.7,0.1,376529,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP049,su2022microstructural_F3,su2022microstructural,93.60000000000001,0.1,572673,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP050,su2022microstructural_F3,su2022microstructural,93.60000000000001,0.1,593842,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP048,su2022microstructural_F3,su2022microstructural,93.60000000000001,0.1,700252,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP051,su2022microstructural_F3,su2022microstructural,86.4,0.1,877125,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP052,su2022microstructural_F3,su2022microstructural,86.4,0.1,1023526,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP053,su2022microstructural_F3,su2022microstructural,86.4,0.1,1172135,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP056,su2022microstructural_F3,su2022microstructural,78.3,0.1,1048573,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP054,su2022microstructural_F3,su2022microstructural,78.3,0.1,1511126,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP055,su2022microstructural_F3,su2022microstructural,78.3,0.1,1773817,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP063,su2022microstructural_F3,su2022microstructural,70.2,0.1,2287163,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP058,su2022microstructural_F3,su2022microstructural,70.2,0.1,2483269,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP060,su2022microstructural_F3,su2022microstructural,70.2,0.1,2541702,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP057,su2022microstructural_F3,su2022microstructural,70.2,0.1,2997816,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP061,su2022microstructural_F3,su2022microstructural,70.2,0.1,3042824,False,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP059,su2022microstructural_F3,su2022microstructural,70.2,0.1,10000000,True,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP062,su2022microstructural_F3,su2022microstructural,70.2,0.1,10000000,True,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP064,su2022microstructural_F3,su2022microstructural,63.0,0.1,10000000,True,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP065,su2022microstructural_F3,su2022microstructural,63.0,0.1,10000000,True,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+su2022microstructural_FP066,su2022microstructural_F3,su2022microstructural,63.0,0.1,10000000,True,axial,NS,SS,6xxx,other 6xxx,10.0,False,False
+tinguery2023friction_FP001,tinguery2023friction_F1,tinguery2023friction,130.5,0.1,256700,False,axial,NS,BT,6xxx,other 6xxx,8.0,False,False
+tinguery2023friction_FP002,tinguery2023friction_F1,tinguery2023friction,126.0,0.1,395200,False,axial,NS,BT,6xxx,other 6xxx,8.0,False,False
+tinguery2023friction_FP011,tinguery2023friction_F1,tinguery2023friction,126.0,0.1,729900,False,axial,NS,BT,6xxx,other 6xxx,8.0,False,False
+tinguery2023friction_FP005,tinguery2023friction_F1,tinguery2023friction,121.5,0.1,774900,False,axial,NS,BT,6xxx,other 6xxx,8.0,False,False
+tinguery2023friction_FP009,tinguery2023friction_F1,tinguery2023friction,117.0,0.1,356000,False,axial,NS,BT,6xxx,other 6xxx,8.0,False,False
+tinguery2023friction_FP010,tinguery2023friction_F1,tinguery2023friction,117.0,0.1,1065000,False,axial,NS,BT,6xxx,other 6xxx,8.0,False,False
+tinguery2023friction_FP008,tinguery2023friction_F1,tinguery2023friction,112.5,0.1,1941000,False,axial,NS,BT,6xxx,other 6xxx,8.0,False,False
+tinguery2023friction_FP004,tinguery2023friction_F1,tinguery2023friction,108.0,0.1,717500,False,axial,NS,BT,6xxx,other 6xxx,8.0,False,False
+tinguery2023friction_FP007,tinguery2023friction_F1,tinguery2023friction,108.0,0.1,1489000,False,axial,NS,BT,6xxx,other 6xxx,8.0,False,False
+tinguery2023friction_FP003,tinguery2023friction_F1,tinguery2023friction,103.5,0.1,408500,False,axial,NS,BT,6xxx,other 6xxx,8.0,False,False
+tinguery2023friction_FP006,tinguery2023friction_F1,tinguery2023friction,103.5,0.1,932000,False,axial,NS,BT,6xxx,other 6xxx,8.0,False,False
+tinguery2023friction_FP013,tinguery2023friction_F1,tinguery2023friction,99.0,0.1,30880000,True,axial,NS,BT,6xxx,other 6xxx,8.0,False,False
+tinguery2023friction_FP012,tinguery2023friction_F1,tinguery2023friction,90.0,0.1,9988000,True,axial,NS,BT,6xxx,other 6xxx,8.0,False,False
+uematsu2009fatigue_FP010,uematsu2009fatigue_F2,uematsu2009fatigue,450.0,-1.0,20830,False,axial,MP,SS,5xxx,5xxx,5.0,False,False
+uematsu2009fatigue_FP011,uematsu2009fatigue_F2,uematsu2009fatigue,400.0,-1.0,52660,False,axial,MP,SS,5xxx,5xxx,5.0,False,False
+uematsu2009fatigue_FP012,uematsu2009fatigue_F2,uematsu2009fatigue,358.0,-1.0,102400,False,axial,MP,SS,5xxx,5xxx,5.0,False,False
+uematsu2009fatigue_FP013,uematsu2009fatigue_F2,uematsu2009fatigue,320.0,-1.0,3307000,False,axial,MP,SS,5xxx,5xxx,5.0,False,False
+uematsu2009fatigue_FP014,uematsu2009fatigue_F2,uematsu2009fatigue,280.0,-1.0,12010000,True,axial,MP,SS,5xxx,5xxx,5.0,False,False
+uematsu2009fatigue_FP020,uematsu2009fatigue_F4,uematsu2009fatigue,239.0,-1.0,5336,False,axial,MP,SS,6xxx,other 6xxx,5.0,False,False
+uematsu2009fatigue_FP021,uematsu2009fatigue_F4,uematsu2009fatigue,219.6,-1.0,146900,False,axial,MP,SS,6xxx,other 6xxx,5.0,False,False
+uematsu2009fatigue_FP022,uematsu2009fatigue_F4,uematsu2009fatigue,208.8,-1.0,236800,False,axial,MP,SS,6xxx,other 6xxx,5.0,False,False
+uematsu2009fatigue_FP023,uematsu2009fatigue_F4,uematsu2009fatigue,199.0,-1.0,1014000,False,axial,MP,SS,6xxx,other 6xxx,5.0,False,False
+uematsu2009fatigue_FP024,uematsu2009fatigue_F4,uematsu2009fatigue,181.24,-1.0,6006000,False,axial,MP,SS,6xxx,other 6xxx,5.0,False,False
+uematsu2009fatigue_FP025,uematsu2009fatigue_F4,uematsu2009fatigue,155.74,-1.0,10260000,True,axial,MP,SS,6xxx,other 6xxx,5.0,False,False
+zhou2005fatigue_FP001,zhou2005fatigue_F1,zhou2005fatigue,110.0,0.1,516700,False,axial,NS,SS,5xxx,5xxx,10.0,False,False
+zhou2005fatigue_FP002,zhou2005fatigue_F1,zhou2005fatigue,100.1,0.1,802400,False,axial,NS,SS,5xxx,5xxx,10.0,False,False
+zhou2005fatigue_FP007,zhou2005fatigue_F1,zhou2005fatigue,94.99,0.1,499900,False,axial,NS,SS,5xxx,5xxx,10.0,False,False
+zhou2005fatigue_FP009,zhou2005fatigue_F1,zhou2005fatigue,90.07,0.1,1148000,False,axial,NS,SS,5xxx,5xxx,10.0,False,False
+zhou2005fatigue_FP003,zhou2005fatigue_F1,zhou2005fatigue,84.96,0.1,1201000,False,axial,NS,SS,5xxx,5xxx,10.0,False,False
+zhou2005fatigue_FP005,zhou2005fatigue_F1,zhou2005fatigue,80.08,0.1,2497000,False,axial,NS,SS,5xxx,5xxx,10.0,False,False
+zhou2005fatigue_FP004,zhou2005fatigue_F1,zhou2005fatigue,74.92,0.1,2101000,False,axial,NS,SS,5xxx,5xxx,10.0,False,False
+zhou2005fatigue_FP008,zhou2005fatigue_F1,zhou2005fatigue,69.97,0.1,2860000,False,axial,NS,SS,5xxx,5xxx,10.0,False,False
+zhou2005fatigue_FP006,zhou2005fatigue_F1,zhou2005fatigue,64.86,0.1,4982000,False,axial,NS,SS,5xxx,5xxx,10.0,False,False
+zhou2005fatigue_FP010,zhou2005fatigue_F1,zhou2005fatigue,59.95,0.1,5454000,True,axial,NS,SS,5xxx,5xxx,10.0,False,False
+zhou2006effectc_FP001,zhou2006effectc_F1,zhou2006effectc,109.9,0.1,316900,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+zhou2006effectc_FP002,zhou2006effectc_F1,zhou2006effectc,100.0,0.1,366200,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+zhou2006effectc_FP006,zhou2006effectc_F1,zhou2006effectc,94.98,0.1,808600,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+zhou2006effectc_FP003,zhou2006effectc_F1,zhou2006effectc,92.14,0.1,422900,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+zhou2006effectc_FP005,zhou2006effectc_F1,zhou2006effectc,89.84,0.1,808500,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+zhou2006effectc_FP008,zhou2006effectc_F1,zhou2006effectc,87.15,0.1,2256000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+zhou2006effectc_FP004,zhou2006effectc_F1,zhou2006effectc,84.97,0.1,489200,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+zhou2006effectc_FP007,zhou2006effectc_F1,zhou2006effectc,82.08,0.1,862000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+zhou2006effectc_FP009,zhou2006effectc_F1,zhou2006effectc,74.99,0.1,2777000,False,axial,FR,SS,5xxx,5xxx,8.0,False,False
+zhou2006effectc_FP010,zhou2006effectc_F1,zhou2006effectc,69.97,0.1,4227000,True,axial,FR,SS,5xxx,5xxx,8.0,False,False

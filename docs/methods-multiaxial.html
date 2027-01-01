@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multiaxial · Methods · FATLAS</title>
+  <meta name="description" content="Multiaxial fatigue assessment of welded joints in FATLAS: stress history, criteria and the recommended model for non-proportional loading.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/methods-multiaxial.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="Multiaxial · Methods · FATLAS">
+  <meta property="og:description" content="Multiaxial fatigue assessment of welded joints in FATLAS: stress history, criteria and the recommended model for non-proportional loading.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/methods-multiaxial.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e23">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a href="multiaxial.html">Multiaxial</a>
+    <a href="variable-amplitude.html">Variable amplitude</a>
+    <a href="local-stress.html">Local stress</a>
+    <a href="ml.html">Machine learning</a>
+    <a class="active" href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+<main id="content">
+
+<div class="wrap doc" style="padding-top:24px">
+  <div class="subnav"><a href="methods.html">Overview</a><a href="methods-ec3.html">Eurocode 3</a><a href="methods-iiw.html">IIW</a><a href="methods-astm.html">ASTM E739</a><a href="methods-bayes.html">Bayesian, censored</a><a href="methods-am.html">Yıldırım AM framework</a><a href="methods-crack.html">Crack growth</a><a href="methods-local.html">Local stress (FE)</a><a href="methods-multiaxial.html" class="on">Multiaxial</a></div>
+  <h1>Multiaxial assessment of welded joints</h1>
+  <p>The <a href="multiaxial.html">multiaxial page</a> evaluates welded joints under a primary load (bending or
+    tension, normal stress σ<sub>x</sub> across the weld) combined with a secondary load (torsion or shear,
+    τ<sub>xy</sub> along the weld; transverse tension σ<sub>y</sub> for the Takahashi series). The criteria and
+    the evaluation follow M.M. Pedersen, <i>Multiaxial fatigue assessment of welded joints using the notch stress
+    approach</i>, Int J Fatigue 83 (2016) 269–279, and the FATLAB post-processor by the same author. The code is an
+    independent implementation in <code>assets/multiaxial.js</code>.</p>
+  <h2>Stress history</h2>
+  <p>Loading is constant amplitude and sinusoidal, s<sub>1</sub>(t) = m<sub>1</sub> + a<sub>1</sub> sin ωt and
+    s<sub>2</sub>(t) = m<sub>2</sub> + a<sub>2</sub> sin(ωt − δ), with means from the load ratios R. The local
+    stress tensor is the sum of the unit-load tensors times these histories:</p>
+  <div class="eq">σ(t) = M + A sin ωt + B cos ωt</div>
+  <p>Every stress component, and the normal and shear stress on any plane, is then an ellipse in time, so ranges,
+    maxima and the longest chord of the shear stress path follow in closed form.</p>
+  <ul>
+    <li><b>Notch stress</b> (r<sub>ref</sub> = 1 mm): full 3D notch stress tensor per unit nominal load from FE
+      analysis of each specimen, Pedersen (2016) Table A.4. The tensor is rotated about the weld axis so that the
+      notch surface is free of τ<sub>xz</sub> (about 13°, matching the inclined notch system in the paper).
+      Reference curves FAT225/3 (normal) and FAT160/5 (shear).</li>
+    <li><b>Hot-spot stress</b>: hot-spot factors per unit nominal load from 0.4t/1.0t extrapolation in the
+      specimen sheet. Default curves FAT90/3 and FAT100/5.</li>
+    <li><b>Nominal stress</b>: the reported nominal ranges. Default curves FAT71/3 and FAT100/5; the right values
+      depend on the detail, so edit them.</li>
+  </ul>
+  <p>Dahle et al. transverse butt welds carry a misalignment factor k<sub>m</sub> = 1.10 on the normal stress.
+    Phase shifts are taken from the data sheet where given (Takahashi), from the source for Bäckström (90°), and
+    otherwise assumed to be 90° for non-proportional tests.</p>
+  <h2>Criteria</h2>
+  <table>
+    <tr><th>Criterion</th><th>Equivalent stress range</th></tr>
+    <tr><td>Principal stress</td><td>range of the signed, numerically largest principal stress over the cycle</td></tr>
+    <tr><td>von Mises</td><td>√(Δσ<sub>x</sub>² + Δσ<sub>y</sub>² − Δσ<sub>x</sub>Δσ<sub>y</sub> + 3Δτ<sub>xy</sub>²) from the component ranges</td></tr>
+    <tr><td>EN 1993-1-9:2025</td><td>(Δσ/Δσ<sub>R</sub>)<sup>m<sub>σ</sub></sup> + (Δτ/Δτ<sub>R</sub>)<sup>m<sub>τ</sub></sup> summed as damage, i.e. Δσ<sub>eq</sub> = (Δσ<sup>3</sup> + kΔτ<sup>5</sup>)<sup>1/3</sup></td></tr>
+    <tr><td>IIW Gough-Pollard</td><td>Δσ<sub>eq</sub> = √(Δσ² + kΔτ²)/√CV, k = (Δσ<sub>R</sub>/Δτ<sub>R</sub>)², CV = 1 proportional, 0.5 non-proportional</td></tr>
+    <tr><td>Sonsino EESH</td><td>Δσ<sub>eq</sub>(0°) = √(Δσ<sub>x</sub>² + Δσ<sub>y</sub>² − Δσ<sub>x</sub>Δσ<sub>y</sub> + f<sub>s</sub>²·3Δτ²), scaled by F(δ)/F(0°)·√(S<sup>z</sup>), F the mean shear amplitude over planes normal to the surface, S = (1+K<sub>t,σ</sub>)/(1+K<sub>t,τ</sub>), z = 1 − ((δ−90°)/90°)². f<sub>s</sub> = √(Δσ<sub>R</sub>² + Δσ<sub>Ry</sub>² − Δσ<sub>R</sub>Δσ<sub>Ry</sub>)/(√3 Δτ<sub>R</sub>), Δσ<sub>Ry</sub> = μΔσ<sub>R</sub> (Sonsino 1995). Not used for transverse tension.</td></tr>
+    <tr><td>Carpinteri-Spagnoli</td><td>on the plane normal to σ<sub>1</sub> at its maximum: √((Δσ<sub>n</sub> + Δσ<sub>R</sub>σ<sub>n,m</sub>/R<sub>m</sub>)² + kΔτ²), R<sub>m</sub> = 520 MPa</td></tr>
+    <tr><td>Findley</td><td>max over planes of (Δτ + 2kσ<sub>n,max</sub>) / (½(k + √(1+k²))), k = 0.3 (Bruun &amp; Härkegård form)</td></tr>
+    <tr><td>Susmel MWCM</td><td>on the plane of largest shear range: ρ = Δσ<sub>n</sub>/Δτ, slope m = (m<sub>σ</sub>−m<sub>τ</sub>)ρ + m<sub>τ</sub> ≥ m<sub>σ</sub>, strength Δτ<sub>R</sub> + (Δσ<sub>R</sub>/2 − Δτ<sub>R</sub>)ρ</td></tr>
+    <tr><td>DNV</td><td>γ√(Δσ<sub>⊥</sub>² + 0.81Δτ²), γ = 1.1 for non-proportional loading</td></tr>
+    <tr><td>ASME</td><td>√(Δσ² + 3Δτ²)/F(δ), F(δ) = [(1 + √(1 − 12Δσ²Δτ² sin²δ/(Δσ² + 3Δτ²)²))/2]<sup>½</sup>; F = 1/√2 when the phase is not fixed (different frequencies)</td></tr>
+    <tr><td>FKM</td><td>interaction with N-dependent resistances, solved for N: ½(a + b) + √(¼(a − b)² + c²) ≤ 1 for proportional and a + b + c ≤ 1 for non-proportional loading, a = Δσ<sub>⊥</sub>/Δσ<sub>R</sub>(N), b = Δσ<sub>∥</sub>/Δσ<sub>R</sub>(N), c = Δτ/Δτ<sub>R</sub>(N)</td></tr>
+    <tr><td>IIW, recalibrated CV</td><td>IIW Gough-Pollard with CV = 0.591, fitted by Winther et al. (2026, Weld World 70:1949) to 801 tests from 22 studies</td></tr>
+    <tr><td>ASME, recalibrated</td><td>√(Δσ² + 3Δτ²) × 1.310 for non-proportional loading (same source)</td></tr>
+    <tr><td>Winther k<sub>NP</sub></td><td>N = k<sub>NP</sub> N<sub>prop</sub> with N<sub>prop</sub> from IIW (CV = 1); k<sub>NP</sub> = 0.257 for frequency shift, 9.92·10⁻⁵(δ − 90°)² + 0.20 for phase shift (Winther et al. 2026, Int J Fatigue 209, Eq. 18)</td></tr>
+  </table>
+  <p>The design-code forms follow their summary in the two Winther et al. (2026) papers, which also give the
+    background in the codes (IIW 2024, DNV-RP-C203, ASME VIII-2 Annex 5-F, FKM, BS 7608). Here they are evaluated with the
+    curves of the selected stress system, not with each code's own design curve, so that all criteria are compared on
+    the same basis. With different load frequencies the stress path is not one ellipse; the critical plane and
+    principal stress criteria are then not evaluated, while the code methods, which only use component ranges, are.</p>
+  <h2>Winther et al. (2026) tests</h2>
+  <p>125 constant-amplitude tests on MAG-welded E355 tube-to-tube butt joints (2.9 mm wall) under tension, torsion,
+    proportional and non-proportional tension-torsion at R = −1 with Δσ = Δτ: 45 tests with frequency ratios 2, 1.25, 0.8
+    and 0.5, and 43 with phase shifts of 10°, 45°, 90° and 180° applied to either component. Lives are at 5 % stiffness
+    drop, counted in normal stress cycles for combined loading as in the paper. Two misprints in Table A.8 were corrected
+    from the force and torque columns (W203: Δτ 297 MPa, not 195; the second W000: Δσ 275 MPa, not 300). The default
+    curves for this data set are the paper's mean curves of its own pure tension (150.1 MPa, m = 3.06) and pure torsion
+    (160.5 MPa, m = 4.96) tests, so p = 1 means a prediction on the mean.</p>
+  <h2 id="nonwelded">Non-welded data: COST CA23109, FatLim, Chen et al. (2024) and Karolczuk &amp; Kurek (2025)</h2>
+  <p>Four data sets of plain and notched non-welded specimens are assessed series by series. Each series (material and
+    specimen) uses its own reference curves: mean curves fitted to its fully reversed axial-only and torsion-only
+    failures (COST CA23109, finite life), or its uniaxial fatigue limits at the limit life of the series with m = 10
+    (FatLim, J. Papuga, <a href="https://www.pragtic.com/">www.pragtic.com</a>, and the fatigue-limit series of COST CA23109),
+    so p is the fatigue limit over the equivalent stress. FatLim test groups that are also in the COST CA23109 workbooks (Hei,
+    HRZ, FLB, TAK, BKL) are taken from COST CA23109 only. Some FatLim groups add a second normal stress σ<sub>22</sub> from
+    internal pressure (tubes) with its own mean and phase; it enters the full stress tensor, so the principal stress,
+    von Mises, FKM, Findley, MWCM and Carpinteri-Spagnoli criteria use it, while the code formulas written for σ and τ
+    only (EN 1993-1-9:2025, IIW, DNV, ASME, k<sub>NP</sub>) are not applied to those load cases.</p>
+  <p>The stress-controlled tests of Chen, Bai, Zhou &amp; Yang (2024, Materials Cloud, doi
+    <a href="https://doi.org/10.24435/materialscloud:wt-98">10.24435/materialscloud:wt-98</a>, CC BY 4.0) are stored as a
+    sampled load path per test. FATLAS takes the mean and half range of σ and τ and the phase of their first harmonics;
+    two paths that are not sinusoidal are marked. Reference curves are fitted per material as for COST CA23109. 2024-T3,
+    2198-T8, 7075-T651 and the 5 % Cr work roll steel have both reference series; 30CrMnSiA, LY12CZ and SM45C do not and
+    are listed only. The 910 strain-controlled tests of the same data set (34 metals) are in
+    <code>data/processed/mx_strain.csv</code> with strain amplitudes, means, phase and frequency ratio; their fully
+    reversed axial tests are also in the ε-N table.</p>
+  <p>Karolczuk &amp; Kurek (2025, Mendeley Data doi <a href="https://doi.org/10.17632/sfkgmjnf37.1">10.17632/sfkgmjnf37.1</a>,
+    CC BY 4.0) tested 313 as-built LPBF 18Ni300 maraging steel tubes under 22 axial-torsional paths, many with static
+    axial or shear mean stress. The reference curves are the fully reversed axial and torsion series of the same data
+    set; tests without a crack are run-outs.</p>
+  <p><b>Bayesian model of the prediction error.</b> With many series of a few tests each, a pooled scatter of p mixes
+    two things: how far a criterion is off for a given material (between series) and the test scatter (within series).
+    For each criterion the page fits ln p<sub>ij</sub> = μ + β·NP<sub>ij</sub> + u<sub>j</sub> + ε<sub>ij</sub>, with
+    u<sub>j</sub> ~ N(0, τ²) for series j, ε ~ N(0, σ²) and NP = 1 for non-proportional loading, by Gibbs sampling
+    (priors μ, β ~ N(0, 10²), τ², σ² ~ inverse gamma(1, 0.01)). Run-outs enter as right-censored values. Only the
+    multiaxial tests are used, since the uniaxial reference tests have p close to 1 by construction. exp(β) is the
+    change in p from proportional to non-proportional loading, and the predictive probability of p &lt; 1 for a test
+    of a new series includes τ.</p>
+  <p>Results with the full data sets: for FatLim (135 multiaxial load cases, 30 series) Findley has the smallest
+    scatter (√(τ² + σ²) = 0.14 in ln p, median p 1.07 proportional and 1.04 non-proportional, exp(β) = 0.97 [0.93, 1.02]),
+    followed by Carpinteri-Spagnoli (0.17, exp(β) = 0.99). For COST CA23109 (173 multiaxial tests, 12 series) Susmel MWCM
+    and IIW have the smallest scatter (0.27 to 0.28) and Carpinteri-Spagnoli is the most consistent between proportional
+    and non-proportional tests (exp(β) = 0.95 [0.90, 1.01]); for the stress-based criteria (principal
+    stress, von Mises, Carpinteri-Spagnoli, Findley, ASME) the between-series term τ is larger than the test scatter
+    there. For Chen et al. (77 multiaxial tests, 4 materials) von Mises (0.11, exp(β) = 1.00
+    [0.93, 1.07]) and Findley (0.12, exp(β) = 0.96 [0.89, 1.03]) have the smallest scatter and no credible phase effect (the recalibrated ASME form also reaches 0.11, but with
+    exp(β) = 1.31).
+    For the 18Ni300 tubes (187 multiaxial tests, one series) most criteria have a total scatter of about 0.25; Findley
+    (exp(β) = 1.00 [0.94, 1.06]) and MWCM (0.98 [0.91, 1.04]) show no phase effect, with median p 1.19 and 1.05.
+    The welded-joint codes (IIW, ASME, FKM) give exp(β) of 1.2 to 1.5 on all four data
+    sets: their non-proportional reductions are calibrated on welds and are too strong for these ductile plain
+    specimens. The Findley constant k is the page default (0.3) for every series.</p>
+  <h2 id="np-model">Which model for non-proportional loading</h2>
+  <p>Over both data sets the ASME phase-corrected von Mises stress is the most consistent method that was not fitted
+    to the data: median p 1.57 for proportional and 1.60 for non-proportional tests of the Pedersen collection (notch
+    stress), and 1.23 for proportional, 0.88 to 1.23 for the phase groups and 1.16 for frequency-shifted tests of
+    Winther et al. (2026). Its phase factor is the closed form of the path-dependent maximum range of Wei and Dong (Eng
+    Fract Mech 77 (2010) 3011) for sinusoidal loading, so it describes the rotation of the stress path instead of a fixed
+    penalty: it is 1 at 0° and 180° and smallest at 90°, as measured. IIW with CV = 0.5 is safer on average but too
+    conservative away from 90°; the critical plane criteria tested here lose conservatism at 90°. The page therefore
+    recommends the ASME equivalent stress combined with the Bayesian model of the
+    Yıldırım framework (the yield strength correction gives α = 0 on these data and is not applied), which gives the median curve and the predictive band of the equivalent stress. This is a
+    recommendation from the comparison, not a new criterion.</p>
+  <p>Critical planes are searched over θ = 0–175° and inclination φ = 0–90° in 5° steps, and the shear range on a
+    plane is the longest chord of the shear stress path. Each criterion gives a predicted life N<sub>pred</sub>;
+    the plotted Δσ<sub>eq</sub> is the normal stress range with the same life on the normal stress curve, and the
+    prediction ratio is p = (N<sub>exp</sub>/N<sub>pred</sub>)<sup>1/m</sup> with m of the curve the criterion is evaluated on (m<sub>σ</sub>; m<sub>τ</sub> for pure shear; the modified slope for MWCM). p &lt; 1 is non-conservative.
+    P<sub>NC</sub> is the probability of p &lt; 1 from a lognormal fit; Pedersen used a 3-parameter Weibull fit.</p>
+  <p>Checked against the paper in the notch system: the medians of p for principal stress (1.51 / 1.13 for
+    proportional / non-proportional), von Mises (1.43 / 1.26), EN 1993-1-9:2025 (1.53 / 1.27), IIW (1.45 / 1.75),
+    Findley (1.71 / 1.39) and MWCM (1.53 / 1.13) agree with Fig. 10 of Pedersen (2016) within about 0.1, and the uniaxial reference tests match exactly in count (99 normal, 63 shear) and closely in median p (1.74 and 1.57 against 1.7 and 1.6).
+    EESH comes out less conservative here (1.33 / 1.46 against 1.7 / 1.8), most likely from the definition of
+    f<sub>s</sub>, which the paper prints in a form that is not dimensionless. Nine non-proportional tests of Archer
+    (1987), series 5 to 8, ran the shear at half the bending frequency (f<sub>σ</sub> : f<sub>τ</sub> = 2 : 1, as
+    reported by Winther et al., Int J Fatigue 209 (2026)); they are assessed as frequency-shifted tests, so the
+    critical plane criteria and EESH leave them out.</p>
+
+  <footer>FATLAS · Halid Can Yıldırım</footer>
+</main>
+</div>
+<script src="assets/site.js?v=e23"></script>
+</body>
+</html>

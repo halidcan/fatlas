@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contribute data · FATLAS</title>
+  <meta name="description" content="Contribute fatigue test data to FATLAS: what to send, the minimum information, a spreadsheet template and the checks applied.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/contribute.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="Contribute data · FATLAS">
+  <meta property="og:description" content="Contribute fatigue test data to FATLAS: what to send, the minimum information, a spreadsheet template and the checks applied.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/contribute.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e23">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a href="multiaxial.html">Multiaxial</a>
+    <a href="variable-amplitude.html">Variable amplitude</a>
+    <a href="local-stress.html">Local stress</a>
+    <a href="ml.html">Machine learning</a>
+    <a href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a class="active" href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+<main id="content">
+
+<div class="wrap doc" style="padding-top:24px">
+  <h1>Contribute data</h1>
+  <p>FATLAS grows with the test data of the community. Published series that are not yet in the database, data from
+    theses and project reports, and new tests are all welcome. Contributed series are checked, credited to their
+    source and released with the next version of FATLAS.</p>
+
+  <h2>What to send</h2>
+  <p>Fill in the <a href="database/fatlas_submission_template.xlsx">submission template (Excel)</a>. It has three sheets:</p>
+  <ul>
+    <li><b>Series</b>: one row per test series, with the reference, material, yield and tensile strength, process,
+      post-treatment, welded detail, stress definition (nominal, hot-spot or notch), specimen, loading and environment.</li>
+    <li><b>Tests</b>: one row per specimen, with R, the stress range or amplitude (or strain amplitude), cycles and the
+      run-out flag (1 when the test was stopped without failure). Failure location is welcome where known.</li>
+    <li><b>Field guide</b>: what each field means and which are required.</li>
+  </ul>
+  <p>A CSV with the same columns, or the original spreadsheet of a paper, is also fine. Please keep run-outs: they
+    are used as censored data and change the fitted curves.</p>
+
+  <h2>Minimum information</h2>
+  <table class="res">
+    <thead><tr><th>Field</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td>Stress or strain, cycles, run-out flag</td><td>The test result itself; run-outs are needed for unbiased curves</td></tr>
+      <tr><td>R ratio</td><td>Mean stress correction and comparison between series</td></tr>
+      <tr><td>Material and yield strength</td><td>Grade-dependent classes and the yield strength correction</td></tr>
+      <tr><td>Process, condition and detail</td><td>Matching tests to IIW FAT classes and EN 1993-1-9 detail categories</td></tr>
+      <tr><td>Stress definition and thickness</td><td>Nominal, hot-spot or notch stress; thickness correction</td></tr>
+      <tr><td>Reference</td><td>Each point keeps a link to its source</td></tr>
+    </tbody>
+  </table>
+
+  <h2>How to send it</h2>
+  <ul>
+    <li>By e-mail to Halid Can Yıldırım, halid.yildirim [at] cae.au.dk, with the filled template attached.</li>
+    <li>Or open an issue in the <a href="https://github.com/halidcan/fatlas/issues">GitHub repository</a> and attach the file.</li>
+  </ul>
+
+  <h2>What happens next</h2>
+  <ol>
+    <li>The series is checked for units, R ratio, run-out flags and outliers, and compared with the database to
+      remove tests that are already included from another source.</li>
+    <li>It is added through the build scripts in the repository, so the processing is reproducible.</li>
+    <li>It appears in the next release, listed in the <a href="https://github.com/halidcan/fatlas/blob/main/CHANGELOG.md">changelog</a>,
+      with its own entry and data quality card on the <a href="sources.html">Sources</a> page.</li>
+  </ol>
+
+  <h2>Credit and licence</h2>
+  <p>Each test keeps the citation of its source, and users of FATLAS are asked to cite the original sources together
+    with FATLAS. Contributors of unpublished data are named as the source of their series. By sending data you confirm
+    that you may share them; unless agreed otherwise they are released under
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, like the rest of FATLAS.</p>
+  <footer>FATLAS · Halid Can Yıldırım</footer>
+</main>
+</div>
+<script src="assets/site.js?v=e23"></script>
+</body>
+</html>

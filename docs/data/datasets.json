@@ -1,0 +1,100 @@
+{
+  "HCY-welded": {
+    "name": "Welded high-strength steel joints (AW, TIG, HFMI)",
+    "owner": "H.C. Yildirim (compiled from literature)",
+    "licence": "CC BY 4.0"
+  },
+  "HCY-TiAM": {
+    "name": "Additively manufactured Ti-6Al-4V S-N series",
+    "owner": "Johnsen, Petersen, Pedersen & Y\u0131ld\u0131r\u0131m, Welding in the World 68(2) (2024) 361-409 (compiled from literature)",
+    "doi": "10.1007/s40194-023-01604-5",
+    "licence": "CC BY 4.0"
+  },
+  "HCY-mooring": {
+    "name": "Mooring chain S-N data (corroded and new)",
+    "owner": "H.C. Yildirim (compiled from literature)",
+    "licence": "CC BY 4.0"
+  },
+  "FatigueData-AM2022": {
+    "name": "Fatigue database of additively manufactured alloys",
+    "owner": "Zhang et al., Scientific Data 10, 249 (2023)",
+    "doi": "10.6084/m9.figshare.22337629",
+    "licence": "used with attribution (Scientific Data article CC BY 4.0; please cite the original)"
+  },
+  "FatigueData-CMA2022": {
+    "name": "Fatigue database of complex metallic alloys",
+    "owner": "Zhang et al., Scientific Data 10, 447 (2023)",
+    "doi": "10.6084/m9.figshare.23007362",
+    "licence": "used with attribution (Scientific Data article CC BY 4.0, scripts MIT; please cite the original)"
+  },
+  "HCY-multiaxial-welded": {
+    "name": "Welded steel joints under combined normal and shear loading",
+    "owner": "H.C. Yildirim (compiled from literature, following Pedersen, Int J Fatigue 83 (2016) 269)",
+    "licence": "CC BY 4.0"
+  },
+  "Winther2026": {
+    "name": "Tube-to-tube butt welds under frequency- and phase-shifted tension-torsion",
+    "owner": "Winther, Larsen, Jensen, Andreasen & Schj\u00f8dt-Thomsen, Int J Fatigue 209 (2026) 109580",
+    "doi": "10.1016/j.ijfatigue.2026.109580",
+    "licence": "CC BY 4.0 (open access article, Table A.8)"
+  },
+  "COST-CA23109": {
+    "name": "Multiaxial fatigue of non-welded metals: benchmark data for multiaxial criteria (12 materials)",
+    "owner": "Morettini, Chiocca & Janssens, COST Action CA23109 (FABER) WG4.3, Zenodo (2026)",
+    "doi": "10.5281/zenodo.23083493",
+    "licence": "CC BY 4.0"
+  },
+  "FatLim": {
+    "name": "Multiaxial fatigue limits of metals (FatLim, 35 test groups after overlaps with COST CA23109)",
+    "owner": "J. Papuga, FatLim database, www.pragtic.com",
+    "licence": "cited as requested by the data owner (www.pragtic.com)"
+  },
+  "Kowalski2026-FSW": {
+    "name": "Friction stir welded aluminium butt joints (5xxx and 6xxx, 22 studies)",
+    "owner": "M. Kowalski, S-N data of friction stir welded aluminium butt joints compiled from the literature, Zenodo (2026)",
+    "doi": "10.5281/zenodo.25045133",
+    "licence": "CC BY 4.0"
+  },
+  "Deul2025-VA": {
+    "name": "Variable amplitude fatigue tests of steel welded joints with their load spectra (24 series)",
+    "owner": "Deul, Slange, den Besten & Maljaars, Zenodo (2025); compiled from the original publications",
+    "doi": "10.5281/zenodo.17183982",
+    "licence": "CC BY 4.0"
+  },
+  "Seitl2025-S460": {
+    "name": "S460NL cruciform welded joints and base metal, R = 0.1",
+    "owner": "Al Khazali, Malikova, Lesiuk & Seitl, Zenodo (2025)",
+    "doi": "10.5281/zenodo.17054222",
+    "licence": "CC BY 4.0"
+  },
+  "Chen2024": {
+    "name": "Tension-torsion fatigue of 40 metals, stress- and strain-controlled (deep learning data set)",
+    "owner": "Chen, Bai, Zhou & Yang, Materials Cloud Archive (2024), compiled from the literature",
+    "doi": "10.24435/materialscloud:wt-98",
+    "licence": "CC BY 4.0"
+  },
+  "Deng2025-welded": {
+    "name": "Welded joints of steels, aluminium, titanium and other alloys extracted from 1,666 publications (S-N and \u03b5-N)",
+    "owner": "Deng et al., A dataset of fatigue properties for welded joints, Scientific Data (2025), doi 10.1038/s41597-025-06067-5; figshare 29254265",
+    "doi": "10.1038/s41597-025-06067-5",
+    "licence": "CC BY-NC-ND 4.0 (licence of the article; the figshare record states none). Non-commercial use only; please cite the original. Values were extracted automatically by the authors and normalised here (material class, joint, treatment); cross-check against the source paper before use"
+  },
+  "Ono2021-gusset": {
+    "name": "As-welded steel longitudinal gusset (attachment) joints: plate and beam tests with weld length, width and thickness",
+    "owner": "Ono, Baptista, Kinoshita, Y\u0131ld\u0131r\u0131m & Nussbaumer, Int J Fatigue 152 (2021) 106167 (reanalysis database, compiled from the literature)",
+    "doi": "10.1016/j.ijfatigue.2021.106167",
+    "licence": "CC BY 4.0 (compilation by the authors); please cite the original sources"
+  },
+  "Karolczuk2025-18Ni300": {
+    "name": "LPBF 18Ni300 maraging steel tubes under 22 axial-torsional stress paths with mean stresses",
+    "owner": "Karolczuk & Kurek, Int J Fatigue 198 (2025) 109023; Mendeley Data doi 10.17632/sfkgmjnf37.1",
+    "doi": "10.17632/sfkgmjnf37.1",
+    "licence": "CC BY 4.0"
+  },
+  "Virkler1979": {
+    "name": "Virkler 2024-T3 aluminium crack growth replicates (\u0394K under verification)",
+    "owner": "Virkler, Hillberry & Goel (1979)",
+    "doi": "10.1115/1.3443666",
+    "licence": "published dataset, used with attribution; please cite the original"
+  }
+}
