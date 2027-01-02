@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=e23">
+  <link rel="stylesheet" href="assets/style.css?v=e24">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -136,6 +136,7 @@
         <li>Open the <a href="local-stress.html">local stress page</a> and choose a transverse or longitudinal attachment, a cruciform joint, a T-joint or a butt joint.</li>
         <li>Enter the dimensions, and the length of the unfused root face if the weld has no full penetration. Press <i>Calculate</i>. A finite element model runs in your browser and shows its mesh and stresses.</li>
         <li>Enter the nominal stress range and the weld condition, and read the hot spot stress, the notch stress at the toe and the root, and the lives with the IIW classes. The S-N plots show tests of similar joints.</li>
+        <li>New to local stress? Follow the <a href="examples.html">guided examples</a>, which assess one joint with three methods and compare it with tests.</li>
       </ol>
     </div>
     <div class="card">
@@ -188,6 +189,6 @@ fetch("data/summary.json").then(r => r.json()).then(s => {
   if (s.mx) document.getElementById("st-mx").textContent = f(s.mx.points);
 });
 </script>
-<script src="assets/site.js?v=e23"></script>
+<script src="assets/site.js?v=e24"></script>
 </body>
 </html>

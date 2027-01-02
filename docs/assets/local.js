@@ -31,6 +31,8 @@
       defaults: { t: 12, W: 80, La: 140, s: 12, H: 40, lh: 7.07, theta: 45 }, model: "3d", loads: ["axial"] },
   };
   const CONDITIONS = { aw: C.aw.name, tig: C.tig.name, hfmi: C.hfmi.name };
+  const MATERIALS = { steel: "Steel", al: "Aluminium" };
+  const classSet = mat => mat === "al" ? C.al : C;             // as-welded, TIG and root classes of the material
   const fieldName = (detail, k) => (DETAILS[detail].label || {})[k] || FIELDS[k].name;
 
   // ------------------------------------------------------------------ inputs
@@ -63,7 +65,8 @@
     const out = [];
     if (!(Number.isFinite(o.dS) && o.dS > 0)) out.push({ field: "dS", text: "The nominal stress range must be larger than zero." });
     if (!(Number.isFinite(o.R) && o.R < 1)) out.push({ field: "R", text: "The stress ratio R must be below 1." });
-    if (o.cond === "hfmi" && !(Number.isFinite(o.fy) && o.fy > 0)) out.push({ field: "fy", text: "HFMI classes need the yield strength f<sub>y</sub>." });
+    if (o.cond === "hfmi" && o.mat === "al") out.push({ field: "cond", text: "IIW gives HFMI classes for steel only. Choose as-welded or TIG-dressed for aluminium." });
+    else if (o.cond === "hfmi" && !(Number.isFinite(o.fy) && o.fy > 0)) out.push({ field: "fy", text: "HFMI classes need the yield strength f<sub>y</sub>." });
     return out;
   }
   /** Input dictionary of the FE function. Condition, stress range, R and fy are not part of it. */
@@ -102,7 +105,7 @@
   }
   /** Fatigue class of one method. fat is null when no class may be used; reason says why. */
   function classFor(method, o) {
-    const hs = method === "hs", load = o.detail === "cross";
+    const hs = method === "hs", load = o.detail === "cross", set = classSet(o.mat);
     let c;
     if (o.cond === "hfmi") {
       const H = C.hfmi, tab = hs ? H.hsTable : H.notchTable, tabR = hs ? H.hsTableR : H.notchTableR;
@@ -117,9 +120,9 @@
       if (fat == null) return none(`R = ${o.R} is above 0.52. ${tabR} asks for testing, so no class is given.`);
       c = { fat, base, m: H.m, table: b ? `${tab} and ${tabR}` : tab, band: b };
     } else if (o.cond === "tig") {
-      const T = hs ? (load ? C.tig.hsLoad : C.tig.hs) : C.tig.notch; c = { fat: T.fat, base: T.fat, m: T.m, table: T.table };
+      const T = hs ? (load ? set.tig.hsLoad : set.tig.hs) : set.tig.notch; c = { fat: T.fat, base: T.fat, m: T.m, table: T.table };
     } else {
-      const A = hs ? (load ? C.aw.hsLoad : C.aw.hs) : C.aw.notch; c = { fat: A.fat, base: A.fat, m: A.mThin && o.t < A.tThin ? A.mThin : A.m, table: A.table };
+      const A = hs ? (load ? set.aw.hsLoad : set.aw.hs) : set.aw.notch; c = { fat: A.fat, base: A.fat, m: A.mThin && o.t < A.tThin ? A.mThin : A.m, table: A.table };
     }
     c.f = 1;
     if (hs) { const { n, f } = thicknessFactor(o.cond, o.detail, o.t); c.f = f; c.n = n; c.fat *= f; }
@@ -134,9 +137,9 @@
   }
 
   // -------------------------------------------------------------- assessment
-  /** o: { detail, load, t, cond, dS, R, fy, Khs, Kn, Kroot, geo }. Kroot and geo are optional. Returns both methods and the messages. */
+  /** o: { mat, detail, load, t, cond, dS, R, fy, Khs, Kn, Kroot, geo }. Kroot and geo are optional. Returns both methods and the messages. */
   function assess(o) {
-    const kw = o.Kn / o.Khs, dHs = o.Khs * o.dS, low = kw < C.kwMin, msgs = [];
+    const kw = o.Kn / o.Khs, dHs = o.Khs * o.dS, low = kw < C.kwMin, set = classSet(o.mat), al = o.mat === "al", msgs = [];
     const raised = o.cond === "hfmi" && low;
     const dNotch = raised ? C.kwMin * dHs : o.Kn * o.dS;
     const say = (level, text, method) => msgs.push({ level, text, method: method || "both" });
@@ -164,7 +167,7 @@
 
     let root = null;
     if (o.Kroot != null) {
-      const T = C.root, m = o.t < T.tThin ? T.mThin : T.m, range = o.Kroot * o.dS, N = life(range, T.fat, m);
+      const T = set.root, m = o.t < T.tThin ? T.mThin : T.m, range = o.Kroot * o.dS, N = life(range, T.fat, m);
       root = { K: o.Kroot, range, cls: { fat: T.fat, base: T.fat, m, f: 1, table: T.table }, fat: T.fat, m, N, above: N > C.kneeN, util: range / T.fat };
       const toes = [hs, notch].filter(r => r.N != null), first = toes.length && toes.every(r => N < r.N);
       if (first && !root.above) say("limit", "The weld root has the shortest life. Failure from the root is expected before failure from the weld toe.", "root");
@@ -175,11 +178,12 @@
       say("limit", "The throat thickness is below t/3. IIW recommends one more FAT class down for the hot spot stress (Table 3.3, note 3). This is not included here.", "hs");
     if (raised) say("info", `K<sub>w</sub> = K<sub>n</sub>/K<sub>hs</sub> = ${kw.toFixed(2)} is below 1.6. For HFMI the notch stress range is taken as 1.6 times the hot spot stress range (text below Table 3.28).`, "notch");
     if (hs.cls.fat != null && hs.cls.f < 1) say("info", `t is above 25 mm: the hot spot class is reduced by f(t) = (25/t)<sup>${hs.cls.n}</sup> = ${hs.cls.f.toFixed(3)} (${C.thickness.eq}, ${C.thickness.table}).`, "hs");
-    if (o.cond === "aw" && o.t < C.aw.notch.tThin) say("info", "t is below 7 mm: the notch stress curve has the slope m = 5 (Table 3.4).", "notch");
+    if (o.cond === "aw" && o.t < set.aw.notch.tThin) say("info", `t is below 7 mm: the notch stress curve has the slope m = 5 (${set.aw.notch.table}).`, "notch");
     if (o.cond === "tig") {
       if (o.t < C.tig.tMin) say("limit", `The TIG classes are given for t ≥ 10 mm (${C.tig.limits}). Here t = ${o.t} mm.`);
-      if (o.fy > C.tig.fyMax) say("limit", `The TIG classes are given for f<sub>y</sub> ≤ 960 MPa (${C.tig.limits}). Here f<sub>y</sub> = ${o.fy} MPa.`);
-      say(o.dS > C.tig.baseFat ? "limit" : "info", `Check the base material as well, with the nominal stress and FAT 160. Here ${sig(o.dS)}/160 = ${(o.dS / C.tig.baseFat).toFixed(2)} at 2·10⁶ cycles.`);
+      if (!al && o.fy > C.tig.fyMax) say("limit", `The TIG classes are given for f<sub>y</sub> ≤ 960 MPa (${C.tig.limits}). Here f<sub>y</sub> = ${o.fy} MPa.`);
+      const base = set.tig.baseFat;
+      say(o.dS > base ? "limit" : "info", `Check the base material as well, with the nominal stress and FAT ${base}${al ? " (80 for AA 7000 alloys)" : ""}. Here ${sig(o.dS)}/${base} = ${(o.dS / base).toFixed(2)} at 2·10⁶ cycles.`);
     }
     if (o.cond === "hfmi") {
       if (o.t < C.hfmi.tMin) say("limit", `The HFMI classes are given for t ≥ 5 mm. Here t = ${o.t} mm.`);
@@ -203,17 +207,68 @@
    *  f.t: "25", "50" (percent) or "any"; f.R: "0.1", "0.2" or "any"; f.fy: "auto" (same IIW band for HFMI), "band" or "any". */
   function pickTests(db, o, f) {
     const load = DETAILS[o.detail].loads.includes(o.load) ? o.load : "axial", k = f.t === "any" ? 0 : 1 + f.t / 100;
-    const row = f.fy === "band" || (f.fy === "auto" && o.cond === "hfmi") ? hfmiRow(o.fy) : null, dR = f.R === "any" ? null : +f.R + 1e-9;
-    return (db.groups[`${o.detail}|${load}|${o.cond}`] || [])
+    const row = o.mat === "al" ? null : f.fy === "band" || (f.fy === "auto" && o.cond === "hfmi") ? hfmiRow(o.fy) : null, dR = f.R === "any" ? null : +f.R + 1e-9;
+    return (db.groups[`${o.mat === "al" ? "al|" : ""}${o.detail}|${load}|${o.cond}`] || [])
       .map(([S, N, runout, t, R, fy, source, material, dataset]) => ({ S, N, runout, t, R, fy, source, material, dataset }))
       .filter(q => (!k || (q.t != null && q.t >= o.t / k && q.t <= o.t * k)) && (dR == null || (q.R != null && Math.abs(q.R - o.R) <= dR)) &&
         (!row || (q.fy != null && q.fy > row.fyMin && q.fy <= row.fyMax)));
+  }
+  /** Weld root failures of data/local_root_tests.json for the load-carrying cruciform joint. S is the notch stress range at the root
+   *  of the weld of each specimen, so no factor of the entered geometry is needed. */
+  function pickRootTests(db, o, f) {
+    if (o.detail !== "cross" || o.mat === "al") return [];
+    const k = f.t === "any" ? 0 : 1 + f.t / 100, dR = f.R === "any" ? null : +f.R + 1e-9;
+    return db.tests.map(([S, N, runout, t, R, fy, source, material, weld, a, K]) => ({ S, N, runout, t, R, fy, source, material, weld, a, K }))
+      .filter(q => (!k || (q.t >= o.t / k && q.t <= o.t * k)) && (dR == null || (q.R != null && Math.abs(q.R - o.R) <= dR)));
   }
   /** Failures up to the knee point and how many lie on or above the design curve; factor turns the nominal range into the local one. */
   function aboveCurve(tests, r, factor) {
     const fail = tests.filter(q => !q.runout && q.N <= C.kneeN);
     return { n: fail.length, above: r.cls.fat == null ? null : fail.filter(q => q.S * factor >= curveAt(r, q.N)).length };
   }
+
+  // --------------------------------------------------------- parameter study
+  const STUDY = { n: 9, nMax: 21 };
+  const round3 = v => +v.toPrecision(3);
+  /** The root face of a fillet weld without penetration is as long as the plate it covers. It follows that thickness in a study. */
+  const followsGap = (detail, g, k) => ({ across: "t", under: "s" })[DETAILS[detail].kind] === k && g.gap === g[k];
+  /** Range proposed for dimension k: half to twice its value, inside the limits of the model. */
+  function studyRange(detail, g, k) {
+    if (k === "theta") return [30, 60];
+    if (k === "gap") return [GAP_MIN, round3({ under: g.s, across: g.t, butt: 0.6 * g.t }[DETAILS[detail].kind])];
+    const ok = v => !checkGeometry(detail, studyGeometry(detail, g, k, v)).length;
+    let a = 0.5 * g[k], b = detail === "cross" && k === "lh" ? 2 * g.t : 2 * g[k];   // wide enough to reach toe failure
+    for (let i = 0; i < 20 && !ok(round3(a)); i++) a += 0.025 * g[k];
+    for (let i = 0; i < 20 && !ok(round3(b)); i++) b -= 0.05 * g[k];
+    return [round3(a), round3(b)];
+  }
+  const studyGeometry = (detail, g, k, v) => ({ ...g, [k]: v, ...(followsGap(detail, g, k) ? { gap: v } : {}) });
+  /** Values of a study and their geometries. Values that cannot be modelled are returned in skipped. */
+  function studyPoints(detail, g, k, a, b, n) {
+    const all = Array.from({ length: n }, (_, i) => round3(a + (b - a) * i / (n - 1))), points = [], skipped = [];
+    for (const v of new Set(all)) { const q = studyGeometry(detail, g, k, v); if (checkGeometry(detail, q).length) skipped.push(v); else points.push({ v, g: q }); }
+    return { points, skipped };
+  }
+  /** Nominal stress range that reaches the fatigue class at 2·10⁶ cycles, for the hot spot stress, the notch stress at the toe and at the root. */
+  function strengthAt2e6(o) {
+    const a = assess(o), d = o.dS, of = r => r && r.cls.fat != null && r.N != null ? r.cls.fat / (r.range / d) : null;
+    return { hs: of(a.hs), notch: of(a.notch), root: of(a.root) };
+  }
+  /** Values of the parameter at which the toe and the root (both notch stress) have the same strength. rows: { v, notch, root } in order. */
+  function changeOfSite(rows) {
+    const out = [], q = rows.filter(r => r.notch != null && r.root != null).map(r => [r.v, Math.log(r.root / r.notch)]);
+    for (let i = 1; i < q.length; i++) {
+      const [x0, y0] = q[i - 1], [x1, y1] = q[i];
+      if (y0 * y1 < 0 || (y1 === 0 && y0 !== 0)) out.push({ v: x0 + (x1 - x0) * y0 / (y0 - y1), to: y1 >= 0 ? "toe" : "root" });
+    }
+    return out;
+  }
+
+  // -------------------------------------------------------------------- link
+  const b64 = { enc: o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
+    dec: t => JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g, "+").replace(/_/g, "/"))))) };
+  /** State of the page as the value of ?s= in a link. */
+  const linkState = s => b64.enc({ mt: s.mat, d: s.detail, l: s.load, g: s.geo, c: s.cond, ds: s.dS, r: s.R, fy: s.fy, m: s.mesh, e: s.tests, p: s.study });
 
   // ----------------------------------------------------------------- contour
   /** Linear interpolation of nodal values v on a regular grid inside win = [x0, x1, y0, y1]; null outside the model. */
@@ -288,7 +343,7 @@
   const lifeText = r => r.N == null ? "not given" : r.above ? "above 10⁷ cycles (knee point)" : `${fmtN(r.N)} cycles`;
   const plain = s => String(s).replace(/<sub>(.*?)<\/sub>/g, "$1").replace(/<sup>(.*?)<\/sup>/g, "^$1").replace(/<[^>]+>/g, "");
 
-  const api = { FIELDS, DETAILS, CONDITIONS, CLASSES: C, fieldName, checkGeometry, checkLoading, feInput, readableError,
+  const api = { FIELDS, DETAILS, CONDITIONS, MATERIALS, classSet, pickRootTests, STUDY, followsGap, studyRange, studyGeometry, studyPoints, strengthAt2e6, changeOfSite, linkState, readLink: b64.dec, CLASSES: C, fieldName, checkGeometry, checkLoading, feInput, readableError,
     hfmiRow, bandR, thicknessFactor, classFor, crossing, life, assess, curveAt, TEST_FILTER, pickTests, aboveCurve, raster, outline, meshEdges, lift, fmtN, sig, fatText, lifeText, plain };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.FatLocal = api;

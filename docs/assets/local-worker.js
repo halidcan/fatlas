@@ -1,6 +1,6 @@
 /* Local stress page: runs the FE models in Pyodide inside a Web Worker.
  * in:  { id, fn, input }      out: { id, state: "loading" | "solving" } then { id, state: "done", ... } or { id, state: "error", ... } */
-import "./local-runtime.js?v=e23";
+import "./local-runtime.js?v=e24";
 const CFG = globalThis.FatLocalRuntime, BASE = new URL("../", import.meta.url).href;
 let ready = null;
 

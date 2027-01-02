@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=e23">
+  <link rel="stylesheet" href="assets/style.css?v=e24">
 </head>
 <body>
 <header class="top"><div class="wrap wide">
@@ -38,7 +38,9 @@
 <div class="explorer">
   <aside class="side open" id="side-local">
     <form id="ls-form" novalidate>
-    <h3>Weld detail</h3>
+    <h3>Material and weld detail</h3>
+    <label class="va-row"><span>Material</span><select id="ls-mat"></select></label>
+    <p class="note" id="ls-al-hint">Aluminium has its own IIW classes for as-welded and TIG-dressed joints. HFMI classes are given for steel only.</p>
     <select id="ls-detail" aria-label="Weld detail"></select>
     <label class="va-row" id="ls-load-row"><span>Load</span><select id="ls-load"><option value="axial">axial</option><option value="bending">bending</option></select></label>
     <div id="ls-sketch"></div>
@@ -47,11 +49,11 @@
     <p class="note" id="ls-angle"></p>
     <p class="note" id="ls-root-hint"></p>
 
-    <h3>Condition, loading, steel</h3>
+    <h3>Condition and loading</h3>
     <label class="va-row"><span>Condition</span><select id="ls-cond"></select></label>
     <label class="va-row"><span>Nominal stress range at the weld toe [MPa]</span><input type="number" id="ls-dS" step="any" min="0" inputmode="decimal"></label>
-    <label class="va-row"><span>Stress ratio R (used for HFMI)</span><input type="number" id="ls-R" step="any"></label>
-    <label class="va-row"><span>Yield strength f<sub>y</sub> [MPa] (needed for HFMI)</span><input type="number" id="ls-fy" step="any" min="0" inputmode="decimal"></label>
+    <label class="va-row"><span>Stress ratio R (used for HFMI and for the tests)</span><input type="number" id="ls-R" step="any"></label>
+    <label class="va-row" id="ls-fy-row"><span>Yield strength f<sub>y</sub> [MPa] (needed for HFMI)</span><input type="number" id="ls-fy" step="any" min="0" inputmode="decimal"></label>
     <p class="note">In bending, the nominal stress is the bending stress at the plate surface. The condition changes only the fatigue class
       and the slope. The model keeps the as-welded shape with a reference radius of 1 mm.</p>
 
@@ -75,6 +77,7 @@
           <button class="btn small light" id="ls-copy" type="button">Copy link</button>
           <button class="btn small light" id="ls-csv" type="button">Download CSV</button>
           <button class="btn small light" id="ls-json" type="button">Download JSON</button>
+          <button class="btn small light" id="ls-report" type="button">Report (print or PDF)</button>
           <label><input type="checkbox" id="ls-mesh-on"> Show the FE mesh</label>
         </div>
       </div>
@@ -105,12 +108,13 @@
           <label><input type="checkbox" id="ls-tests-on"> Show in the S-N plots</label>
           <label>Thickness <select id="ls-tests-t"><option value="25">within 25 %</option><option value="50">within 50 %</option><option value="any">any</option></select></label>
           <label>Stress ratio <select id="ls-tests-R"><option value="0.1">R ± 0.1</option><option value="0.2">R ± 0.2</option><option value="any">any</option></select></label>
-          <label>Yield strength <select id="ls-tests-fy"><option value="auto">same IIW band for HFMI, else any</option><option value="band">same IIW band</option><option value="any">any</option></select></label>
+          <label id="ls-tests-fy-row">Yield strength <select id="ls-tests-fy"><option value="auto">same IIW band for HFMI, else any</option><option value="band">same IIW band</option><option value="any">any</option></select></label>
           <button class="btn small light" id="ls-tests-csv" type="button">Download tests (CSV)</button>
         </div>
         <p class="note" id="ls-tests-info" role="status"></p>
         <p class="note">The tests are reported in nominal stress. Here they are multiplied by K<sub>hs</sub> and K<sub>n</sub> of the geometry you entered, not of
-          each specimen, because the weld size of most specimens is not reported. Misalignment in the specimens is not removed. The comparison is therefore approximate.</p>
+          each specimen, because the weld size of most specimens is not reported. Misalignment in the specimens is not removed. The comparison is therefore approximate.
+          Root failures are an exception: only tests with a known weld size are shown, with the notch stress of their own weld.</p>
       </div>
       <div class="va-two">
         <div class="panel"><h2 class="ls-h">S-N curve, hot spot stress</h2><div id="ls-sn-hs" class="va-plot ls-sn"></div><p class="note" id="ls-sn-hs-note"></p></div>
@@ -119,11 +123,35 @@
       <p class="note ls-under" id="ls-model"></p>
     </div>
 
+    <div class="panel" id="ls-study">
+      <h2 class="ls-h">Parameter study</h2>
+      <p class="note">One dimension is varied and the others keep the values of the input panel. Each model takes one to two seconds after Python has loaded.</p>
+      <div class="toolbar">
+        <label>Vary <select id="ls-study-k"></select></label>
+        <label>from <input type="number" id="ls-study-a" step="any" min="0" inputmode="decimal"></label>
+        <label>to <input type="number" id="ls-study-b" step="any" min="0" inputmode="decimal"></label>
+        <label>Models <input type="number" id="ls-study-n" step="1" min="2" max="21" value="9" inputmode="numeric"></label>
+        <button type="button" class="btn small" id="ls-study-run">Run the study</button>
+        <button type="button" class="btn small light" id="ls-study-cancel" hidden>Cancel</button>
+        <button type="button" class="btn small light" id="ls-study-csv" disabled>Download CSV</button>
+      </div>
+      <p class="note" id="ls-study-follow"></p>
+      <p class="note" id="ls-study-status" role="status"></p>
+      <p id="ls-study-text"></p>
+      <div id="ls-study-plots">
+        <div class="va-two">
+          <div><h3 class="ls-h">Stress factors</h3><div id="ls-study-k-plot" class="va-plot ls-studyplot"></div></div>
+          <div><h3 class="ls-h">Strength at 2·10⁶ cycles</h3><div id="ls-study-s-plot" class="va-plot ls-studyplot"></div></div>
+        </div>
+        <p class="note">The strength is the nominal stress range for which the local stress range reaches the fatigue class. The lowest curve governs. The dashed line marks the value where toe and root have the same strength.</p>
+      </div>
+    </div>
+
     <div class="panel doc">
       <h2 style="margin-top:0">Method</h2>
       <p>The model is linear elastic and has no misalignment. The welds have full penetration, or a root gap of a given length in the 2D details. It gives the structural hot spot stress and the effective
         notch stress with a reference radius of 1 mm. The fatigue classes and the limits follow the IIW recommendations
-        (Hobbacher and Baumgartner 2024). See <a href="methods-local.html">how the model and the classes work</a>.</p>
+        (Hobbacher and Baumgartner 2024). See <a href="methods-local.html">how the model and the classes work</a> and the <a href="examples.html">guided examples</a>.</p>
       <p>Stresses from misalignment are not included and have to be added by the user. For the longitudinal attachment, weld root failure is not covered.</p>
       <p><b>Results are for research use and do not replace a design check.</b></p>
     </div>
@@ -131,11 +159,15 @@
   </main>
 </div>
 
+<div id="ls-report-view" role="dialog" aria-label="Calculation report" hidden></div>
+
 <script src="vendor/plotly.min.js"></script>
-<script src="assets/local-classes.js?v=e23"></script>
-<script src="assets/local.js?v=e23"></script>
-<script src="assets/local-sketch.js?v=e23"></script>
-<script src="assets/local-page.js?v=e23"></script>
-<script src="assets/site.js?v=e23"></script>
+<script src="assets/local-classes.js?v=e24"></script>
+<script src="assets/local.js?v=e24"></script>
+<script src="assets/local-sketch.js?v=e24"></script>
+<script src="assets/local-study.js?v=e24"></script>
+<script src="assets/local-report.js?v=e24"></script>
+<script src="assets/local-page.js?v=e24"></script>
+<script src="assets/site.js?v=e24"></script>
 </body>
 </html>

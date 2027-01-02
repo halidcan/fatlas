@@ -1,0 +1,22 @@
+source_id,series,S_MPa,N,fy_MPa,t_mm,theta_deg,a_mm,pw_mm,stress,S_weld_MPa,note
+10-1111-ffe-13163,S235,,,356,10,45,5.47,0,throat,,"Weld size from Rohani Raftar et al. 2022 (doi 10.1016/j.ijfatigue.2021.106623), Table 1, G1 and G2. Nominal stress in the weld throat, as in Braun et al. 2020 (arXiv 2006.10151)"
+10-1111-ffe-13163,S500,,,595,10,45,6.42,0,throat,,"Weld size from Rohani Raftar et al. 2022 (doi 10.1016/j.ijfatigue.2021.106623), Table 1, G3. Nominal stress in the weld throat, as in Braun et al. 2020 (arXiv 2006.10151)"
+10-1016-j-ijfatigue-2011-12-016,L1,,,534,16,50,5.75,2.19,throat,,"Weld size from Rohani Raftar et al. 2022 (doi 10.1016/j.ijfatigue.2021.106623), Table 1, L1 to L6, two tests each. The series of each test is not known, so the mean factor of the six series is used"
+10-1016-j-ijfatigue-2011-12-016,L2,,,534,16,50,5.82,1.43,throat,,
+10-1016-j-ijfatigue-2011-12-016,L3,,,534,16,40,6.04,5.72,throat,,
+10-1016-j-ijfatigue-2011-12-016,L4,,,534,16,50,5.30,4.02,throat,,
+10-1016-j-ijfatigue-2011-12-016,L5,,,534,16,30,5.88,6.30,throat,,
+10-1016-j-ijfatigue-2011-12-016,L6,,,534,16,35,5.95,5.58,throat,,
+10-1007-s40194-021-01237-6,S96_LCX_1,83,257820,1041,9,45,3.94,1.15,weld,82.9,"Ahola et al. 2022, Tables 5 and 8: measured throat and root face, weld stress with the bending part. Specimens 6, 11 and 14 are left out (unsuccessful tests and other failure site)"
+10-1007-s40194-021-01237-6,S96_LCX_2,100,209323,1041,9,45,4.00,1.20,weld,97.3,
+10-1007-s40194-021-01237-6,S96_LCX_3,125,172766,1041,9,45,4.00,1.35,weld,120.2,
+10-1007-s40194-021-01237-6,S96_LCX_4,67,712009,1041,9,45,4.03,1.30,weld,63.9,
+10-1007-s40194-021-01237-6,S96_LCX_5,83,396423,1041,9,45,4.06,1.05,weld,92.5,
+10-1007-s40194-021-01237-6,S96_LCX_7,125,127717,1041,9,45,4.07,1.10,weld,139.0,
+10-1007-s40194-021-01237-6,S96_LCX_8,100,166218,1041,9,45,4.18,0.95,weld,108.9,
+10-1007-s40194-021-01237-6,S96_LCX_9,125,350642,1041,9,45,5.02,1.10,weld,100.8,
+10-1007-s40194-021-01237-6,S96_LCX_10,100,684011,1041,9,45,4.83,0.80,weld,86.8,
+10-1007-s40194-021-01237-6,S96_LCX_12,117,419363,1041,9,45,4.91,0.90,weld,98.8,
+10-1007-s40194-021-01237-6,S96_LCX_13,117,395378,1041,9,45,5.36,1.40,weld,88.0,
+10-1007-s40194-021-01237-6,S96_LCX_15,158,169437,1041,9,45,4.97,1.10,weld,130.9,
+10-1007-s40194-021-01237-6,S96_LCX_16,100,529913,1041,9,45,5.09,1.50,weld,79.0,

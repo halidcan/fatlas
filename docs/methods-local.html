@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/style.css?v=e23">
+  <link rel="stylesheet" href="assets/style.css?v=e24">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -41,7 +41,7 @@
   <h1>Local stress from finite element models</h1>
   <p>The <a href="local-stress.html">local stress page</a> calculates the structural hot spot stress and the effective notch stress of
     five weld details. The finite element model runs in the browser with scikit-fem (Python, through Pyodide). No data leaves the browser.
-    The classes and limits are those of the IIW recommendations, 3rd edition (Hobbacher and Baumgartner 2024).</p>
+    The classes and limits are those of the IIW recommendations, 3rd edition (Hobbacher and Baumgartner 2024). The <a href="examples.html">guided examples</a> show the use step by step.</p>
 
   <h2>Finite element model</h2>
   <table>
@@ -52,7 +52,8 @@
     <tr><td>Longitudinal attachment, both sides, axial</td><td>3D, one eighth of the joint</td><td>10-node tetrahedra</td><td>three symmetry planes, constant stress at the end of the plate</td></tr>
   </table>
   <ul>
-    <li>The steel is linear elastic with E = 206 GPa and ν = 0.3.</li>
+    <li>The material is linear elastic with E = 206 GPa and ν = 0.3. The same model is used for aluminium, because stress factors under an applied stress do not depend on E. In the 2D models
+      they do not depend on ν either. In the 3D model, ν = 0.33 changes K<sub>hs</sub> and K<sub>n</sub> by 0.5 %.</li>
     <li>The welds have full penetration unless a length of the unfused root face is entered. The longitudinal attachment always has full penetration.</li>
     <li>There is no misalignment in the model. The user has to include the additional stress from axial and angular misalignment.</li>
     <li>The weld toe has the reference radius r = 1 mm. IIW recommends a flank angle of 45° for fillet welds and 30° for butt welds when the profile is unknown.</li>
@@ -72,7 +73,7 @@
     <li>Contact between the faces of the gap is not modelled. In the transverse attachment and the T-joint the faces move towards each other by a few micrometres.</li>
   </ul>
   <div class="eq">Δσ<sub>n,root</sub> = K<sub>n,root</sub> Δσ<sub>nom</sub></div>
-  <p>K<sub>n,root</sub> is the highest maximum principal stress on the root hole for a nominal stress of 1 MPa in the plate. The root has FAT 225 with m = 3, and m = 5 for t &lt; 7 mm (Table 3.4).
+  <p>K<sub>n,root</sub> is the highest maximum principal stress on the root hole for a nominal stress of 1 MPa in the plate. The root has FAT 225 for steel (Table 3.4) and FAT 71 for aluminium (Table 3.5), with m = 3, and m = 5 for t &lt; 7 mm.
     TIG dressing and HFMI act on the weld toe only, so the root keeps this class for all conditions (Sect. 3.5.3.2). The structural hot spot stress does not cover the root.</p>
 
   <h2>Stresses</h2>
@@ -104,26 +105,54 @@
     <tr><td>f<sub>y</sub> &gt; 950</td><td>250</td><td>1.40</td><td>500</td></tr>
   </table>
   <p>The condition changes only the class and the slope. The model has the as-welded shape for all three conditions.</p>
+
+  <h2>Fatigue classes for aluminium</h2>
+  <table>
+    <tr><th>Condition</th><th>Hot spot stress</th><th>Notch stress, r = 1 mm</th></tr>
+    <tr><td>As-welded</td><td>FAT 40, m = 3, and FAT 36 for load-carrying fillet welds (Table 3.3)</td><td>FAT 71, m = 3 for t ≥ 7 mm and m = 5 for t &lt; 7 mm (Table 3.5)</td></tr>
+    <tr><td>TIG-dressed</td><td>FAT 50, m = 4, and FAT 45 for load-carrying fillet welds (Table 3.14)</td><td>FAT 92, m = 4 (Table 3.15)</td></tr>
+  </table>
+  <p>The HFMI recommendations are given for steel only, so HFMI cannot be chosen for aluminium. Friction stir welds have another shape and are not covered by these models.</p>
+
+  <h2>Life</h2>
   <div class="eq">N = 2·10⁶ (FAT / Δσ)<sup>m</sup></div>
   <p>This is the life for constant amplitude loading. Above 10⁷ cycles (knee point) no number is given. The hot spot class is reduced for t above 25 mm by
     f(t) = (25/t)<sup>n</sup> (Eq. 3.7, Table 3.6). The notch stress method needs no thickness correction.</p>
 
   <h2>Fatigue tests in the S-N plots</h2>
-  <p>The S-N plots show steel tests from FATLAS with the same detail, load and weld condition as the joint that is calculated. The thickness, the stress ratio
-    and the yield strength band can be narrowed. The tests are reported in nominal stress, so they are converted with the factors of the entered geometry:</p>
+  <p>The S-N plots show tests from FATLAS with the same material group, detail, load and weld condition as the joint that is calculated. The thickness, the stress ratio
+    and, for steel, the yield strength band can be narrowed. The tests are reported in nominal stress, so they are converted with the factors of the entered geometry:</p>
   <div class="eq">Δσ<sub>hs,test</sub> = K<sub>hs</sub> Δσ<sub>nom,test</sub>, &nbsp; Δσ<sub>n,test</sub> = K<sub>n</sub> Δσ<sub>nom,test</sub></div>
   <ul>
     <li>The factors belong to the entered geometry and not to each specimen, because the weld size of most specimens is not reported. A narrower thickness range makes the comparison closer.</li>
     <li>Misalignment in the specimens is not removed, although IIW asks for it in the local stress. This moves some tests below the curve.</li>
     <li>Laser, electron beam, friction stir and resistance welds are left out, because their weld shape is different. Tests are left out if they failed at the root or in the weld metal, if the load or joint type is not clear, or if they were run with variable
       amplitude, in a corrosive medium or at high temperature. The failure location is not reported for many tests, and these are kept.</li>
-    <li>No tests are shown for the load-carrying cruciform joint, because most publications do not say whether it failed from the toe or from the root. No tests are compared with the root stress.</li>
+    <li>No tests are shown for the weld toe of the load-carrying cruciform joint, because most publications do not say whether it failed from the toe or from the root.</li>
     <li>The share of failures on or above the design curve counts failures up to 10⁷ cycles.</li>
   </ul>
 
+  <h2>Tests that failed from the weld root</h2>
+  <p>The notch stress at the root depends strongly on weld size and penetration. Some publications give the stress in the plate and others in the weld throat. The page therefore shows only root failures with a known stress
+    definition and a known weld size: 54 tests of load-carrying cruciform joints from three publications. Each test has the notch stress of its own weld, from the same finite element model:</p>
+  <div class="eq">Δσ<sub>n,root</sub> = K<sub>n,root</sub> (2 a<sub>eff</sub> / t) Δσ<sub>w</sub>, &nbsp; a<sub>eff</sub> = throat thickness with penetration, &nbsp; Δσ<sub>w</sub> = stress range in the weld throat</div>
+  <ul>
+    <li>Braun et al. (2020): tests at room temperature, no penetration. The weld sizes are those listed by Rohani Raftar et al. (2022).</li>
+    <li>Saiprasertkit et al. (2012): six welds with different penetration. The weld of each single test is not known, so the mean factor of the six is used. It is between 4.2 and 5.0 for all of them. The stress is taken as throat stress,
+      because the results of the six welds would otherwise differ by a factor of two.</li>
+    <li>Ahola et al. (2022): measured throat and root face of each specimen. The weld stress includes the bending part reported there. HFMI was applied to the weld toe only.</li>
+  </ul>
+  <p>The points do not move when the entered geometry changes. The differences between the three publications are larger than the scatter within each of them.</p>
+
+  <h2>Parameter study</h2>
+  <p>One dimension of a 2D detail is varied, and the model is run for each value. The first plot shows K<sub>hs</sub>, K<sub>n</sub> at the toe and K<sub>n,root</sub>. The second plot shows the nominal stress range that reaches the class at 2·10⁶ cycles:</p>
+  <div class="eq">Δσ<sub>nom</sub>(2·10⁶) = FAT / K</div>
+  <p>The lowest curve governs. The page marks the value at which the notch stress gives the same strength for toe and root, by linear interpolation between two models. If the root face is as long as the plate or attachment thickness
+    (no penetration), it changes together with that thickness.</p>
+
   <h2>Limits</h2>
   <ul>
-    <li>TIG dressing: t ≥ 10 mm and f<sub>y</sub> ≤ 960 MPa (Sect. 3.5.3.5). The base material is checked separately with the nominal stress and FAT 160.</li>
+    <li>TIG dressing: t ≥ 10 mm, and f<sub>y</sub> ≤ 960 MPa for steel (Sect. 3.5.3.5). The base material is checked separately with the nominal stress and FAT 160 for steel, FAT 71 for AA 5000 and 6000 alloys and FAT 80 for AA 7000 alloys.</li>
     <li>HFMI: t ≥ 5 mm. The hot spot table covers fillet welds only, so no hot spot class is given for the butt joint.</li>
     <li>HFMI: if K<sub>hs</sub> is below the lowest k<sub>s</sub> of the row, the class may not be used and no life is given for the hot spot stress.</li>
     <li>HFMI curves cross the as-welded curve at short lives. Below the intersection the as-welded curve is used (Sect. 3.5.3.8).</li>
@@ -137,6 +166,8 @@
     2D details and 1.5 % for the longitudinal attachment.</p>
   <p>Weld root: the reference values of the four cases with a root gap come from a second mesh of the same joints, made with the mesh generator Gmsh. K<sub>n,root</sub> differs by 0.4 % or less.
     With a sharp gap, the stress intensity factor of six load-carrying cruciform joints (t = 12 and 25 mm, 2a = 8 to 25 mm) is within 3 % of the IIW formula for the root gap (Table 6.3).</p>
+  <p>Rohani Raftar et al. (2022) list notch stress factors at root and toe for load-carrying cruciform joints. For 19 of 28 joints with t = 8 to 28 mm, K<sub>n,root</sub> is 4 to 7 % higher here. For the other nine it is
+    8 to 24 % higher. The factors at the toe differ in the same way in most joints.</p>
   <h2>Mesh view</h2>
   <p>The page can show the element edges on the stress plots. For the longitudinal attachment it shows the outer faces of the 3D model. The colour scale of the 3D plot ends at the notch stress
     at the read-out point. A few flat elements on the weld along the side of the attachment give single higher values, which are not used.</p>
@@ -145,14 +176,18 @@
   <h2>References</h2>
   <ul class="refs">
     <li>Hobbacher, A.F. and Baumgartner, J. (2024). <i>Recommendations for Fatigue Design of Welded Joints and Components</i>, 3rd ed. IIW Collection, Springer Cham. <a href="https://doi.org/10.1007/978-3-031-57667-6">doi:10.1007/978-3-031-57667-6</a></li>
+    <li>Ahola, A. et al. (2022). On the interaction of axial and bending loads in the weld root fatigue strength assessment of load-carrying cruciform joints. Welding in the World. <a href="https://doi.org/10.1007/s40194-021-01237-6">doi:10.1007/s40194-021-01237-6</a></li>
+    <li>Braun, M. et al. (2020). Fatigue strength of fillet-welded joints at subzero temperatures. Fatigue &amp; Fracture of Engineering Materials &amp; Structures. <a href="https://doi.org/10.1111/ffe.13163">doi:10.1111/ffe.13163</a></li>
     <li>Fricke, W. (2012). <i>IIW Recommendations for the Fatigue Assessment of Welded Structures by Notch Stress Analysis</i>, IIW-2006-09. Woodhead Publishing. <a href="https://doi.org/10.1533/9780857098566">doi:10.1533/9780857098566</a></li>
     <li>Gustafsson, T. and McBain, G.D. (2020). scikit-fem: A Python package for finite element assembly. Journal of Open Source Software 5(52), 2369. <a href="https://doi.org/10.21105/joss.02369">doi:10.21105/joss.02369</a></li>
     <li>Kuhlmann, U. et al. (2006). Research project P620. Forschungsvereinigung Stahlanwendung (FOSTA), Düsseldorf.</li>
+    <li>Rohani Raftar, H., Dabiri, E., Ahola, A. and Björk, T. (2022). Weld root fatigue assessment of load-carrying fillet welded joints: 4R method compared to other methods. International Journal of Fatigue 156, 106623. <a href="https://doi.org/10.1016/j.ijfatigue.2021.106623">doi:10.1016/j.ijfatigue.2021.106623</a></li>
+    <li>Saiprasertkit, K., Hanji, T. and Miki, C. (2012). Fatigue strength assessment of load-carrying cruciform joints with material mismatching in low- and high-cycle fatigue regions based on the effective notch concept. International Journal of Fatigue 40, 120–128. <a href="https://doi.org/10.1016/j.ijfatigue.2011.12.016">doi:10.1016/j.ijfatigue.2011.12.016</a></li>
   </ul>
 
   <footer>FATLAS · Halid Can Yıldırım</footer>
 </main>
 </div>
-<script src="assets/site.js?v=e23"></script>
+<script src="assets/site.js?v=e24"></script>
 </body>
 </html>

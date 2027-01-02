@@ -3,8 +3,17 @@
 Versions follow `MAJOR.MINOR.PATCH`. A new minor version adds data or tools; a patch fixes data or text.
 Each release is archived on Zenodo with its own DOI.
 
-## Unreleased
+## 1.1.0 (2027-01-02)
 
+- Local stress page: parameter study. One dimension of a 2D detail is varied, and the stress factors and the strength at
+  2·10⁶ cycles are plotted for the toe and the root, with the value at which the failure site changes.
+- Local stress page: aluminium, with the IIW classes for as-welded and TIG-dressed joints, and 383 tests of arc-welded
+  aluminium joints in the S-N plots.
+- Local stress page: 54 tests of load-carrying cruciform joints that failed from the weld root, with the notch stress of their
+  own weld (data/external/weld_root, scripts/local_root_tests.py).
+- Local stress page: calculation report with inputs, figures, classes, lives, limits and references, to print or save as PDF.
+- Guided examples (docs/examples.html): nominal, hot spot and notch stress for one joint, root or toe failure, and HFMI
+  treatment, each compared with tests.
 - Home, About, Methods, README and citation texts describe the finite element models, the local stress approaches, the
   variable amplitude tools and the machine learning page.
 - Local stress page: welds without full penetration. The unfused root face can be entered for the transverse attachment, the

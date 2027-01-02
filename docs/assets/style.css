@@ -318,3 +318,41 @@ p a, li a, td a, .note a, footer a { text-decoration: underline; text-underline-
   .nav a { font-size: 14px; }
 }
 @media (min-width: 901px) and (max-width: 1040px) { .nav { gap: 9px; } .nav a { font-size: 13px; } }
+
+/* local stress: parameter study and report */
+.toolbar input[type=number] { width: 78px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.toolbar [hidden] { display: none; }
+.ls-studyplot { height: 360px; }
+#ls-study-text { margin: 6px 0; font-size: 14px; }
+#ls-study-plots { margin-top: 10px; }
+#ls-report-view { position: fixed; inset: 0; z-index: 100; overflow: auto; background: #e9ecf1; padding: 16px; }
+#ls-report-view[hidden] { display: none; }
+body.reporting { overflow: hidden; }
+.rp-bar { max-width: 860px; margin: 0 auto 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rp { max-width: 860px; margin: 0 auto; background: #fff; padding: 34px 40px; font-size: 13.5px; line-height: 1.45; border: 1px solid var(--line); box-sizing: border-box; }
+.rp header { display: flex; justify-content: space-between; gap: 20px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.rp h1 { font-size: 22px; margin: 0; } .rp h2 { font-size: 16px; margin: 20px 0 8px; } .rp h3 { font-size: 13.5px; margin: 12px 0 4px; }
+.rp header p { margin: 2px 0 0; } .rp-meta { text-align: right; white-space: nowrap; }
+.rp-fields { margin-top: 10px; } .rp-fields label { display: flex; gap: 10px; margin: 4px 0; } .rp-fields span { width: 90px; color: var(--muted); }
+.rp-fields input { flex: 1; border: 0; border-bottom: 1px solid var(--line); font: inherit; padding: 2px 0; }
+.rp table { border-collapse: collapse; width: 100%; } .rp td, .rp th { border: 0; border-bottom: 1px solid var(--line); padding: 3px 8px 3px 0; text-align: left; vertical-align: top; font-size: 12.5px; background: none; }
+.rp-two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: start; }
+.rp-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; } .rp figure { margin: 0; break-inside: avoid; } .rp figure:first-child:nth-last-child(odd) { grid-column: 1 / -1; max-width: 560px; }
+.rp img { width: 100%; display: block; } .rp figcaption { font-size: 12px; color: var(--muted); } .rp li.limit { font-weight: 600; } .rp tr { break-inside: avoid; }
+@media (max-width: 700px) { .rp { padding: 18px; } .rp-two, .rp-figs { grid-template-columns: 1fr; } .rp-res { display: block; overflow-x: auto; } }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body.reporting { overflow: visible; background: #fff; }
+  body.reporting > *:not(#ls-report-view), .rp-bar, .rp-fields label.empty { display: none !important; }
+  #ls-report-view { position: static; padding: 0; background: #fff; overflow: visible; }
+  .rp { font-size: 12px; } .rp h2 { margin: 14px 0 6px; } .rp p, .rp ul { margin: 6px 0; } .rp-fields input { outline: 0; }
+  .rp figure:first-child:nth-last-child(odd) { max-width: 430px; }
+  .rp { border: 0; padding: 0; max-width: none; } .rp-fields input { border: 0; } .rp h2 { break-after: avoid; }
+}
+
+/* guided examples */
+.ex-head { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: center; }
+.ex-plot { height: 400px; margin-top: 12px; }
+#one, #two, #three { scroll-margin-top: 12px; border-top: 1px solid var(--line); margin-top: 26px; }
+#one li, #two li, #three li { margin: 6px 0; } .doc details { margin: 12px 0; } .doc summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 700px) { .ex-head { grid-template-columns: 1fr; } }

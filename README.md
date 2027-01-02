@@ -20,7 +20,9 @@ Website: **https://halidcan.github.io/fatlas/** (served from `docs/`).
 - **Local stress** (`docs/local-stress.html`): hot spot stress and effective notch stress of five weld details to IIW,
   and notch stress at the weld root for welds without full penetration.
   The finite element models (`docs/assets/fe/weldfe.py`, `weldroot.py`, `weldfe3d.py`, scikit-fem) run in a Web Worker with Pyodide.
-  The page shows the mesh and the stresses, and plots tests of similar joints with the design curves.
+  The page shows the mesh and the stresses, plots tests of similar joints with the design curves, covers steel and aluminium,
+  runs a parameter study, and makes a calculation report to print or save as PDF.
+- **Guided examples** (`docs/examples.html`): three joints assessed step by step and compared with tests.
 - **Machine learning** (`docs/ml.html`): predicted strength at 2·10⁶ cycles, comparable published series and data checks.
 
 ## Data
@@ -45,6 +47,8 @@ python scripts/build_db.py --raw /path/to/raw --out data/processed
 python scripts/coverage_report.py
 python scripts/export_web.py        # writes docs/data/*.json for the website
 python scripts/local_tests.py        # tests for the S-N plots of the local stress page (also run by export_web.py)
+python scripts/local_root_tests.py   # weld root failures with known weld size (needs scikit-fem)
+node scripts/examples_fe.js         # stress factors of the guided examples
 python scripts/train_ml.py          # machine learning page: models, series table, data checks
 node tests/methods.test.js          # checks the assessment methods
 node tests/multiaxial.test.js       # checks the multiaxial criteria against Pedersen (2016)

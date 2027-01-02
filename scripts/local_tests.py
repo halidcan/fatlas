@@ -1,6 +1,6 @@
 """Tests shown in the S-N plots of the local stress page: docs/data/local_tests.json.
 
-Selects steel tests from data/processed/sn.csv that match the four details of the page (transverse attachment,
+Selects steel and aluminium tests from data/processed/sn.csv that match the four details of the page (transverse attachment,
 T-joint, butt joint, longitudinal attachment) with the same load and weld condition. Laser, beam and friction welds are not
 used, nor joints cut from structural details such as cope holes. Tests are left out if they failed at the root or in the weld metal, if the load or the joint type is not clear, or if they were run with
 variable amplitude, in a corrosive medium or at high temperature.
@@ -72,7 +72,7 @@ def condition_of(r):
 
 def select():
     d = pd.read_csv(P / "sn.csv", low_memory=False)
-    d = d[d.material_class.eq("steel") & d.process.eq("welded")].copy()
+    d = d[d.material_class.isin(["steel", "aluminium"]) & d.process.eq("welded")].copy()
     d["notes"] = d.notes.fillna("")
     d["joint"] = d.notes.str.extract(r"joint: (.*?); test:")[0].fillna("")
     d["test"] = d.notes.str.extract(r"; test: (.*?)(?:; |$)")[0].fillna("")
@@ -83,13 +83,14 @@ def select():
         d[c] = d.apply(f, axis=1)
     d = d[d.k.notna() & d.load.notna() & d.cond.notna()]
     d = d[(d.load == "axial") | (d.k == "tjoint")]
+    d = d[d.material_class.eq("steel") | d.cond.ne("hfmi")]                     # HFMI classes are given for steel only
     d = d[~d.failure_location.isin(BAD_SITE) & ~(d.temp_C > 100)]
     d = d[~d.environment.fillna("").str.contains(r"corros|sea|salt|NaCl|water", case=False)]
     return d[(d.N >= 1e4) & (d.stress_range_MPa > 0)]
 
 
 def export():
-    d = select().sort_values(["k", "load", "cond", "source_id"])
+    d = select().sort_values(["material_class", "k", "load", "cond", "source_id"])
     src = pd.read_csv(P / "sources.csv", low_memory=False).set_index("source_id")
     meta = json.loads((P / "datasets.json").read_text())
     used = list(dict.fromkeys(d.source_id))
@@ -108,8 +109,8 @@ def export():
         "cols": ["S", "N", "runout", "t", "R", "fy", "source", "material", "dataset"], "groups": {},
     }
     si, mi, di = ({v: i for i, v in enumerate(x)} for x in (used, mats, sets))
-    for (k, l, c), g in d.groupby(["k", "load", "cond"]):
-        out["groups"][f"{k}|{l}|{c}"] = [[num(r.stress_range_MPa), num(r.N), int(bool(r.runout)), num(r.thickness_mm), num(r.R, 3), num(r.fy_MPa),
+    for (w, k, l, c), g in d.groupby(["material_class", "k", "load", "cond"]):
+        out["groups"][f"{'al|' if w == 'aluminium' else ''}{k}|{l}|{c}"] = [[num(r.stress_range_MPa), num(r.N), int(bool(r.runout)), num(r.thickness_mm), num(r.R, 3), num(r.fy_MPa),
                                           si[r.source_id], mi["" if pd.isna(r.material) else r.material], di[r.dataset]] for r in g.itertuples()]
     (OUT / "local_tests.json").write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
     print("local_tests.json:", len(d), "tests,", len(used), "publications", {k: len(v) for k, v in out["groups"].items()})

@@ -1,4 +1,4 @@
-/* Fatigue classes for the local stress page, steel.
+/* Fatigue classes for the local stress page, steel and aluminium.
  * Source: Hobbacher and Baumgartner (2024), IIW recommendations, 3rd edition. The table numbers are given with each entry.
  * Stress ranges in MPa at 2·10⁶ cycles, thickness in mm. */
 (function (root) {
@@ -52,6 +52,21 @@
     },
     // weld root: as-welded class for all conditions, because the treatments act on the weld toe only
     root: { fat: 225, m: 3, mThin: 5, tThin: 7, table: "Table 3.4, weld root", treat: "Sect. 3.5.3.2" },
+    // aluminium: as-welded and TIG-dressed. The HFMI recommendations are given for steel only.
+    al: {
+      aw: {
+        hs: { fat: 40, m: 3, table: "Table 3.3, nos. 1, 3, 4" },
+        hsLoad: { fat: 36, m: 3, table: "Table 3.3, no. 6" },
+        notch: { fat: 71, m: 3, mThin: 5, tThin: 7, table: "Table 3.5" },
+      },
+      tig: {
+        hs: { fat: 50, m: 4, table: "Table 3.14" },
+        hsLoad: { fat: 45, m: 4, table: "Table 3.14" },
+        notch: { fat: 92, m: 4, table: "Table 3.15" },
+        tMin: 10, limits: "Sect. 3.5.3.5", baseFat: 71,       // AA 5000 and 6000 alloys; 80 for AA 7000
+      },
+      root: { fat: 71, m: 3, mThin: 5, tThin: 7, table: "Table 3.5, weld root", treat: "Sect. 3.5.3.2" },
+    },
     smallRadius: { tMin: 5, fig: "Fig. 2.18" },
   };
   if (typeof module !== "undefined" && module.exports) module.exports = CLASSES;

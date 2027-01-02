@@ -147,4 +147,45 @@ assert(L.pickTests(db, { ...base, detail: "tjoint", load: "bending" }, any).leng
 assert(db.sources.every(x => x[0]), "every test has a citation");
 const two = [{ S: 100, N: 2e6 }, { S: 99, N: 2e6 }, { S: 10, N: 1e6, runout: 1 }, { S: 90, N: 2e7 }];
 assert(JSON.stringify(L.aboveCurve(two, run({}).hs, 1)) === '{"n":2,"above":1}', "share above the curve");
+
+// aluminium: IIW Tables 3.3, 3.5, 3.14 and 3.15
+{
+  const al = { mat: "al", fy: undefined }, c = { ...al, detail: "cross", Khs: 0.9745, Kn: 3.9762, Kroot: 4.9268, geo: L.DETAILS.cross.defaults };
+  let r = run(al); assert(r.hs.fat === 40 && r.hs.m === 3 && r.notch.fat === 71 && r.notch.m === 3 && /3\.5/.test(r.notch.cls.table), "aluminium as-welded");
+  assert(near(r.hs.N, 2e6 * (40 / 100.74) ** 3, 1e-6), "aluminium life");
+  r = run({ ...al, cond: "tig" }); assert(r.hs.fat === 50 && r.hs.m === 4 && r.notch.fat === 92 && r.notch.m === 4 && has(r, /FAT 71/, "limit") && !has(r, /960/), "aluminium TIG");
+  r = run(c); assert(r.hs.cls.base === 36 && r.root.fat === 71 && r.root.m === 3, "aluminium load-carrying weld and root");
+  assert(run({ ...c, cond: "tig" }).hs.cls.base === 45 && run({ ...al, t: 6 }).notch.m === 5, "aluminium load-carrying TIG, thin plate");
+  assert(L.checkLoading({ mat: "al", dS: 50, R: 0, cond: "hfmi", fy: 300 })[0].field === "cond" && !L.checkLoading({ mat: "al", dS: 50, R: 0, cond: "tig" }).length, "no HFMI for aluminium");
+  for (const d of ["butt", "trans", "tjoint", "long"]) assert(L.pickTests(db, { ...base, mat: "al", detail: d, load: "axial" }, any).length >= 8, `aluminium tests for ${d}`);
+  assert(L.pickTests(db, { ...base, mat: "al", detail: "butt", load: "axial", cond: "hfmi" }, any).length === 0, "no aluminium HFMI tests");
+}
+
+// weld root failures
+{
+  const roots = require("../docs/data/local_root_tests.json"), o = { detail: "cross", t: 12, R: 0.1 };
+  assert(roots.tests.length === 54 && L.pickRootTests(roots, o, any).length === 54 && L.pickRootTests(roots, o, { t: "50", R: "0.1" }).length === 45, "root tests and filter");
+  assert(!L.pickRootTests(roots, { ...o, detail: "trans" }, any).length && !L.pickRootTests(roots, { ...o, mat: "al" }, any).length, "root tests for the steel cruciform joint only");
+  // hand check, Braun et al. S235: t = 10, a = 5.47, no penetration, Kn,root = 4.32 in plate stress: 4.32 * 2 * 5.47 / 10 = 4.73
+  const q = L.pickRootTests(roots, o, any).find(x => x.fy === 356); assert(near(q.K, 4.73, 5e-3) && near(q.S, q.weld * q.K, 2e-3), "notch stress of a root test");
+}
+
+// parameter study
+{
+  const g = L.DETAILS.cross.defaults, s = L.studyPoints("cross", g, "t", 6, 24, 4);
+  assert(s.points.length === 4 && s.points.every(p => p.g.gap === p.g.t) && !s.skipped.length, "the root face follows the plate without penetration");
+  assert(L.studyPoints("cross", { ...g, gap: 8 }, "t", 6, 24, 4).skipped.join() === "6", "fixed root face: thinner plates are skipped");
+  for (const [d, D] of Object.entries(L.DETAILS)) for (const k of D.fields.filter(k => k !== "gap")) {
+    const [a, b] = L.studyRange(d, D.defaults, k); assert(a < b && L.studyPoints(d, D.defaults, k, a, b, 9).skipped.length === 0, `study range ${d} ${k}: ${a} to ${b}`);
+  }
+  const E = require("../docs/data/examples.json").cruciform.map(q => ({ v: q.geo.lh, ...L.strengthAt2e6({ ...base, detail: "cross", dS: 50, t: q.geo.t, ...q }) }));
+  assert(E.every(r => near(r.root, 225 / require("../docs/data/examples.json").cruciform.find(q => q.geo.lh === r.v).Kroot, 1e-6)), "strength = FAT / K");
+  const c = L.changeOfSite(E); assert(c.length === 1 && c[0].to === "toe" && c[0].v > 18 && c[0].v < 20, "change from root to toe");
+  assert(L.changeOfSite([{ v: 1, notch: 2, root: 1 }, { v: 3, notch: 2, root: 4 }])[0].v === 2, "interpolation of the change");
+}
+// link
+{
+  const s = { mat: "al", detail: "cross", load: "axial", geo: L.DETAILS.cross.defaults, cond: "tig", dS: 50, R: 0.1, study: { k: "lh", a: 6, b: 24, n: 9 } }, v = L.readLink(L.linkState(s));
+  assert(v.mt === "al" && v.d === "cross" && v.g.gap === 12 && v.p.k === "lh" && v.c === "tig", "link state");
+}
 console.log("local stress classes OK");

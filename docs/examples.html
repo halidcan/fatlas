@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guided examples · FATLAS</title>
+  <meta name="description" content="Three guided examples: one welded joint assessed with nominal stress, hot spot stress and notch stress, root or toe failure of a load-carrying weld, and HFMI treatment, each compared with fatigue tests.">
+  <link rel="canonical" href="https://halidcan.github.io/fatlas/examples.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FATLAS">
+  <meta property="og:title" content="Guided examples · FATLAS">
+  <meta property="og:description" content="Three guided examples: one welded joint assessed with nominal stress, hot spot stress and notch stress, root or toe failure of a load-carrying weld, and HFMI treatment, each compared with fatigue tests.">
+  <meta property="og:url" content="https://halidcan.github.io/fatlas/examples.html">
+  <meta property="og:image" content="https://halidcan.github.io/fatlas/assets/og-image.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css?v=e24">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="bw">F<span class="at">AT</span><span class="las">LAS</span></span><span class="bsub">Fatigue <span class="las">atlas</span> of metallic structures</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="explorer.html">Data explorer</a>
+    <a href="multiaxial.html">Multiaxial</a>
+    <a href="variable-amplitude.html">Variable amplitude</a>
+    <a href="local-stress.html">Local stress</a>
+    <a href="ml.html">Machine learning</a>
+    <a class="active" href="methods.html">Methods</a>
+    <a href="sources.html">Sources</a>
+    <a href="contribute.html">Contribute</a>
+    <a href="about.html">About</a>
+  </nav>
+</div></header>
+<main id="content">
+
+<div class="wrap doc" style="padding-top:24px">
+  <div class="subnav"><a href="#one">1. Three methods, one joint</a><a href="#two">2. Root or toe failure</a><a href="#three">3. HFMI treatment</a><a href="local-stress.html">Local stress page</a><a href="methods-local.html">How the model works</a></div>
+  <h1>Guided examples</h1>
+  <p>Three short assessments of welded steel joints, step by step. The stress factors come from the finite element models of the
+    <a href="local-stress.html">local stress page</a>, the classes from the IIW recommendations, 3rd edition (Hobbacher and Baumgartner 2024), and the tests from the FATLAS database.
+    Each example opens in the calculator with its values filled in, so the numbers can be checked and changed.</p>
+  <p class="note">The symbols are Δσ<sub>nom</sub> for the nominal stress range, K<sub>hs</sub> for the hot spot stress factor, K<sub>n</sub> for the notch stress factor, and FAT for the fatigue class in MPa at 2·10⁶ cycles.
+    All lives are for constant amplitude loading.</p>
+
+  <section id="one">
+  <h2>1. Three methods, one joint</h2>
+  <div class="ex-head"><div><p><b>Question.</b> A plate of S355 steel has a transverse attachment on both sides. How many cycles does it reach at a nominal stress range of <span data-v="a.dS"></span> MPa,
+    and do nominal stress, hot spot stress and notch stress give the same answer?</p>
+    <p data-v="a.geo"></p>
+    <p><a class="btn small" id="ex-a-link" href="local-stress.html">Open in the calculator</a></p></div><div id="ex-a-sketch"></div></div>
+  <ol>
+    <li><b>Nominal stress.</b> The detail is in the IIW catalogue: fillet welds, as-welded, attachment not thicker than the plate, FAT 80 (Table 3.1, no. 511). No model is needed.</li>
+    <li><b>Hot spot stress.</b> The model gives the surface stress at 0.4 t and 1.0 t from the weld toe. The extrapolation gives K<sub>hs</sub> = <span data-v="a.Khs"></span>. The class is FAT 100 (Table 3.3, no. 3).</li>
+    <li><b>Notch stress.</b> The weld toe has a radius of 1 mm. The highest stress there gives K<sub>n</sub> = <span data-v="a.Kn"></span>. The class is FAT 225 (Table 3.4).</li>
+    <li><b>Life.</b> N = 2·10⁶ (FAT/Δσ)³ for each method, with the stress range of that method.</li>
+  </ol>
+  <table id="ex-a-table"></table>
+  <div id="ex-a-plot" class="va-plot ex-plot"></div>
+  <p class="note" id="ex-a-note"></p>
+  <p><b>What to learn.</b> The three classes differ because each method puts a different part of the notch effect into the stress. Divided by its stress factor, each class becomes a nominal stress class, and the curves can be
+    compared in one plot. The nominal class is the lowest here. It covers a small misalignment, which the other two methods leave to the user in the stress.</p>
+  <details><summary>Try it: what changes if the throat thickness is doubled?</summary><p>Enter a leg length of 11.3 mm. The catalogue class stays at FAT 80, because it does not depend on the weld size. The local stress factors change, and with them the lives.</p></details>
+  </section>
+
+  <section id="two">
+  <h2>2. Root or toe failure</h2>
+  <div class="ex-head"><div><p><b>Question.</b> A cruciform joint carries its load through fillet welds without penetration. Where does it fail, and how large must the weld be
+    for <span data-v="b.dS"></span> MPa and 2·10⁶ cycles?</p>
+    <p data-v="b.geo"></p>
+    <p><a class="btn small" id="ex-b-link" href="local-stress.html">Open in the calculator</a></p></div><div id="ex-b-sketch"></div></div>
+  <ol>
+    <li><b>Nominal stress.</b> Two checks are needed: the toe with the plate stress and FAT 63 (Table 3.1, no. 413), and the root with the stress in the weld throat, σ<sub>w</sub> = Δσ<sub>nom</sub> t/(2a), and FAT 36 (no. 414, and FAT 40 for a/t ≤ 1/3).</li>
+    <li><b>Notch stress.</b> The same model gives K<sub>n</sub> at the toe and, with a keyhole of 1 mm radius at the end of the root gap, at the root. Both use FAT 225 (Table 3.4).</li>
+    <li><b>Parameter study.</b> The leg length is varied. FAT/K<sub>n</sub> is the nominal stress range for 2·10⁶ cycles. The lower value of toe and root governs.</li>
+  </ol>
+  <div class="va-two"><div><h3 class="ls-h">Larger weld, no penetration</h3><div id="ex-b-plot" class="va-plot ex-plot"></div></div>
+    <div><h3 class="ls-h">Same weld, more penetration</h3><div id="ex-b-pen" class="va-plot ex-plot"></div></div></div>
+  <p id="ex-b-text"></p>
+  <h3>Comparison with tests</h3>
+  <div id="ex-b-tests" class="va-plot ex-plot"></div>
+  <p class="note" id="ex-b-note"></p>
+  <p><b>What to learn.</b> A small load-carrying fillet weld fails from the root, where the crack cannot be seen from outside. Penetration helps as much as a larger weld. Toe treatments such as TIG dressing or HFMI do not help here.</p>
+  <details><summary>Try it: find the change with the parameter study</summary><p>Open the joint in the calculator, scroll to <i>Parameter study</i>, and vary the weld leg length. The dashed line marks the weld size at which toe and root have the same strength.</p></details>
+  </section>
+
+  <section id="three">
+  <h2>3. HFMI treatment</h2>
+  <div class="ex-head"><div><p><b>Question.</b> A plate of high strength steel with f<sub>y</sub> = <span data-v="c.fy"></span> MPa has longitudinal attachments. How much longer is the life at <span data-v="c.dS"></span> MPa and R = 0.1
+    after HFMI treatment of the weld ends?</p>
+    <p data-v="c.geo"></p>
+    <p><a class="btn small" id="ex-c-link" href="local-stress.html">Open in the calculator</a></p></div><div id="ex-c-sketch"></div></div>
+  <ol>
+    <li><b>As-welded.</b> Nominal stress: FAT 71 for an attachment length up to 150 mm (Table 3.1, no. 521). Hot spot stress: FAT 100. Notch stress: FAT 225. All have m = 3 and do not depend on f<sub>y</sub>.</li>
+    <li><b>After HFMI.</b> For 550 &lt; f<sub>y</sub> ≤ 750 MPa and R &lt; 0.15 the nominal class rises by six steps, from FAT 71 to FAT 140 (Tables 3.24 and 3.26). The hot spot class is FAT 200 (Table 3.28) and the notch class FAT 400 (Table 3.30). All have m = 5.</li>
+    <li><b>Check.</b> The hot spot class needs K<sub>hs</sub> ≥ 1.15. Here K<sub>hs</sub> = <span data-v="c.Khs"></span>. The model keeps the as-welded shape.</li>
+  </ol>
+  <table id="ex-c-table"></table>
+  <div id="ex-c-plot" class="va-plot ex-plot"></div>
+  <p class="note" id="ex-c-note"></p>
+  <p><b>What to learn.</b> The benefit of HFMI grows with the yield strength and with the life, because the slope changes from 3 to 5. At short lives the two curves meet and the benefit disappears. A higher stress ratio also reduces it.</p>
+  <details><summary>Try it: change R to 0.3</summary><p>The HFMI classes fall by two steps, and the as-welded classes stay. The calculator shows the table it uses.</p></details>
+  </section>
+
+  <p class="note" style="margin-top:28px">Results are for research use and do not replace a design check.</p>
+  <h2>References</h2>
+  <ul class="refs">
+    <li>Hobbacher, A.F. and Baumgartner, J. (2024). <i>Recommendations for Fatigue Design of Welded Joints and Components</i>, 3rd ed. IIW Collection, Springer Cham. <a href="https://doi.org/10.1007/978-3-031-57667-6">doi:10.1007/978-3-031-57667-6</a></li>
+  </ul>
+
+  <footer>FATLAS · Halid Can Yıldırım</footer>
+</div>
+</main>
+<script src="vendor/plotly.min.js"></script>
+<script src="assets/local-classes.js?v=e24"></script>
+<script src="assets/local.js?v=e24"></script>
+<script src="assets/local-sketch.js?v=e24"></script>
+<script src="assets/examples.js?v=e24"></script>
+<script src="assets/site.js?v=e24"></script>
+</body>
+</html>
