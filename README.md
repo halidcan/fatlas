@@ -98,4 +98,4 @@ Yıldırım, H.C. (2026). FATLAS: Fatigue atlas of metallic structures [Dataset]
 https://doi.org/10.5281/zenodo.25418534
 
 This DOI always resolves to the latest version; each release has its own DOI on Zenodo
-(v1.0.0: https://doi.org/10.5281/zenodo.25418535). Please also cite the original sources of the data you use.
+(v1.1.0: https://doi.org/10.5281/zenodo.25899381, v1.0.0: https://doi.org/10.5281/zenodo.25418535). Please also cite the original sources of the data you use.

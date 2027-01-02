@@ -17,6 +17,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25418535
     description: "Version 1.0.0"
+  - type: doi
+    value: 10.5281/zenodo.25899381
+    description: "Version 1.1.0"
 repository-code: "https://github.com/halidcan/fatlas"
 url: "https://halidcan.github.io/fatlas/"
 license: CC-BY-4.0
